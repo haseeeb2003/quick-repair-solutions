@@ -1,0 +1,192 @@
+/* /src/components/Navbar.css */
+
+
+/* Navbar container */
+.navbar {
+    background-color: #fff;
+    color: #2D3142;
+    padding: 10px 0; /* Vertical padding for navbar */
+    width: 100%; /* Make sure the navbar takes full width of the viewport */
+    margin-top: 10px;
+  }
+ 
+  /* Boxed layout for navbar container with fixed width */
+  .navbar-container {
+    width: 1740px;  /* Set the fixed width */
+    margin: 0 auto; /* This centers the navbar container horizontally */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+ 
+  /* Left section: Logo and Links */
+  .navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+ 
+  .navbar-logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2D3142;
+    text-decoration: none;
+    width: 180px;
+    background-size: contain;
+  }
+ 
+  .navbar-links {
+    display: flex;
+    gap: 20px;
+  }
+ 
+  .navbar-link {
+    color: rgb(5, 5, 5);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+ 
+  .navbar-link:hover {
+    color: #4F5D75;
+  }
+ 
+  /* Right section: Buttons */
+  .navbar-right {
+    display: flex;
+    gap: 10px;
+  }
+ 
+  .navbar-btn {
+    background-color: white;
+    color: #2D3142;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    border-radius: 40px;
+  }
+ 
+  .navbar-btn:hover {
+    background-color: #4F5D75;
+    color: white;
+  }
+ 
+  .navbar-signup-btn {
+    background-color: #2D3142;
+    color: white;
+  }
+ 
+  .navbar-signup-btn:hover {
+    background-color: #4F5D75;
+  }
+ 
+  /* Search Bar Styles */
+  .navbar-search {
+    flex: 1;
+    max-width: 600px;
+    margin: 0 20px;
+  }
+ 
+  .search-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: #fff;  /* Dark background for search */
+    border-radius: 25px;
+    padding: 8px 12px;
+    border: solid 1px #2D3142 ;
+  }
+ 
+  .search-input {
+    width: 100%;
+    padding: 8px 40px 8px 40px;  /* Padding to make room for icons */
+    background-color: transparent;
+    border: none;
+    color: #2D3142;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+  }
+ 
+  .search-input::placeholder {
+    color: #2D3142;
+  }
+ 
+  .search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #2D3142;
+  }
+ 
+  .settings-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+ 
+  .settings-icon {
+    color: #2D3142;
+    width: 20px;
+    height: 20px;
+  }
+ 
+
+
+  /* General Navbar styles remain unchanged */
+
+
+/* Responsive styles */
+@media (max-width: 1024px) {
+    .navbar-container {
+      flex-direction: column; /* Stack elements vertically */
+      align-items: flex-start; /* Align items to the start */
+    }
+ 
+    .navbar-links {
+      flex-direction: column; /* Stack links vertically */
+      gap: 10px; /* Add spacing between links */
+      display: none; /* Initially hide links */
+      width: 100%; /* Full width for dropdown effect */
+    }
+ 
+    .navbar-links.active {
+      display: flex; /* Show links when active */
+    }
+ 
+    .navbar-right {
+      display: none; /* Hide login and signup buttons for small screens */
+    }
+ 
+    .navbar-search {
+      width: 100%; /* Full width for search bar */
+      margin: 10px 0; /* Add vertical spacing */
+    }
+  }
+
+
+  /* Hamburger menu for smaller screens */
+  .navbar-toggle {
+    display: none; /* Hide by default */
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+  }
+ 
+  @media (max-width: 1024px) {
+    .navbar-toggle {
+      display: block; /* Show on small screens */
+    }
+  }
+ 
+
+
+  

@@ -1,0 +1,131 @@
+/* General Styles */
+.login-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #ffff;
+  }
+  
+  .header {
+    padding: 20px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #2D3142;
+  }
+  
+  /* Login Box */
+  .login-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .login-box {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+  }
+  
+  h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+  
+  /* Input Field */
+  .input-group {
+    margin-bottom: 15px;
+  }
+  
+  .input-field {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  /* Buttons */
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    background-color: #2D3142;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  
+  .btn-primary:hover {
+    background-color: #1f2537;
+  }
+  
+  .btn-secondary {
+    width: 100%;
+    padding: 12px;
+    background-color: white;
+    color: black;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  
+  .btn-secondary:hover {
+    background-color: #f1f1f1;
+  }
+  
+  /* Google Button Icon */
+  .icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+  }
+  
+  /* Sign Up */
+  .signup-text {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  
+  .link {
+    color: #14a800;
+    text-decoration: none;
+  }
+  
+  .link:hover {
+    text-decoration: underline;
+  }
+  
+  /* Footer */
+  .footer {
+    display: flex;
+    text-align: center;
+    padding: 15px;
+    background-color: #2D3142 !important;
+    color: white;
+    font-size: 16px;
+    width: 80%;
+    margin: 0 auto; /* This centers the element horizontally */
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    gap: 10px;
+  }
+  
+  .footer a {
+    color: #BFC0C0;
+    text-decoration: none;
+  }
+  
+  .footer a:hover {
+    text-decoration: underline;
+  }
+  
