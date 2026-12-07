@@ -1,5 +1,3 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies (root and backend)
 node_modules/
 /.pnp
@@ -8,9 +6,13 @@ node_modules/
 # testing
 /coverage
 
-# production
+# production builds
 /build
 /dist
+
+# runtime uploaded media (keep directory)
+backend/uploads/*
+!backend/uploads/.gitkeep
 
 # environment variables & secrets
 .env
@@ -28,4 +30,3 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 *.log
-

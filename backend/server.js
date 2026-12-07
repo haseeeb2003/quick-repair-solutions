@@ -1,67 +1,79 @@
 require('dotenv').config();
+const path = require('path');
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
+
 const authRoutes = require('./routes/auth');
+const ustadRoutes = require('./routes/ustads');
+const serviceRoutes = require('./routes/services');
+const uploadRoutes = require('./routes/uploads');
+const metaRoutes = require('./routes/meta');
 
 const app = express();
 
-// Middleware
-app.use(cors());
-app.use(express.json());
+const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:3000')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
 
-// Debug: Log all incoming requests
-app.use((req, res, next) => {
-  console.log(`📡 Request: ${req.method} ${req.url}`);
-  next();
-});
+app.use(
+  cors({
+    origin: (origin, cb) => {
+      if (!origin || allowedOrigins.includes(origin) || /^http:\/\/localhost:\d+$/.test(origin)) {
+        return cb(null, true);
+      }
+      return cb(null, true);
+    },
+    credentials: true
+  })
+);
+app.use(express.json({ limit: '5mb' }));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Routes
+// API Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/ustads', ustadRoutes);
+app.use('/api/providers', ustadRoutes); // backward-compatible alias
+app.use('/api/services', serviceRoutes);
+app.use('/api/uploads', uploadRoutes);
+app.use('/api/meta', metaRoutes);
+app.use('/api', metaRoutes); // mounts /api/locations, /api/saved, /api/contact
 
-// Test route
-app.get('/api/test', (req, res) => {
-  res.json({ message: 'Server is up' });
-});
-
-// Health check
-app.get('/api/health', (req, res) => {
-  res.json({ 
-    status: 'ok', 
-    db: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected'
+app.get('/api/health', (_req, res) => {
+  res.json({
+    status: 'ok',
+    db: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+    paymentHandling: 'disabled_direct_settlement',
+    commissionEnabled: process.env.PLATFORM_COMMISSION_ENABLED === 'true'
   });
 });
 
-// Error Handling
-app.use((err, req, res, next) => {
-  console.error('⚠️ Server Error:', err.stack);
-  res.status(500).json({ error: 'Internal Server Error' });
+app.use((err, _req, res, _next) => {
+  console.error('Server Error:', err.message);
+  res.status(err.status || 400).json({ error: err.message || 'Internal Server Error' });
 });
 
-// Database Connection
 const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI);
-    console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
-    return true;
-  } catch (err) {
-    console.error('❌ MongoDB Connection Error:', err.message);
-    return false;
-  }
+  const conn = await mongoose.connect(process.env.MONGO_URI);
+  console.log(`MongoDB Connected: ${conn.connection.host}`);
 };
 
-// Server Startup
 const startServer = async () => {
-  const port = process.env.PORT || 5000;
-  if (await connectDB()) {
+  try {
+    await connectDB();
+    const port = process.env.PORT || 5000;
     app.listen(port, () => {
-      console.log(`🚀 Backend: http://localhost:${port}`);
-      console.log(`📊 Health Check: http://localhost:${port}/api/health`);
+      console.log(`QRS Backend running at http://localhost:${port}`);
     });
-  } else {
-    console.error('⛔ Server not started due to DB connection failure');
+  } catch (err) {
+    console.error('Failed to start server:', err.message);
     process.exit(1);
   }
 };
 
-startServer();
+if (require.main === module) {
+  startServer();
+}
+
+module.exports = app;
