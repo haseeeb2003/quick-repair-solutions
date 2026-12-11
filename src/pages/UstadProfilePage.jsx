@@ -7,7 +7,8 @@ import {
   Heart,
   MessageSquare,
   ShieldCheck,
-  ArrowRight
+  ArrowRight,
+  X
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useRealtime } from '../context/RealtimeContext';
@@ -16,6 +17,7 @@ import ProximityMap from '../components/ProximityMap';
 import ServiceCard from '../components/ServiceCard';
 import ListenButton from '../components/ListenButton';
 import AudioWavePlayer from '../components/AudioWavePlayer';
+import ProviderReviewsSection from '../components/ProviderReviewsSection';
 
 export default function UstadProfilePage() {
   const { id } = useParams();
@@ -26,6 +28,7 @@ export default function UstadProfilePage() {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [portfolioLightbox, setPortfolioLightbox] = useState('');
 
   useEffect(() => {
     setLoading(true);
@@ -60,7 +63,7 @@ export default function UstadProfilePage() {
           </h2>
           <p style={{ color: 'var(--ink-tertiary)', marginBottom: '20px' }}>{error}</p>
           <Link to="/explore" className="btn btn-dark">
-            Back to craftsmen directory
+            Back to service providers
           </Link>
         </div>
       </div>
@@ -353,44 +356,37 @@ export default function UstadProfilePage() {
             </section>
           )}
 
-          {/* Client Work History */}
-          {ustad.workHistoryHighlights?.length > 0 && (
+          {/* Verified Work Portfolio Gallery */}
+          {ustad.portfolioPhotos?.length > 0 && (
             <section className="profile-section">
-              <h2 style={{ fontSize: '19px', fontWeight: 700, marginBottom: '8px' }}>
-                Verified neighborhood history
+              <h2 style={{ fontSize: '19px', fontWeight: 700, marginBottom: '16px' }}>
+                Recent work portfolio ({ustad.portfolioPhotos.length})
               </h2>
-              <div>
-                {ustad.workHistoryHighlights.map((wh, idx) => (
+              <div className="portfolio-grid">
+                {ustad.portfolioPhotos.map((ph, idx) => (
                   <div
                     key={idx}
-                    style={{
-                      padding: '20px 0',
-                      borderBottom:
-                        idx < ustad.workHistoryHighlights.length - 1
-                          ? '1px solid var(--border-hairline)'
-                          : 'none'
-                    }}
+                    className="portfolio-thumb"
+                    onClick={() => setPortfolioLightbox(resolveMediaUrl(ph.url))}
                   >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
-                      <strong style={{ fontSize: '15px', color: 'var(--ink-primary)' }}>
-                        {wh.jobTitle}
-                      </strong>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '13.5px', fontWeight: 600 }}>
-                        <Star size={13} fill="var(--ink-primary)" color="var(--ink-primary)" />
-                        {wh.rating}.0
-                      </span>
-                    </div>
-                    <p style={{ fontSize: '14.5px', color: 'var(--ink-secondary)', margin: '8px 0', lineHeight: 1.6 }}>
-                      “{wh.comment}”
-                    </p>
-                    <div style={{ fontSize: '12.5px', color: 'var(--ink-tertiary)' }}>
-                      {wh.clientName} · {wh.area} · {wh.completedDate}
-                    </div>
+                    <img
+                      src={resolveMediaUrl(ph.url)}
+                      alt={ph.caption || ustad.fullName}
+                      width="320"
+                      height="210"
+                      loading="lazy"
+                    />
                   </div>
                 ))}
               </div>
             </section>
           )}
+
+          {/* Live 4-Pillar Verified Reviews & 5-Star Histogram */}
+          <ProviderReviewsSection
+            providerId={ustad._id}
+            providerName={ustad.fullName}
+          />
         </div>
 
         {/* Right Sticky Connect & Coverage Sidebar */}
@@ -507,6 +503,35 @@ export default function UstadProfilePage() {
           <ArrowRight size={15} />
         </Link>
       </div>
+
+      {portfolioLightbox && (
+        <div className="modal-backdrop" onClick={() => setPortfolioLightbox('')}>
+          <div
+            style={{ position: 'relative', maxWidth: '90vw', maxHeight: '88vh' }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setPortfolioLightbox('')}
+              className="btn btn-dark btn-sm"
+              style={{ position: 'absolute', top: '12px', right: '12px' }}
+            >
+              <X size={16} />
+              <span>Close</span>
+            </button>
+            <img
+              src={portfolioLightbox}
+              alt="Portfolio work"
+              style={{
+                maxWidth: '90vw',
+                maxHeight: '86vh',
+                borderRadius: 'var(--radius-md)',
+                objectFit: 'contain'
+              }}
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

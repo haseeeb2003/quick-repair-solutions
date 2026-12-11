@@ -16,6 +16,7 @@ import { useRealtime } from '../context/RealtimeContext';
 import { apiRequest, resolveMediaUrl } from '../api/client';
 import ListenButton from '../components/ListenButton';
 import ServiceCard from '../components/ServiceCard';
+import ProviderReviewsSection from '../components/ProviderReviewsSection';
 
 export default function ServiceDetailPage() {
   const { id } = useParams();
@@ -248,6 +249,13 @@ export default function ServiceDetailPage() {
                 ))}
               </div>
             </section>
+          )}
+
+          {lab._id && (
+            <ProviderReviewsSection
+              providerId={lab._id}
+              providerName={lab.fullName}
+            />
           )}
 
           {moreFromUstad.length > 0 && (

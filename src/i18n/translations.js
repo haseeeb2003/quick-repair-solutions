@@ -1,6 +1,7 @@
 export const UI_TEXT = {
   en: {
     findUstads: 'Service Providers',
+    topProviders: 'Top Providers',
     howItWorks: 'How It Works',
     about: 'About',
     helpCenter: 'Help',
@@ -12,6 +13,7 @@ export const UI_TEXT = {
     messages: 'Messages',
     notifications: 'Notifications',
     dashboard: 'Bookings',
+    adminCenter: 'Admin',
     profileSettings: 'Profile & Location',
     logout: 'Log Out',
     guideMode: 'Guide Tips',
@@ -33,6 +35,7 @@ export const UI_TEXT = {
   },
   ur: {
     findUstads: 'سروس پرووائیڈرز',
+    topProviders: 'بہترین پرووائیڈرز',
     howItWorks: 'طریقہ کار',
     about: 'ہمارے بارے میں',
     helpCenter: 'رہنمائی اور مدد',
@@ -44,6 +47,7 @@ export const UI_TEXT = {
     messages: 'پیغامات',
     notifications: 'اطلاعات',
     dashboard: 'بکنگز',
+    adminCenter: 'ایڈمن',
     profileSettings: 'پروفائل اور لوکیشن',
     logout: 'لاگ آؤٹ',
     guideMode: 'رہنمائی',
@@ -162,6 +166,39 @@ export const ROUTE_GUIDES = {
         '1۔ ٹیکسٹ لکھیں، ایک کلک میں وائس میسج بھیجیں، یا سنیں بٹن دبا کر پیغام سنیں۔',
         '2۔ اپنی لوکیشن پن اور متوقع آمد کا وقت (ETA) ایک کلک میں شیئر کریں۔',
         '3۔ ذاتی فون نمبر دکھائے بغیر ایپ کے اندر محفوظ وائس کال کریں۔'
+      ]
+    }
+  },
+  leaderboard: {
+    en: {
+      title: 'Competitive Merit & Credibility Rankings',
+      steps: [
+        '1. Filter by your city and physical trade category to see top-performing local service providers.',
+        '2. Rankings combine 0–100% credibility scores, verified 4-pillar reviews, punctuality, and repeat household visits.',
+        '3. Open any profile to inspect completed work photos and book directly with zero platform fees.'
+      ]
+    },
+    ur: {
+      title: 'بہترین سروس پرووائیڈرز کی درجہ بندی',
+      steps: [
+        '1۔ اپنے شہر اور ہنر کے مطابق بہترین سروس پرووائیڈرز دیکھیں۔',
+        '2۔ یہ رینکنگ تصدیق شدہ گاہکوں کے ریویوز اور وقت کی پابندی پر مبنی ہے۔'
+      ]
+    }
+  },
+  admin: {
+    en: {
+      title: 'Executive Governance & Verification Operations',
+      steps: [
+        '1. Review real-time marketplace demand and 0% commission direct-settlement metrics.',
+        '2. Approve pending CNIC & trade verification photos in 1 click to grant the Verified badge.',
+        '3. Resolve trust reports and support tickets cleanly.'
+      ]
+    },
+    ur: {
+      title: 'ایڈمن کنٹرول سینٹر',
+      steps: [
+        '1۔ پلیٹ فارم کے اعداد و شمار، تصدیقی درخواستیں اور شکایات یہاں سے منظم کریں۔'
       ]
     }
   },

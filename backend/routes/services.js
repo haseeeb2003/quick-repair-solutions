@@ -21,11 +21,15 @@ router.get('/', async (req, res) => {
       minRating,
       maxPrice,
       laborerId,
+      includePaused,
       sort = 'smart_match',
       limit = '40'
     } = req.query;
 
-    const match = { isActive: true };
+    const match =
+      includePaused === 'true' && laborerId && mongoose.Types.ObjectId.isValid(laborerId)
+        ? {}
+        : { isActive: true };
     if (laborerId && mongoose.Types.ObjectId.isValid(laborerId)) {
       match.laborer = new mongoose.Types.ObjectId(laborerId);
     }

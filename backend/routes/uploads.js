@@ -2,6 +2,7 @@ const express = require('express');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+const crypto = require('crypto');
 
 const router = express.Router();
 
@@ -52,23 +53,61 @@ const uploadAudio = multer({
   }
 });
 
-router.post('/image', uploadImage.single('file'), (req, res) => {
+// Optional zero-dependency Cloudinary Free-Tier uploader for ephemeral cloud hosts (e.g. Render Free)
+async function maybeUploadToCloudinary(localFilePath, resourceType = 'image') {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
+  const apiKey = process.env.CLOUDINARY_API_KEY;
+  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+  if (!cloudName || !apiKey || !apiSecret) return null;
+
+  try {
+    const timestamp = Math.floor(Date.now() / 1000);
+    const folder = 'quickrepair';
+    const sigBase = `folder=${folder}&timestamp=${timestamp}${apiSecret}`;
+    const signature = crypto.createHash('sha1').update(sigBase).digest('hex');
+
+    const fileBuffer = fs.readFileSync(localFilePath);
+    const form = new FormData();
+    form.append('file', new Blob([fileBuffer]), path.basename(localFilePath));
+    form.append('api_key', apiKey);
+    form.append('timestamp', String(timestamp));
+    form.append('folder', folder);
+    form.append('signature', signature);
+
+    const endpoint = `https://api.cloudinary.com/v1_1/${cloudName}/${resourceType}/upload`;
+    const resp = await fetch(endpoint, { method: 'POST', body: form });
+    if (!resp.ok) return null;
+    const data = await resp.json();
+    if (data.secure_url) {
+      fs.unlink(localFilePath, () => {});
+      return data.secure_url;
+    }
+  } catch (_err) {
+    // Gracefully fall back to local /uploads path
+  }
+  return null;
+}
+
+router.post('/image', uploadImage.single('file'), async (req, res) => {
   if (!req.file) {
     return res.status(400).json({ error: 'No image file provided' });
   }
+  const cloudUrl = await maybeUploadToCloudinary(req.file.path, 'image');
   return res.status(201).json({
-    url: `/uploads/images/${req.file.filename}`,
+    url: cloudUrl || `/uploads/images/${req.file.filename}`,
     filename: req.file.filename,
     size: req.file.size
   });
 });
 
-router.post('/audio', uploadAudio.single('file'), (req, res) => {
+router.post('/audio', uploadAudio.single('file'), async (req, res) => {
   if (!req.file) {
     return res.status(400).json({ error: 'No audio recording provided' });
   }
+  // Cloudinary uses 'video' resource_type for audio files (.webm / .wav / .mp3)
+  const cloudUrl = await maybeUploadToCloudinary(req.file.path, 'video');
   return res.status(201).json({
-    url: `/uploads/audio/${req.file.filename}`,
+    url: cloudUrl || `/uploads/audio/${req.file.filename}`,
     filename: req.file.filename,
     size: req.file.size
   });

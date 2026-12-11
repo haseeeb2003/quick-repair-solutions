@@ -70,6 +70,12 @@ const BookingSchema = new mongoose.Schema(
     etaMinutes: { type: Number, default: null },
     expectedArrivalAt: { type: Date, default: null },
     cancelReason: { type: String, default: '' },
+    isReviewed: { type: Boolean, default: false, index: true },
+    review: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Review',
+      default: null
+    },
     timeline: {
       type: [
         {

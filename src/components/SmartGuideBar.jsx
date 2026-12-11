@@ -9,6 +9,8 @@ function resolveGuideKey(pathname) {
   if (pathname === '/' || pathname === '/home') return 'home';
   if (pathname.startsWith('/explore') || pathname === '/services') return 'explore';
   if (pathname.startsWith('/signup') || pathname.startsWith('/login')) return 'signup';
+  if (pathname.startsWith('/leaderboard')) return 'leaderboard';
+  if (pathname.startsWith('/admin')) return 'admin';
   if (pathname.startsWith('/messages')) return 'messages';
   if (pathname.startsWith('/book/')) return 'booking';
   if (pathname.startsWith('/ustad') || pathname.startsWith('/provider') || pathname.startsWith('/services/'))

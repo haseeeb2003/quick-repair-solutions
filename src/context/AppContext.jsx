@@ -49,6 +49,7 @@ export function AppProvider({ children }) {
 
   useEffect(() => {
     document.body.classList.toggle('lang-ur', lang === 'ur');
+    document.documentElement.lang = lang === 'ur' ? 'ur' : 'en';
     localStorage.setItem('qrs_lang', lang);
   }, [lang]);
 

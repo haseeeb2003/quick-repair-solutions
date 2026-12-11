@@ -25,6 +25,8 @@ export default function LoginPage() {
       notify(`Welcome back, ${loggedInUser.fullName}`);
       if (redirectTo && redirectTo.startsWith('/')) {
         navigate(redirectTo, { replace: true });
+      } else if (loggedInUser.role === 'admin') {
+        navigate('/admin');
       } else {
         navigate('/dashboard');
       }

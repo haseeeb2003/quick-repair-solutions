@@ -102,6 +102,12 @@ export default function Navbar() {
     if (path === '/messages') {
       return location.pathname.startsWith('/messages');
     }
+    if (path === '/leaderboard') {
+      return location.pathname.startsWith('/leaderboard');
+    }
+    if (path === '/admin') {
+      return location.pathname.startsWith('/admin');
+    }
     return location.pathname === path;
   };
 
@@ -132,20 +138,18 @@ export default function Navbar() {
               {t('findUstads')}
             </Link>
             <Link
+              to="/leaderboard"
+              className={`qrs-nav-link ${isActive('/leaderboard') ? 'active' : ''}`}
+            >
+              {t('topProviders')}
+            </Link>
+            <Link
               to="/how-it-works"
               className={`qrs-nav-link qrs-nav-link-secondary ${
                 isActive('/how-it-works') ? 'active' : ''
               }`}
             >
               {t('howItWorks')}
-            </Link>
-            <Link
-              to="/help"
-              className={`qrs-nav-link qrs-nav-link-secondary ${
-                isActive('/help') ? 'active' : ''
-              }`}
-            >
-              {t('helpCenter')}
             </Link>
           </nav>
         </div>
@@ -370,6 +374,19 @@ export default function Navbar() {
                 {savedCount > 0 && <span>{savedCount}</span>}
               </Link>
 
+              {user.role === 'admin' && (
+                <Link
+                  to="/admin"
+                  className="btn-text"
+                  style={{
+                    fontWeight: 700,
+                    color: isActive('/admin') ? 'var(--accent)' : 'var(--ink-primary)'
+                  }}
+                >
+                  {t('adminCenter')}
+                </Link>
+              )}
+
               <Link
                 to="/dashboard"
                 className="btn-text"
@@ -510,6 +527,9 @@ export default function Navbar() {
             <Link to="/explore" onClick={() => setMobileOpen(false)}>
               {t('findUstads')}
             </Link>
+            <Link to="/leaderboard" onClick={() => setMobileOpen(false)}>
+              {t('topProviders')}
+            </Link>
             <Link to="/how-it-works" onClick={() => setMobileOpen(false)}>
               {t('howItWorks')}
             </Link>
@@ -534,6 +554,15 @@ export default function Navbar() {
                 borderTop: '1px solid var(--border-hairline)'
               }}
             >
+              {user.role === 'admin' && (
+                <Link
+                  to="/admin"
+                  onClick={() => setMobileOpen(false)}
+                  className="btn btn-dark btn-sm"
+                >
+                  {t('adminCenter')}
+                </Link>
+              )}
               <Link
                 to="/dashboard"
                 onClick={() => setMobileOpen(false)}

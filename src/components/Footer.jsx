@@ -36,8 +36,8 @@ export default function Footer() {
               />
             </Link>
             <p style={{ fontSize: '13.8px', color: '#9c9c94', lineHeight: 1.65, maxWidth: '320px' }}>
-              A direct neighborhood directory connecting homeowners across Pakistan with verified
-              local craftsmen. Ranked by proximity and verified workmanship — zero platform fees.
+              A direct neighborhood management platform connecting homeowners across Pakistan with verified
+              local service providers. Ranked by proximity and verified workmanship — zero platform fees.
             </p>
           </div>
 
@@ -72,6 +72,7 @@ export default function Footer() {
             </div>
             <ul style={{ listStyle: 'none', display: 'grid', gap: '10px', fontSize: '13.5px' }}>
               <li><Link to="/explore" style={{ color: '#a8a8a0' }}>Service Providers</Link></li>
+              <li><Link to="/leaderboard" style={{ color: '#a8a8a0' }}>Top Providers Leaderboard</Link></li>
               <li><Link to="/signup?role=laborer" style={{ color: '#a8a8a0' }}>Join as Provider</Link></li>
               <li><Link to="/how-it-works" style={{ color: '#a8a8a0' }}>How It Works</Link></li>
               <li><Link to="/about" style={{ color: '#a8a8a0' }}>About & Mission</Link></li>

@@ -19,10 +19,10 @@ export function HowItWorksPage() {
       <div style={{ maxWidth: '720px', marginBottom: '44px' }}>
         <div className="eyebrow" style={{ marginBottom: '10px' }}>How It Works</div>
         <h1 style={{ fontSize: '36px', fontWeight: 700, lineHeight: 1.15, marginBottom: '14px' }}>
-          A direct bridge between households and local skilled craftsmen.
+          A direct bridge between households and local service providers.
         </h1>
         <p style={{ color: 'var(--ink-tertiary)', fontSize: '16px', lineHeight: 1.65 }}>
-          No online payment walls or platform markups. Discover craftsmen closest to your street,
+          No online payment walls or platform markups. Discover service providers closest to your street,
           review verified client history, and settle directly on-site after work.
         </p>
       </div>
@@ -53,13 +53,13 @@ export function HowItWorksPage() {
           </ol>
           <div style={{ marginTop: '26px' }}>
             <Link to="/explore" className="btn btn-dark">
-              Explore local craftsmen
+              Explore service providers
             </Link>
           </div>
         </div>
 
         <div className="qrs-card" style={{ padding: '32px' }}>
-          <div className="eyebrow" style={{ marginBottom: '8px' }}>For Craftsmen · کاریگر</div>
+          <div className="eyebrow" style={{ marginBottom: '8px' }}>For Service Providers · سروس پرووائیڈرز</div>
           <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '18px' }}>
             Earning steady neighborhood work
           </h2>
@@ -462,10 +462,10 @@ export function NotFoundPage() {
           Page not found
         </h1>
         <p style={{ color: 'var(--ink-tertiary)', fontSize: '14px', marginBottom: '20px' }}>
-          Return to the directory of verified local craftsmen.
+          Return to the directory of verified local service providers.
         </p>
         <Link to="/explore" className="btn btn-dark">
-          Explore craftsmen
+          Explore service providers
         </Link>
       </div>
     </div>

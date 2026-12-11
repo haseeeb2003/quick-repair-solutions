@@ -30,7 +30,7 @@ export default function SavedPage() {
     <div className="qrs-container" style={{ padding: '40px 28px 64px' }}>
       <div style={{ marginBottom: '28px', paddingBottom: '20px', borderBottom: '1px solid var(--border-hairline)' }}>
         <div className="eyebrow" style={{ marginBottom: '6px' }}>Bookmarks</div>
-        <h1 style={{ fontSize: '28px', fontWeight: 700 }}>Saved craftsmen & packages</h1>
+        <h1 style={{ fontSize: '28px', fontWeight: 700 }}>Saved service providers & packages</h1>
       </div>
 
       {loading ? (
@@ -46,7 +46,7 @@ export default function SavedPage() {
             Nothing saved yet
           </h3>
           <p style={{ color: 'var(--ink-tertiary)', fontSize: '14px', marginBottom: '20px' }}>
-            Tap the heart icon on any craftsman or package to bookmark them here.
+            Tap the heart icon on any service provider or package to bookmark them here.
           </p>
           <Link to="/explore" className="btn btn-dark">
             Explore directory
@@ -57,7 +57,7 @@ export default function SavedPage() {
           {savedLaborers.length > 0 && (
             <div>
               <h2 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '16px' }}>
-                Craftsmen ({savedLaborers.length})
+                Service Providers ({savedLaborers.length})
               </h2>
               <div className="grid-3">
                 {savedLaborers.map((u) => (

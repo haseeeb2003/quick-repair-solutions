@@ -6,6 +6,7 @@ const Service = require('../models/Service');
 const Conversation = require('../models/Conversation');
 const { requireAuth } = require('../middleware/authMiddleware');
 const { createAndEmitNotification, emitToUsers } = require('../realtime/socketHub');
+const { recalculateProviderCredibility } = require('../utils/credibilityEngine');
 
 const router = express.Router();
 
@@ -321,6 +322,10 @@ router.patch('/:id/status', requireAuth, async (req, res) => {
       actorRole: isProvider ? 'provider' : 'client'
     });
     await booking.save();
+
+    if (['completed', 'cancelled', 'declined'].includes(nextStatus)) {
+      await recalculateProviderCredibility(booking.provider).catch(() => {});
+    }
 
     const populated = await Booking.findById(booking._id)
       .populate('client', SAFE_USER_FIELDS)

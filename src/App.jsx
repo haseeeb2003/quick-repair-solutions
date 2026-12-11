@@ -14,6 +14,8 @@ const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 const BookingPage = lazy(() => import('./pages/BookingPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const MessagesPage = lazy(() => import('./pages/MessagesPage'));
+const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const SignupPage = lazy(() => import('./pages/SignupPage'));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
@@ -67,6 +69,20 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
+function AdminRoute({ children }) {
+  const { user, authLoading } = useApp();
+  const location = useLocation();
+  if (authLoading) return <PageLoader />;
+  if (!user) {
+    const redirect = encodeURIComponent(location.pathname + location.search);
+    return <Navigate to={`/login?redirect=${redirect}`} replace />;
+  }
+  if (user.role !== 'admin') {
+    return <Navigate to="/not-authorized" replace />;
+  }
+  return children;
+}
+
 function LegacyProviderRedirect() {
   const { id } = useParams();
   return <Navigate to={`/provider/${id}`} replace />;
@@ -88,6 +104,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/home" element={<Navigate to="/" replace />} />
             <Route path="/explore" element={<ExplorePage />} />
+            <Route path="/leaderboard" element={<LeaderboardPage />} />
             <Route path="/services" element={<ExplorePage />} />
             <Route path="/services/:id" element={<ServiceDetailPage />} />
             <Route path="/ustad/:id" element={<LegacyProviderRedirect />} />
@@ -152,6 +169,14 @@ export default function App() {
                 <ProtectedRoute>
                   <MessagesPage />
                 </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <AdminRoute>
+                  <AdminPage />
+                </AdminRoute>
               }
             />
 

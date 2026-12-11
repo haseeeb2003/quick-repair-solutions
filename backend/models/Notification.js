@@ -21,7 +21,10 @@ const NotificationSchema = new mongoose.Schema(
         'booking_request',
         'booking_status',
         'eta_updated',
-        'missed_call'
+        'missed_call',
+        'new_review',
+        'verification_update',
+        'account_notice'
       ],
       default: 'new_message'
     },
