@@ -12,6 +12,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useRealtime } from '../context/RealtimeContext';
 import { apiRequest, resolveMediaUrl } from '../api/client';
 import ListenButton from '../components/ListenButton';
 import ServiceCard from '../components/ServiceCard';
@@ -19,6 +20,7 @@ import ServiceCard from '../components/ServiceCard';
 export default function ServiceDetailPage() {
   const { id } = useParams();
   const { user, toggleSavedItem, viewerLocation, lang, notify } = useApp();
+  const { openConversationWith } = useRealtime();
 
   const [service, setService] = useState(null);
   const [moreFromUstad, setMoreFromUstad] = useState([]);
@@ -371,9 +373,13 @@ export default function ServiceDetailPage() {
 
             <button
               type="button"
-              onClick={() =>
-                notify('All communication happens securely inside QuickRepair chat, voice & call — personal phone numbers remain private.')
-              }
+              onClick={() => {
+                if (user && String(user._id) === String(lab._id)) {
+                  notify('This is your own Service Package.');
+                  return;
+                }
+                openConversationWith({ participantId: lab._id });
+              }}
               className="btn btn-secondary btn-lg"
               style={{ width: '100%', marginBottom: '16px' }}
             >

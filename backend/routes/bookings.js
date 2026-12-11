@@ -3,7 +3,9 @@ const mongoose = require('mongoose');
 const Booking = require('../models/Booking');
 const User = require('../models/User');
 const Service = require('../models/Service');
+const Conversation = require('../models/Conversation');
 const { requireAuth } = require('../middleware/authMiddleware');
+const { createAndEmitNotification, emitToUsers } = require('../realtime/socketHub');
 
 const router = express.Router();
 
@@ -145,6 +147,21 @@ router.post('/', requireAuth, async (req, res) => {
       .populate('client', SAFE_USER_FIELDS)
       .populate('provider', SAFE_USER_FIELDS)
       .lean();
+
+    // Link existing conversation to this latest booking & notify Service Provider in real time
+    await Conversation.updateOne(
+      { participants: { $all: [req.user._id, provider._id], $size: 2 } },
+      { $set: { linkedBooking: booking._id } }
+    ).catch(() => {});
+
+    await createAndEmitNotification({
+      recipientId: provider._id,
+      actorId: req.user._id,
+      type: 'booking_request',
+      title: `New booking #${booking.bookingCode} from ${req.user.fullName}`,
+      body: `${packageName} · ${booking.area} (${finalSlot})`,
+      linkUrl: `/dashboard?highlight=${booking._id}`
+    }).catch(() => {});
 
     return res.status(201).json({ booking: populated });
   } catch (err) {
@@ -309,6 +326,55 @@ router.patch('/:id/status', requireAuth, async (req, res) => {
       .populate('client', SAFE_USER_FIELDS)
       .populate('provider', SAFE_USER_FIELDS)
       .lean();
+
+    // Sync activeEta with linked Conversation & emit real-time updates
+    const conv = await Conversation.findOne({
+      participants: { $all: [booking.client, booking.provider], $size: 2 }
+    });
+    if (conv) {
+      if (nextStatus === 'en_route') {
+        conv.linkedBooking = booking._id;
+        conv.activeEta = {
+          minutes: booking.etaMinutes || 25,
+          expectedArrivalAt: booking.expectedArrivalAt,
+          statusText: label,
+          updatedAt: new Date(),
+          updatedBy: req.user._id
+        };
+        await conv.save();
+        emitToUsers([booking.client, booking.provider], 'eta:updated', {
+          conversationId: String(conv._id),
+          activeEta: conv.activeEta,
+          bookingId: String(booking._id),
+          bookingStatus: nextStatus
+        });
+      } else if (['in_progress', 'work_done', 'completed', 'cancelled', 'declined'].includes(nextStatus)) {
+        conv.activeEta = {
+          minutes: 0,
+          expectedArrivalAt: null,
+          statusText: '',
+          updatedAt: new Date(),
+          updatedBy: req.user._id
+        };
+        await conv.save();
+        emitToUsers([booking.client, booking.provider], 'eta:updated', {
+          conversationId: String(conv._id),
+          activeEta: conv.activeEta,
+          bookingId: String(booking._id),
+          bookingStatus: nextStatus
+        });
+      }
+    }
+
+    const notifyRecipientId = isProvider ? booking.client : booking.provider;
+    await createAndEmitNotification({
+      recipientId: notifyRecipientId,
+      actorId: req.user._id,
+      type: action === 'en_route' ? 'eta_updated' : 'booking_status',
+      title: `Booking #${booking.bookingCode}: ${label}`,
+      body: `${booking.packageName} · ${booking.area}`,
+      linkUrl: `/dashboard?highlight=${booking._id}`
+    }).catch(() => {});
 
     return res.json({ booking: populated });
   } catch (err) {

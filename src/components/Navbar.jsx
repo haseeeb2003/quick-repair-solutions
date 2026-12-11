@@ -1,16 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Search,
   MapPin,
   Heart,
   HelpCircle,
+  Bell,
+  MessageSquare,
   Menu,
   X,
   LogOut
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useRealtime } from '../context/RealtimeContext';
 import { resolveMediaUrl } from '../api/client';
+
+function formatNotifTime(iso) {
+  if (!iso) return '';
+  const diffMin = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (diffMin < 1) return 'Just now';
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const hrs = Math.round(diffMin / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  return `${Math.round(hrs / 24)}d ago`;
+}
 
 export default function Navbar() {
   const {
@@ -27,10 +40,30 @@ export default function Navbar() {
     notify
   } = useApp();
 
+  const {
+    unreadMessagesCount,
+    notifications,
+    unreadNotificationsCount,
+    markNotificationRead,
+    markAllNotificationsRead
+  } = useRealtime();
+
   const navigate = useNavigate();
   const location = useLocation();
   const [query, setQuery] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const notifWrapRef = useRef(null);
+
+  useEffect(() => {
+    const handleOutside = (ev) => {
+      if (notifWrapRef.current && !notifWrapRef.current.contains(ev.target)) {
+        setNotifOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
 
   const savedCount =
     (user?.savedLaborers?.length || 0) + (user?.savedServices?.length || 0);
@@ -52,10 +85,25 @@ export default function Navbar() {
     }
   };
 
-  const isActive = (path) =>
-    path === '/explore'
-      ? location.pathname.startsWith('/explore') || location.pathname === '/services'
-      : location.pathname === path;
+  const handleNotificationClick = async (notif) => {
+    setNotifOpen(false);
+    if (!notif.isRead) {
+      await markNotificationRead(notif._id);
+    }
+    if (notif.linkUrl) {
+      navigate(notif.linkUrl);
+    }
+  };
+
+  const isActive = (path) => {
+    if (path === '/explore') {
+      return location.pathname.startsWith('/explore') || location.pathname === '/services';
+    }
+    if (path === '/messages') {
+      return location.pathname.startsWith('/messages');
+    }
+    return location.pathname === path;
+  };
 
   return (
     <header className="qrs-header">
@@ -85,20 +133,24 @@ export default function Navbar() {
             </Link>
             <Link
               to="/how-it-works"
-              className={`qrs-nav-link ${isActive('/how-it-works') ? 'active' : ''}`}
+              className={`qrs-nav-link qrs-nav-link-secondary ${
+                isActive('/how-it-works') ? 'active' : ''
+              }`}
             >
               {t('howItWorks')}
             </Link>
             <Link
               to="/help"
-              className={`qrs-nav-link ${isActive('/help') ? 'active' : ''}`}
+              className={`qrs-nav-link qrs-nav-link-secondary ${
+                isActive('/help') ? 'active' : ''
+              }`}
             >
               {t('helpCenter')}
             </Link>
           </nav>
         </div>
 
-        {/* Center-Right Unified Search + Neighborhood Capsule */}
+        {/* Center Unified Search + Neighborhood Capsule */}
         <form onSubmit={handleSearch} className="header-capsule">
           <Search size={15} color="var(--ink-tertiary)" style={{ flexShrink: 0 }} />
           <input
@@ -120,7 +172,7 @@ export default function Navbar() {
           </button>
         </form>
 
-        {/* Right: Quiet Actions */}
+        {/* Right: Quiet Actions, Unread Messages & Notification Bell */}
         <div className="qrs-header-right">
           <button
             type="button"
@@ -160,7 +212,156 @@ export default function Navbar() {
                 </button>
               )}
 
-              <Link to="/saved" className="btn-text" title="Saved favorites" style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              <Link
+                to="/messages"
+                className="btn-text"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontWeight: isActive('/messages') ? 700 : 600,
+                  color: 'var(--ink-primary)'
+                }}
+              >
+                <MessageSquare size={15} />
+                <span>{t('messages')}</span>
+                {unreadMessagesCount > 0 && (
+                  <span className="nav-unread-badge">{unreadMessagesCount}</span>
+                )}
+              </Link>
+
+              {/* Notification Bell Popover */}
+              <div className="notif-popover-wrap" ref={notifWrapRef}>
+                <button
+                  type="button"
+                  onClick={() => setNotifOpen((o) => !o)}
+                  className="btn-text"
+                  aria-label="Open notifications"
+                  title="Notifications"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                    position: 'relative'
+                  }}
+                >
+                  <Bell size={16} />
+                  {unreadNotificationsCount > 0 && (
+                    <span className="nav-unread-badge">{unreadNotificationsCount}</span>
+                  )}
+                </button>
+
+                {notifOpen && (
+                  <div className="notif-popover-panel" role="dialog" aria-label="Notifications">
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        padding: '13px 16px',
+                        borderBottom: '1px solid var(--border-hairline)'
+                      }}
+                    >
+                      <strong style={{ fontSize: '14px', fontWeight: 700 }}>
+                        Notifications
+                      </strong>
+                      {unreadNotificationsCount > 0 && (
+                        <button
+                          type="button"
+                          onClick={markAllNotificationsRead}
+                          style={{
+                            fontSize: '12px',
+                            fontWeight: 600,
+                            color: 'var(--accent)'
+                          }}
+                        >
+                          Mark all read
+                        </button>
+                      )}
+                    </div>
+
+                    {notifications.length === 0 ? (
+                      <div style={{ padding: '28px 18px', textAlign: 'center', fontSize: '13px', color: 'var(--ink-tertiary)' }}>
+                        No notifications yet.
+                      </div>
+                    ) : (
+                      <div>
+                        {notifications.slice(0, 12).map((n) => (
+                          <button
+                            key={n._id}
+                            type="button"
+                            onClick={() => handleNotificationClick(n)}
+                            className={`notif-item-btn ${n.isRead ? '' : 'unread'}`}
+                          >
+                            <img
+                              src={resolveMediaUrl(n.actor?.avatarUrl)}
+                              alt={n.actor?.fullName || 'QuickRepair'}
+                              width="34"
+                              height="34"
+                              onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = '/brand/default-avatar.svg';
+                              }}
+                              style={{
+                                width: '34px',
+                                height: '34px',
+                                borderRadius: '50%',
+                                objectFit: 'cover',
+                                flexShrink: 0,
+                                marginTop: '2px'
+                              }}
+                            />
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
+                                <span
+                                  style={{
+                                    fontSize: '13px',
+                                    fontWeight: n.isRead ? 500 : 700,
+                                    color: 'var(--ink-primary)',
+                                    lineHeight: 1.35
+                                  }}
+                                >
+                                  {n.title}
+                                </span>
+                                {!n.isRead && (
+                                  <span
+                                    className="live-dot"
+                                    style={{ width: '7px', height: '7px', marginTop: '4px' }}
+                                  />
+                                )}
+                              </div>
+                              {n.body && (
+                                <div
+                                  style={{
+                                    fontSize: '12px',
+                                    color: 'var(--ink-tertiary)',
+                                    marginTop: '2px',
+                                    overflow: 'hidden',
+                                    textOverflow: 'ellipsis',
+                                    whiteSpace: 'nowrap'
+                                  }}
+                                >
+                                  {n.body}
+                                </div>
+                              )}
+                              <div style={{ fontSize: '11px', color: 'var(--ink-faint)', marginTop: '3px' }}>
+                                {formatNotifTime(n.createdAt)}
+                              </div>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <Link
+                to="/saved"
+                className="btn-text"
+                title="Saved favorites"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+              >
                 <Heart
                   size={15}
                   color={savedCount > 0 ? 'var(--accent)' : 'currentColor'}
@@ -169,7 +370,11 @@ export default function Navbar() {
                 {savedCount > 0 && <span>{savedCount}</span>}
               </Link>
 
-              <Link to="/dashboard" className="btn-text" style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>
+              <Link
+                to="/dashboard"
+                className="btn-text"
+                style={{ fontWeight: 600, color: 'var(--ink-primary)' }}
+              >
                 {t('dashboard')}
               </Link>
 
@@ -179,7 +384,7 @@ export default function Navbar() {
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
-                  marginLeft: '4px'
+                  marginLeft: '2px'
                 }}
               >
                 <img
@@ -216,7 +421,11 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link to="/login" className="btn-text" style={{ fontWeight: 600, color: 'var(--ink-primary)' }}>
+              <Link
+                to="/login"
+                className="btn-text"
+                style={{ fontWeight: 600, color: 'var(--ink-primary)' }}
+              >
                 {t('login')}
               </Link>
               <Link to="/signup" className="btn btn-primary btn-sm">
@@ -228,6 +437,19 @@ export default function Navbar() {
 
         {/* Mobile Controls */}
         <div className="qrs-mobile-trigger">
+          {user && (
+            <Link
+              to="/messages"
+              className="btn-text"
+              aria-label="Messages"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+            >
+              <MessageSquare size={16} />
+              {unreadMessagesCount > 0 && (
+                <span className="nav-unread-badge">{unreadMessagesCount}</span>
+              )}
+            </Link>
+          )}
           <button type="button" onClick={toggleGuide} className="btn-text" aria-label="Toggle guide">
             <HelpCircle size={16} />
           </button>
@@ -303,14 +525,44 @@ export default function Navbar() {
           </div>
 
           {user ? (
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingTop: '10px', borderTop: '1px solid var(--border-hairline)' }}>
-              <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="btn btn-primary btn-sm">
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '8px',
+                paddingTop: '10px',
+                borderTop: '1px solid var(--border-hairline)'
+              }}
+            >
+              <Link
+                to="/dashboard"
+                onClick={() => setMobileOpen(false)}
+                className="btn btn-primary btn-sm"
+              >
                 {t('dashboard')}
               </Link>
-              <Link to="/settings/profile" onClick={() => setMobileOpen(false)} className="btn btn-secondary btn-sm">
+              <Link
+                to="/messages"
+                onClick={() => setMobileOpen(false)}
+                className="btn btn-secondary btn-sm"
+              >
+                <span>{t('messages')}</span>
+                {unreadMessagesCount > 0 && (
+                  <span className="nav-unread-badge">{unreadMessagesCount}</span>
+                )}
+              </Link>
+              <Link
+                to="/settings/profile"
+                onClick={() => setMobileOpen(false)}
+                className="btn btn-secondary btn-sm"
+              >
                 {t('profileSettings')}
               </Link>
-              <Link to="/saved" onClick={() => setMobileOpen(false)} className="btn btn-secondary btn-sm">
+              <Link
+                to="/saved"
+                onClick={() => setMobileOpen(false)}
+                className="btn btn-secondary btn-sm"
+              >
                 {t('saved')} ({savedCount})
               </Link>
               <button
@@ -326,11 +578,26 @@ export default function Navbar() {
               </button>
             </div>
           ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', paddingTop: '8px' }}>
-              <Link to="/login" onClick={() => setMobileOpen(false)} className="btn btn-secondary">
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr',
+                gap: '10px',
+                paddingTop: '8px'
+              }}
+            >
+              <Link
+                to="/login"
+                onClick={() => setMobileOpen(false)}
+                className="btn btn-secondary"
+              >
                 {t('login')}
               </Link>
-              <Link to="/signup" onClick={() => setMobileOpen(false)} className="btn btn-primary">
+              <Link
+                to="/signup"
+                onClick={() => setMobileOpen(false)}
+                className="btn btn-primary"
+              >
                 {t('signup')}
               </Link>
             </div>

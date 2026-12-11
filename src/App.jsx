@@ -4,6 +4,7 @@ import { useApp } from './context/AppContext';
 import Navbar from './components/Navbar';
 import SmartGuideBar from './components/SmartGuideBar';
 import LocationModal from './components/LocationModal';
+import PlatformCallModal from './components/PlatformCallModal';
 import Footer from './components/Footer';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -12,6 +13,7 @@ const UstadProfilePage = lazy(() => import('./pages/UstadProfilePage'));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 const BookingPage = lazy(() => import('./pages/BookingPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const MessagesPage = lazy(() => import('./pages/MessagesPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const SignupPage = lazy(() => import('./pages/SignupPage'));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
@@ -78,6 +80,7 @@ export default function App() {
       <Navbar />
       <SmartGuideBar />
       <LocationModal />
+      <PlatformCallModal />
 
       <main style={{ flex: 1 }}>
         <Suspense fallback={<PageLoader />}>
@@ -132,6 +135,22 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <DashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/messages"
+              element={
+                <ProtectedRoute>
+                  <MessagesPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/messages/:conversationId"
+              element={
+                <ProtectedRoute>
+                  <MessagesPage />
                 </ProtectedRoute>
               }
             />

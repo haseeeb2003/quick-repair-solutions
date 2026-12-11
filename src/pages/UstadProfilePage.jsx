@@ -10,6 +10,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useRealtime } from '../context/RealtimeContext';
 import { apiRequest, resolveMediaUrl } from '../api/client';
 import ProximityMap from '../components/ProximityMap';
 import ServiceCard from '../components/ServiceCard';
@@ -19,6 +20,7 @@ import AudioWavePlayer from '../components/AudioWavePlayer';
 export default function UstadProfilePage() {
   const { id } = useParams();
   const { user, toggleSavedItem, viewerLocation, trades, lang, notify } = useApp();
+  const { openConversationWith } = useRealtime();
 
   const [ustad, setUstad] = useState(null);
   const [services, setServices] = useState([]);
@@ -426,9 +428,13 @@ export default function UstadProfilePage() {
 
             <button
               type="button"
-              onClick={() =>
-                notify('Protected chat, voice messages, call & location sharing unlock inside your booking workspace — personal numbers stay private.')
-              }
+              onClick={() => {
+                if (user && String(user._id) === String(ustad._id)) {
+                  notify('This is your own Service Provider profile.');
+                  return;
+                }
+                openConversationWith({ participantId: ustad._id });
+              }}
               className="btn btn-secondary btn-lg"
               style={{ width: '100%' }}
             >

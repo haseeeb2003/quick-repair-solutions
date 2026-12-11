@@ -9,6 +9,8 @@ export const UI_TEXT = {
     signup: 'Join Free',
     joinAsUstad: 'Join as Service Provider',
     saved: 'Saved',
+    messages: 'Messages',
+    notifications: 'Notifications',
     dashboard: 'Bookings',
     profileSettings: 'Profile & Location',
     logout: 'Log Out',
@@ -39,7 +41,9 @@ export const UI_TEXT = {
     signup: 'مفت اکاؤنٹ بنائیں',
     joinAsUstad: 'بطور سروس پرووائیڈر رجسٹر ہوں',
     saved: 'محفوظ شدہ',
-    dashboard: 'بکنگ ڈیش بورڈ',
+    messages: 'پیغامات',
+    notifications: 'اطلاعات',
+    dashboard: 'بکنگز',
     profileSettings: 'پروفائل اور لوکیشن',
     logout: 'لاگ آؤٹ',
     guideMode: 'رہنمائی',
@@ -140,6 +144,24 @@ export const ROUTE_GUIDES = {
         '1۔ اپنی سروس منتخب کریں اور چاہیں تو 20 سیکنڈ کا وائس نوٹ ریکارڈ کریں۔',
         '2۔ آج فوری آمد یا اپنے مناسب وقت کا انتخاب کریں۔',
         '3۔ اپنا پتہ درج کر کے بکنگ کنفرم کریں — کوئی آن لائن ادائیگی نہیں۔'
+      ]
+    }
+  },
+  messages: {
+    en: {
+      title: 'Protected In-Platform Chat, Voice, Call & Location',
+      steps: [
+        '1. Send text, record a 1-tap voice message, or tap Listen on any message to hear it read aloud.',
+        '2. Share your exact GPS location pin for turn-by-turn directions, or send live ETA updates in 1 tap.',
+        '3. Place encrypted in-app voice calls anytime — personal phone numbers are never revealed.'
+      ]
+    },
+    ur: {
+      title: 'محفوظ چیٹ، وائس میسج، کال اور لوکیشن شیئرنگ',
+      steps: [
+        '1۔ ٹیکسٹ لکھیں، ایک کلک میں وائس میسج بھیجیں، یا سنیں بٹن دبا کر پیغام سنیں۔',
+        '2۔ اپنی لوکیشن پن اور متوقع آمد کا وقت (ETA) ایک کلک میں شیئر کریں۔',
+        '3۔ ذاتی فون نمبر دکھائے بغیر ایپ کے اندر محفوظ وائس کال کریں۔'
       ]
     }
   },

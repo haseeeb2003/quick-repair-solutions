@@ -8,10 +8,12 @@ import {
   ShieldCheck,
   Calendar,
   Zap,
+  MessageSquare,
   ArrowLeft,
   ArrowRight
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useRealtime } from '../context/RealtimeContext';
 import { apiRequest, resolveMediaUrl } from '../api/client';
 import ListenButton from '../components/ListenButton';
 import VoiceRecorder from '../components/VoiceRecorder';
@@ -61,6 +63,7 @@ export default function BookingPage() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { user, locations, viewerLocation, lang, notify } = useApp();
+  const { openConversationWith } = useRealtime();
 
   const preselectedServiceId = searchParams.get('service') || '';
   const preselectedTierIndex = Number(searchParams.get('tier') || 0);
@@ -885,10 +888,22 @@ export default function BookingPage() {
               type="submit"
               disabled={submitting || allSlotsReserved}
               className="btn btn-primary btn-lg"
-              style={{ width: '100%', marginBottom: '16px' }}
+              style={{ width: '100%', marginBottom: '10px' }}
             >
               <span>{submitting ? 'Confirming booking...' : 'Confirm Booking'}</span>
               {!submitting && <ArrowRight size={16} />}
+            </button>
+          )}
+
+          {!isOwnProfile && (
+            <button
+              type="button"
+              onClick={() => openConversationWith({ participantId: provider._id })}
+              className="btn btn-secondary"
+              style={{ width: '100%', marginBottom: '16px', minHeight: '42px' }}
+            >
+              <MessageSquare size={14} />
+              <span>Message on Platform</span>
             </button>
           )}
 

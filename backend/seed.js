@@ -4,6 +4,9 @@ const bcrypt = require('bcrypt');
 const User = require('./models/User');
 const Service = require('./models/Service');
 const Booking = require('./models/Booking');
+const Conversation = require('./models/Conversation');
+const Message = require('./models/Message');
+const Notification = require('./models/Notification');
 const { HARD_LABOR_TRADES } = require('./config/tradesAndLocations');
 
 const LABORER_SEED = [
@@ -1058,8 +1061,126 @@ async function seedDatabase() {
   await Service.syncIndexes();
   await Booking.syncIndexes();
 
+  // Seed Phase 3 Protected Conversations, Location Pin, Call Log, Live ETA & Notifications
+  await Message.deleteMany({});
+  await Conversation.deleteMany({});
+  await Notification.deleteMany({});
+
+  if (createdClients[0] && createdLaborers.length >= 2) {
+    const b1041 = await Booking.findOne({ bookingCode: 'QR-1041' });
+    const b1039 = await Booking.findOne({ bookingCode: 'QR-1039' });
+    const eta20 = new Date(Date.now() + 20 * 60 * 1000);
+
+    const conv1 = await Conversation.create({
+      participants: [createdClients[0]._id, createdLaborers[0]._id],
+      linkedBooking: b1041 ? b1041._id : null,
+      lastMessageText: 'Service provider arriving in ~20 mins',
+      lastMessageType: 'eta_update',
+      lastMessageAt: new Date(),
+      unreadCounts: {
+        [String(createdClients[0]._id)]: 1,
+        [String(createdLaborers[0]._id)]: 0
+      },
+      activeEta: {
+        minutes: 20,
+        expectedArrivalAt: eta20,
+        statusText: 'Service provider arriving in ~20 mins',
+        updatedAt: new Date(),
+        updatedBy: createdLaborers[0]._id
+      }
+    });
+
+    await Message.insertMany([
+      {
+        conversation: conv1._id,
+        sender: createdClients[0]._id,
+        messageType: 'text',
+        text: 'Assalam-o-Alaikum Ahmed sahib, our main distribution board breaker keeps tripping when kitchen appliances run.',
+        readBy: [createdClients[0]._id, createdLaborers[0]._id]
+      },
+      {
+        conversation: conv1._id,
+        sender: createdClients[0]._id,
+        messageType: 'location',
+        text: 'Exact house entrance pin shared',
+        locationPin: {
+          lat: 24.9212,
+          lng: 67.0931,
+          addressLabel: 'House B-42, Block 13-D/2, Gulshan-e-Iqbal, Karachi',
+          landmark: 'Near Practical Center'
+        },
+        readBy: [createdClients[0]._id, createdLaborers[0]._id]
+      },
+      {
+        conversation: conv1._id,
+        sender: createdLaborers[0]._id,
+        messageType: 'call_log',
+        text: 'Platform Voice Call · 1m 42s',
+        callLog: {
+          status: 'completed',
+          durationSec: 102,
+          initiatedBy: createdLaborers[0]._id
+        },
+        readBy: [createdClients[0]._id, createdLaborers[0]._id]
+      },
+      {
+        conversation: conv1._id,
+        sender: createdLaborers[0]._id,
+        messageType: 'eta_update',
+        text: 'Service provider arriving in ~20 mins',
+        etaUpdate: {
+          minutes: 20,
+          expectedArrivalAt: eta20,
+          statusLabel: 'Service provider arriving in ~20 mins'
+        },
+        readBy: [createdLaborers[0]._id]
+      }
+    ]);
+
+    const conv2 = await Conversation.create({
+      participants: [createdClients[0]._id, createdLaborers[1]._id],
+      linkedBooking: b1039 ? b1039._id : null,
+      lastMessageText: 'Confirmed! I will bring PPRC fittings and automatic float switch tomorrow evening.',
+      lastMessageType: 'text',
+      lastMessageAt: new Date(Date.now() - 30 * 60 * 1000),
+      unreadCounts: {
+        [String(createdClients[0]._id)]: 0,
+        [String(createdLaborers[1]._id)]: 0
+      }
+    });
+
+    await Message.create({
+      conversation: conv2._id,
+      sender: createdLaborers[1]._id,
+      messageType: 'text',
+      text: 'Confirmed! I will bring PPRC fittings and automatic float switch tomorrow evening.',
+      readBy: [createdClients[0]._id, createdLaborers[1]._id]
+    });
+
+    await Notification.insertMany([
+      {
+        recipient: createdClients[0]._id,
+        actor: createdLaborers[0]._id,
+        type: 'eta_updated',
+        title: `Live ETA update from ${createdLaborers[0].fullName}`,
+        body: 'Service provider arriving in ~20 mins · Booking #QR-1041',
+        linkUrl: `/messages/${conv1._id}`,
+        isRead: false
+      },
+      {
+        recipient: createdLaborers[0]._id,
+        actor: createdClients[0]._id,
+        type: 'new_message',
+        title: `${createdClients[0].fullName} shared a location pin`,
+        body: 'House B-42, Block 13-D/2, Gulshan-e-Iqbal, Karachi',
+        linkUrl: `/messages/${conv1._id}`,
+        isRead: false
+      }
+    ]);
+  }
+
   console.log(
-    `Seeding Complete: 1 Admin, ${createdClients.length} Homeowners, ${createdLaborers.length} Service Providers, ${serviceCounter} Services, 4 Bookings.`
+    `Seeding Complete: 1 Admin, ${createdClients.length} Homeowners, ${createdLaborers.length} Service Providers, ${serviceCounter} Services, 4 Bookings, Conversations & Notifications.`
   );
   await mongoose.disconnect();
 }

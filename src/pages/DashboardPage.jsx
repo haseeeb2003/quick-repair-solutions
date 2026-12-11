@@ -17,6 +17,7 @@ import {
   Upload
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import { useRealtime } from '../context/RealtimeContext';
 import { apiRequest, resolveMediaUrl, uploadMediaFile } from '../api/client';
 import ListenButton from '../components/ListenButton';
 import AudioWavePlayer from '../components/AudioWavePlayer';
@@ -100,6 +101,7 @@ export default function DashboardPage() {
   const highlightId = routeBookingId || searchParams.get('highlight') || '';
 
   const { user, updateProfile, trades, locations, notify } = useApp();
+  const { socket, openConversationWith } = useRealtime();
 
   const isProvider = user?.role === 'laborer' || user?.role === 'serviceProvider';
   const isAdmin = user?.role === 'admin';
@@ -179,6 +181,27 @@ export default function DashboardPage() {
   useEffect(() => {
     loadBookings();
   }, [loadBookings]);
+
+  // Live-sync ETA & status updates dispatched from /messages
+  useEffect(() => {
+    if (!socket) return;
+    const handleEtaSync = ({ bookingId, activeEta, bookingStatus }) => {
+      if (!bookingId) return;
+      setBookings((prev) =>
+        prev.map((b) => {
+          if (String(b._id) !== String(bookingId)) return b;
+          return {
+            ...b,
+            etaMinutes: activeEta?.minutes ?? b.etaMinutes,
+            expectedArrivalAt: activeEta?.expectedArrivalAt ?? b.expectedArrivalAt,
+            status: bookingStatus || b.status
+          };
+        })
+      );
+    };
+    socket.on('eta:updated', handleEtaSync);
+    return () => socket.off('eta:updated', handleEtaSync);
+  }, [socket]);
 
   useEffect(() => {
     if (activeTab === 'saved' && !isProvider) {
@@ -1142,7 +1165,16 @@ export default function DashboardPage() {
                         {/* Protected In-Platform Chat & Call Workspace Trigger */}
                         <button
                           type="button"
-                          onClick={() => setCommBooking(b)}
+                          onClick={() => {
+                            if (counterpart?._id) {
+                              openConversationWith({
+                                participantId: counterpart._id,
+                                bookingId: b._id
+                              });
+                            } else {
+                              setCommBooking(b);
+                            }
+                          }}
                           className="btn btn-secondary btn-sm"
                           style={{ minHeight: '40px' }}
                         >
