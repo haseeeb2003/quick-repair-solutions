@@ -7,6 +7,7 @@ const cors = require('cors');
 const authRoutes = require('./routes/auth');
 const ustadRoutes = require('./routes/ustads');
 const serviceRoutes = require('./routes/services');
+const bookingRoutes = require('./routes/bookings');
 const uploadRoutes = require('./routes/uploads');
 const metaRoutes = require('./routes/meta');
 
@@ -33,9 +34,10 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // API Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/providers', ustadRoutes);
 app.use('/api/ustads', ustadRoutes);
-app.use('/api/providers', ustadRoutes); // backward-compatible alias
 app.use('/api/services', serviceRoutes);
+app.use('/api/bookings', bookingRoutes);
 app.use('/api/uploads', uploadRoutes);
 app.use('/api/meta', metaRoutes);
 app.use('/api', metaRoutes); // mounts /api/locations, /api/saved, /api/contact

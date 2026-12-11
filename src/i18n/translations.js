@@ -1,62 +1,62 @@
 export const UI_TEXT = {
   en: {
-    findUstads: 'Find Local Ustads',
+    findUstads: 'Service Providers',
     howItWorks: 'How It Works',
     about: 'About',
-    helpCenter: 'Help & Guide',
+    helpCenter: 'Help',
     contact: 'Contact',
     login: 'Log In',
     signup: 'Join Free',
-    joinAsUstad: 'Register as Skilled Ustad',
+    joinAsUstad: 'Join as Service Provider',
     saved: 'Saved',
-    dashboard: 'Workspace',
+    dashboard: 'Bookings',
     profileSettings: 'Profile & Location',
     logout: 'Log Out',
     guideMode: 'Guide Tips',
     listenBtn: 'Listen',
     stopBtn: 'Stop',
-    searchPlaceholder: 'Search Electrician, Plumber, AC repair, Tile Mistri...',
+    searchPlaceholder: 'Search Electrician, Plumber, AC repair, Carpentry...',
     searchBtn: 'Search Nearby',
     useMyGps: 'Detect My GPS Location',
     changeLocation: 'Change Area',
-    freeDirectBadge: '100% Free Platform • Direct Settlement with Ustad (Rs. 0 Commission)',
+    freeDirectBadge: '100% Free Platform • Direct On-Site Settlement (Rs. 0 Commission)',
     availableNow: 'Available Now',
     busyStatus: 'Currently Busy',
     visitEstimate: 'Est. Visit / Inspection',
     awayKm: 'km away',
     credibility: 'Credibility',
-    verifiedId: 'CNIC & Trade Verified',
-    viewProfile: 'View Ustad Profile',
-    viewService: 'View Service Tiers'
+    verifiedId: 'Identity & Trade Verified',
+    viewProfile: 'View Profile',
+    viewService: 'View Scope Tiers'
   },
   ur: {
-    findUstads: 'قریبی استاد تلاش کریں',
+    findUstads: 'سروس پرووائیڈرز',
     howItWorks: 'طریقہ کار',
     about: 'ہمارے بارے میں',
     helpCenter: 'رہنمائی اور مدد',
     contact: 'رابطہ',
     login: 'لاگ ان',
     signup: 'مفت اکاؤنٹ بنائیں',
-    joinAsUstad: 'کاریگر / استاد رجسٹر ہوں',
+    joinAsUstad: 'بطور سروس پرووائیڈر رجسٹر ہوں',
     saved: 'محفوظ شدہ',
-    dashboard: 'ڈیش بورڈ',
+    dashboard: 'بکنگ ڈیش بورڈ',
     profileSettings: 'پروفائل اور لوکیشن',
     logout: 'لاگ آؤٹ',
-    guideMode: 'رہنمائی آن',
+    guideMode: 'رہنمائی',
     listenBtn: 'سنیں',
     stopBtn: 'رکیں',
-    searchPlaceholder: 'الیکٹریشن، پلمبر، اے سی مکینک، راج مستری تلاش کریں...',
+    searchPlaceholder: 'الیکٹریشن، پلمبر، اے سی مکینک، کارپینٹر تلاش کریں...',
     searchBtn: 'قریب تلاش کریں',
     useMyGps: 'میری موجودہ لوکیشن لیں',
     changeLocation: 'علاقہ تبدیل کریں',
-    freeDirectBadge: '100% مفت پلیٹ فارم • کام کے بعد استاد کو براہِ راست ادائیگی (کوئی کمیشن نہیں)',
+    freeDirectBadge: '100% مفت پلیٹ فارم • کام کے بعد براہِ راست ادائیگی (کوئی کمیشن نہیں)',
     availableNow: 'ابھی کام کے لیے دستیاب',
     busyStatus: 'مصروف',
     visitEstimate: 'معائنہ / وزٹ فیس اندازاً',
     awayKm: 'کلومیٹر دور',
     credibility: 'معیار اسکور',
-    verifiedId: 'تصدیق شدہ کاریگر',
-    viewProfile: 'استاد پروفائل دیکھیں',
+    verifiedId: 'تصدیق شدہ سروس پرووائیڈر',
+    viewProfile: 'پروفائل دیکھیں',
     viewService: 'سروس تفصیل دیکھیں'
   }
 };
@@ -64,81 +64,96 @@ export const UI_TEXT = {
 export const ROUTE_GUIDES = {
   home: {
     en: {
-      title: 'Quick Guide: How to Find a Trusted Local Ustad in 3 Easy Steps',
+      title: 'How to Book a Trusted Nearby Service Provider',
       steps: [
-        '1. Set your neighborhood or tap "Detect My GPS" so the closest skilled workers show up first.',
-        '2. Pick a hard-labor trade (Electrician, Plumber, AC, Carpenter, Mason) and compare Credibility Scores & verified client reviews.',
-        '3. Connect & book for FREE — settle labor charges directly with the Ustad on-site after work!'
+        '1. Browse closest service providers below using the category tabs or set your neighborhood.',
+        '2. Open a provider’s profile to review credibility scores, past client reviews, and scope rates.',
+        '3. Book in seconds and coordinate via in-app chat, voice messages, call, and location sharing — no personal phone numbers shared.'
       ]
     },
     ur: {
-      title: 'آسان رہنمائی: اپنے قریب بہترین کاریگر تلاش کرنے کے 3 آسان مراحل',
+      title: 'قریبی تصدیق شدہ سروس پرووائیڈر بک کرنے کا آسان طریقہ',
       steps: [
-        '1۔ اوپر اپنا علاقہ منتخب کریں یا GPS بٹن دبائیں تاکہ سب سے قریبی استاد نظر آئیں۔',
-        '2۔ اپنے کام کی کیٹیگری منتخب کریں اور استاد کی ریٹنگ اور تجربہ دیکھیں۔',
-        '3۔ بالکل مفت رابطہ اور بکنگ کریں — مزدوری کام مکمل ہونے پر براہِ راست استاد کو ادا کریں۔'
+        '1۔ نیچے کیٹیگری ٹیبز سے اپنے قریب ترین سروس پرووائیڈر منتخب کریں۔',
+        '2۔ پروفائل کھول کر کریڈیبلٹی اسکور اور پچھلے گاہکوں کی رائے دیکھیں۔',
+        '3۔ آسانی سے بکنگ کریں اور پلیٹ فارم کے اندر چیٹ، وائس میسج، کال اور لوکیشن شیئر کریں۔'
       ]
     }
   },
   explore: {
     en: {
-      title: 'Proximity Explorer Tip: Closest + Highest-Rated Ustads Appear First',
+      title: 'Directory Tip: Closest & Highest-Credibility Service Providers First',
       steps: [
-        'Switch between Card List and Interactive Map View to see exact distance in kilometers from your doorstep.',
-        'Turn on "Available Now" for urgent same-day repairs, or tap the Heart icon to save reliable Ustads for later.'
+        'Use the category strip and map to compare nearby service providers by exact distance and verified ratings.',
+        'Select any provider to view their full profile and book directly on the platform.'
       ]
     },
     ur: {
-      title: 'تلاش میں مدد: آپ کے گھر کے سب سے قریبی اور بہترین ریٹنگ والے استاد سب سے اوپر ہیں',
+      title: 'آپ کے علاقے کے سب سے قریبی اور بہترین سروس پرووائیڈرز سب سے اوپر ہیں',
       steps: [
-        'نقشے (Map View) پر کلک کر کے اپنے علاقے کے تمام کاریگروں کا فاصلہ دیکھیں۔',
-        'فوری کام کے لیے "Available Now" فلٹر لگائیں یا پسندیدہ استاد کو محفوظ کریں۔'
+        'کیٹیگری منتخب کریں اور نقشے پر قریبی سروس پرووائیڈرز کا فاصلہ اور معیار دیکھیں۔'
       ]
     }
   },
   signup: {
     en: {
-      title: 'Simple Registration — Built for Homeowners & Skilled Ustads',
+      title: 'Quick Onboarding for Homeowners & Service Providers',
       steps: [
-        'Skilled Ustads do NOT need an email address! Just select "I Am a Skilled Ustad", tap your trade picture, record a short voice intro if you prefer not to type, and tap your GPS location.',
-        'Tap the green "Listen" speaker button anytime to hear step instructions read aloud.'
+        'Service providers can register in 60 seconds using their mobile number (kept strictly private for login only), visual trade cards, and an optional voice introduction.',
+        'Tap Listen anytime to hear step instructions read aloud.'
       ]
     },
     ur: {
-      title: 'آسان رجسٹریشن — کاریگر بھائیوں کے لیے بغیر ای میل صرف موبائل نمبر سے اکاؤنٹ!',
+      title: 'گھر کے مالکان اور سروس پرووائیڈرز کے لیے آسان رجسٹریشن',
       steps: [
-        'کاریگر ٹیب منتخب کریں، تصویر دیکھ کر اپنا ہنر چنیں، لکھنے کے بجائے اپنی آواز ریکارڈ کریں اور لوکیشن بٹن دبائیں۔',
-        'ہدایات سننے کے لیے سبز "سنیں" اسپیکر بٹن دبائیں۔'
+        'اپنا موبائل نمبر صرف لاگ ان کے لیے استعمال کریں (یہ نمبر کسی کو نظر نہیں آئے گا)، اپنا ہنر چنیں اور آواز ریکارڈ کریں۔'
       ]
     }
   },
   profile: {
     en: {
-      title: 'Checking an Ustad’s Credibility Before You Book',
+      title: 'Verified Service Provider Profile & Protected Communication',
       steps: [
-        'Review the 0–100% Credibility Score, 4-pillar skill ratings (Workmanship, Punctuality, Behavior, Fair Rate), and previous neighborhood clients.',
-        'Play the Ustad’s Voice Intro if available, inspect the 3 transparent service scope tiers, and remember: Rs. 0 is paid online.'
+        'Review 0–100% credibility, four-pillar workmanship scores, and service tiers.',
+        'Personal phone numbers stay private — book or message directly through QuickRepair for chat, voice notes, in-app calling, and location sharing.'
       ]
     },
     ur: {
-      title: 'بکنگ سے پہلے استاد کا معیار اور پچھلے گاہکوں کی رائے دیکھیں',
+      title: 'تصدیق شدہ پروفائل اور محفوظ رابطہ',
       steps: [
-        'استاد کا کریڈیبلٹی اسکور، وقت کی پابندی، اور سروس کے تینوں پیکجز چیک کریں۔ آن لائن کوئی ادائیگی نہیں کرنی۔'
+        'سروس پرووائیڈر کا معیار چیک کریں اور پلیٹ فارم کے ذریعے محفوظ بکنگ اور رابطہ کریں۔'
+      ]
+    }
+  },
+  booking: {
+    en: {
+      title: 'Simple 3-Step Doorstep Booking',
+      steps: [
+        '1. Choose your service scope and optionally type or record a 20-second voice note describing the issue.',
+        '2. Pick Urgent Today or schedule a convenient Morning, Afternoon, or Evening window.',
+        '3. Confirm your address — zero online payment required, and personal phone numbers remain private.'
+      ]
+    },
+    ur: {
+      title: 'آسان 3 مرحلہ سروس بکنگ',
+      steps: [
+        '1۔ اپنی سروس منتخب کریں اور چاہیں تو 20 سیکنڈ کا وائس نوٹ ریکارڈ کریں۔',
+        '2۔ آج فوری آمد یا اپنے مناسب وقت کا انتخاب کریں۔',
+        '3۔ اپنا پتہ درج کر کے بکنگ کنفرم کریں — کوئی آن لائن ادائیگی نہیں۔'
       ]
     }
   },
   dashboard: {
     en: {
-      title: 'Your Workspace: Keep Availability & Services Updated to Rank Higher Nearby',
+      title: 'Simple Booking Management Workspace',
       steps: [
-        'Ustads: Keep "Available Now" turned ON during working hours to get a +10 proximity ranking boost in nearby searches.',
-        'Add clear 3-tier service rates and keep your neighborhood GPS pin accurate.'
+        'Track bookings, update availability, and coordinate smoothly from mobile or desktop.'
       ]
     },
     ur: {
-      title: 'آپ کا ڈیش بورڈ: کام حاصل کرنے کے لیے اپنا اسٹیٹس "دستیاب" رکھیں',
+      title: 'آسان بکنگ مینجمنٹ ڈیش بورڈ',
       steps: [
-        'استاد صاحبان کام کے اوقات میں اپنا بٹن سبز (Available Now) رکھیں تاکہ قریبی گاہکوں کو سب سے اوپر نظر آئیں۔'
+        'اپنی تمام بکنگز اور سروسز کو موبائل یا کمپیوٹر سے باآسانی منظم کریں۔'
       ]
     }
   }

@@ -92,8 +92,8 @@ const UserSchema = new mongoose.Schema(
       score: { type: Number, default: 72, index: true },
       tier: {
         type: String,
-        enum: ['New Worker', 'Verified Skilled', 'Trusted Ustad', 'Top Rated Pro'],
-        default: 'New Worker'
+        enum: ['New Provider', 'New Worker', 'Verified Skilled', 'Trusted Pro', 'Top Rated Pro'],
+        default: 'New Provider'
       },
       averageRating: { type: Number, default: 0 },
       totalReviews: { type: Number, default: 0 },

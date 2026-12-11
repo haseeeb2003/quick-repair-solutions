@@ -67,7 +67,7 @@ export default function ServiceCard({ service }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
               <img
                 src={resolveMediaUrl(lab.avatarUrl)}
-                alt={lab.fullName || 'Ustad'}
+                alt={lab.fullName || 'Service Provider'}
                 width="26"
                 height="26"
                 loading="lazy"
@@ -130,10 +130,21 @@ export default function ServiceCard({ service }) {
           </strong>
         </div>
 
-        <Link to={`/services/${service._id}`} className="btn-text" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600, color: 'var(--ink-primary)' }}>
-          <span>Details</span>
-          <ArrowUpRight size={14} />
-        </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          {lab._id && (
+            <Link
+              to={`/book/${lab._id}?service=${service._id}&tier=0`}
+              className="btn-text"
+              style={{ fontSize: '13px', fontWeight: 600, color: 'var(--accent)' }}
+            >
+              Book
+            </Link>
+          )}
+          <Link to={`/services/${service._id}`} className="btn-text" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600, color: 'var(--ink-primary)' }}>
+            <span>Details</span>
+            <ArrowUpRight size={14} />
+          </Link>
+        </div>
       </div>
     </article>
   );

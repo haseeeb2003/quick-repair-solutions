@@ -133,7 +133,12 @@ export default function SignupPage() {
         })
       });
       notify(`Welcome to QuickRepair, ${created.fullName}`);
-      navigate(created.role === 'laborer' ? '/dashboard' : '/explore');
+      const redirectTo = searchParams.get('redirect');
+      if (redirectTo && redirectTo.startsWith('/')) {
+        navigate(redirectTo, { replace: true });
+      } else {
+        navigate(created.role === 'laborer' ? '/dashboard' : '/explore');
+      }
     } catch (err) {
       setError(err.message || 'Could not create account');
     } finally {
@@ -193,7 +198,7 @@ export default function SignupPage() {
               color: roleTab === 'laborer' ? 'var(--ink-primary)' : 'var(--ink-tertiary)'
             }}
           >
-            I’m a skilled Ustad / کاریگر
+            I’m a service provider
           </button>
         </div>
 
@@ -427,7 +432,7 @@ export default function SignupPage() {
                       required
                       value={form.fullName}
                       onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                      placeholder="Ustad Rashid"
+                      placeholder="Ahmed Khan"
                     />
                   </div>
                   <div>
@@ -633,7 +638,14 @@ export default function SignupPage() {
 
         <p style={{ textAlign: 'center', marginTop: '24px', fontSize: '13.5px', color: 'var(--ink-tertiary)' }}>
           Already have an account?{' '}
-          <Link to="/login" style={{ color: 'var(--ink-primary)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+          <Link
+            to={
+              searchParams.get('redirect')
+                ? `/login?redirect=${encodeURIComponent(searchParams.get('redirect'))}`
+                : '/login'
+            }
+            style={{ color: 'var(--ink-primary)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+          >
             Log in
           </Link>
         </p>

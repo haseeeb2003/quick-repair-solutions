@@ -31,7 +31,7 @@ export function HowItWorksPage() {
         <div className="qrs-card" style={{ padding: '32px' }}>
           <div className="eyebrow" style={{ marginBottom: '8px' }}>For Homeowners</div>
           <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '18px' }}>
-            Hiring a verified Ustad
+            Hiring a verified service provider
           </h2>
           <ol style={{ paddingLeft: '18px', display: 'grid', gap: '14px', color: 'var(--ink-secondary)', fontSize: '14.5px' }}>
             <li>
@@ -84,7 +84,7 @@ export function HowItWorksPage() {
           </ol>
           <div style={{ marginTop: '26px' }}>
             <Link to="/signup?role=laborer" className="btn btn-primary">
-              Register as skilled Ustad
+              Join as service provider
             </Link>
           </div>
         </div>
@@ -236,7 +236,7 @@ export function ContactPage() {
                 onChange={(e) => setForm({ ...form, roleType: e.target.value })}
               >
                 <option value="client">Homeowner</option>
-                <option value="laborer">Skilled Ustad</option>
+                <option value="laborer">Service Provider</option>
                 <option value="general">Visitor</option>
               </select>
             </div>
@@ -248,7 +248,7 @@ export function ContactPage() {
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
               >
                 <option value="General Help">General Help</option>
-                <option value="Ustad Onboarding">Ustad Verification</option>
+                <option value="Provider Verification">Provider Verification</option>
                 <option value="Trust & Safety Report">Trust & Safety Report</option>
                 <option value="City Expansion">City Expansion</option>
               </select>
@@ -289,19 +289,19 @@ export function ContactPage() {
 const FAQS = [
   {
     q: 'Does QuickRepair charge any online payment or commission?',
-    a: 'No. Connecting and scheduling on QuickRepair is completely free. There is no online checkout or platform fee — you settle directly with the Ustad on-site after work.'
+    a: 'No. Connecting and scheduling on QuickRepair is completely free. There is no online checkout or platform fee — you settle directly with the service provider on-site after work.'
   },
   {
-    q: 'Can an Ustad register without an email address or typing long English text?',
-    a: 'Yes. Craftsmen register with only their Pakistani mobile number (03XX-XXXXXXX), tap visual trade cards, record a 30-second voice introduction, and can tap Listen on any guide.'
+    q: 'Can a service provider register without an email address or typing long English text?',
+    a: 'Yes. Service providers register with only their Pakistani mobile number (03XX-XXXXXXX, kept private for login only), tap visual trade cards, record a 30-second voice introduction, and can tap Listen on any guide.'
   },
   {
-    q: 'How are craftsmen ranked in search results?',
+    q: 'How are service providers ranked in search results?',
     a: 'Results combine proximity distance from your GPS or neighborhood pin (45%), verified client credibility score (40%), live availability (+10%), and response speed (5%).'
   },
   {
     q: 'What does the starting visit estimate represent?',
-    a: 'It is the Ustad’s transparent doorstep inspection estimate for diagnosing the fault on-site and quoting final labor before starting major repairs.'
+    a: 'It is the service provider’s transparent doorstep inspection estimate for diagnosing the fault on-site and quoting final labor before starting major repairs.'
   }
 ];
 

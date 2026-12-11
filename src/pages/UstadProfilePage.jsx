@@ -5,7 +5,7 @@ import {
   MapPin,
   Star,
   Heart,
-  PhoneCall,
+  MessageSquare,
   ShieldCheck,
   ArrowRight
 } from 'lucide-react';
@@ -32,12 +32,12 @@ export default function UstadProfilePage() {
       lat: String(viewerLocation.lat),
       lng: String(viewerLocation.lng)
     });
-    apiRequest(`/api/ustads/${id}?${params.toString()}`)
+    apiRequest(`/api/providers/${id}?${params.toString()}`)
       .then((data) => {
-        setUstad(data.ustad);
+        setUstad(data.provider || data.ustad);
         setServices(data.services || []);
       })
-      .catch((err) => setError(err.message || 'Could not load craftsman profile'))
+      .catch((err) => setError(err.message || 'Could not load service provider profile'))
       .finally(() => setLoading(false));
   }, [id, viewerLocation.lat, viewerLocation.lng]);
 
@@ -71,9 +71,12 @@ export default function UstadProfilePage() {
   const subs = cred.subRatings || {};
   const coords = ustad.location?.coordinates || [67.0924, 24.9207];
   const bioText = lang === 'ur' && ustad.bioUr ? ustad.bioUr : ustad.bio;
+  const bookHref = services[0]
+    ? `/book/${ustad._id}?service=${services[0]._id}&tier=0`
+    : `/book/${ustad._id}`;
 
   return (
-    <div className="qrs-container">
+    <div className="qrs-container has-provider-mobile-bar">
       {/* Subtle Architectural Breadcrumb */}
       <div
         style={{
@@ -89,7 +92,7 @@ export default function UstadProfilePage() {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Link to="/explore" style={{ color: 'var(--ink-secondary)' }}>
-            Craftsmen
+            Service Providers
           </Link>
           <span>/</span>
           <Link
@@ -258,7 +261,7 @@ export default function UstadProfilePage() {
               <div style={{ marginTop: '18px', maxWidth: '420px' }}>
                 <AudioWavePlayer
                   src={ustad.voiceBioUrl}
-                  label="Recorded voice introduction by Ustad"
+                  label="Recorded voice introduction by provider"
                 />
               </div>
             )}
@@ -412,41 +415,34 @@ export default function UstadProfilePage() {
           </div>
 
           <div style={{ display: 'grid', gap: '10px', marginBottom: '18px' }}>
-            {services[0] ? (
-              <Link
-                to={`/services/${services[0]._id}`}
-                className="btn btn-primary btn-lg"
-                style={{ width: '100%' }}
-              >
-                <span>View 3-tier rates</span>
-                <ArrowRight size={16} />
-              </Link>
-            ) : (
-              <button
-                type="button"
-                onClick={() => notify(`Call ${ustad.phoneNumber} below to schedule your visit.`)}
-                className="btn btn-primary btn-lg"
-                style={{ width: '100%' }}
-              >
-                <span>Request direct visit</span>
-              </button>
-            )}
+            <Link
+              to={bookHref}
+              className="btn btn-primary btn-lg"
+              style={{ width: '100%' }}
+            >
+              <span>Book Service</span>
+              <ArrowRight size={16} />
+            </Link>
 
-            <a
-              href={`tel:${ustad.phoneNumber}`}
+            <button
+              type="button"
+              onClick={() =>
+                notify('Protected chat, voice messages, call & location sharing unlock inside your booking workspace — personal numbers stay private.')
+              }
               className="btn btn-secondary btn-lg"
               style={{ width: '100%' }}
             >
-              <PhoneCall size={15} />
-              <span>Call {ustad.phoneNumber}</span>
-            </a>
+              <MessageSquare size={15} />
+              <span>Message on Platform</span>
+            </button>
           </div>
 
           <div className="direct-settlement-box" style={{ marginBottom: '20px' }}>
             <ShieldCheck size={17} color="var(--accent)" style={{ flexShrink: 0, marginTop: '2px' }} />
             <div>
-              <strong style={{ color: 'var(--ink-primary)' }}>Zero commission.</strong> You pay
-              nothing online — settle directly with {ustad.fullName.split(' ')[0]} after work.
+              <strong style={{ color: 'var(--ink-primary)' }}>Protected platform contact.</strong>{' '}
+              Communicate via QuickRepair chat, voice notes, call & location — zero commission,
+              direct settlement after work.
             </div>
           </div>
 
@@ -488,6 +484,22 @@ export default function UstadProfilePage() {
             />
           </div>
         </aside>
+      </div>
+
+      {/* Mobile Sticky Bottom Bar (< 768px) */}
+      <div className="provider-mobile-bar">
+        <div>
+          <div style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '17px', fontWeight: 700, color: 'var(--ink-primary)' }}>
+            PKR {ustad.startingVisitFeePkr || 500}
+          </div>
+          <div style={{ fontSize: '12px', color: 'var(--ink-tertiary)' }}>
+            Starting visit · Rs. 0 fee
+          </div>
+        </div>
+        <Link to={bookHref} className="btn btn-primary" style={{ padding: '11px 20px' }}>
+          <span>Book Service</span>
+          <ArrowRight size={15} />
+        </Link>
       </div>
     </div>
   );

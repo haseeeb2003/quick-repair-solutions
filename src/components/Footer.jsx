@@ -71,8 +71,8 @@ export default function Footer() {
               Platform
             </div>
             <ul style={{ listStyle: 'none', display: 'grid', gap: '10px', fontSize: '13.5px' }}>
-              <li><Link to="/explore" style={{ color: '#a8a8a0' }}>Find Local Ustads</Link></li>
-              <li><Link to="/signup?role=laborer" style={{ color: '#a8a8a0' }}>Register as Ustad</Link></li>
+              <li><Link to="/explore" style={{ color: '#a8a8a0' }}>Service Providers</Link></li>
+              <li><Link to="/signup?role=laborer" style={{ color: '#a8a8a0' }}>Join as Provider</Link></li>
               <li><Link to="/how-it-works" style={{ color: '#a8a8a0' }}>How It Works</Link></li>
               <li><Link to="/about" style={{ color: '#a8a8a0' }}>About & Mission</Link></li>
               <li><Link to="/trust-safety" style={{ color: '#a8a8a0' }}>Trust & Safety</Link></li>

@@ -3,14 +3,15 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 const User = require('./models/User');
 const Service = require('./models/Service');
+const Booking = require('./models/Booking');
 const { HARD_LABOR_TRADES } = require('./config/tradesAndLocations');
 
 const LABORER_SEED = [
-  // KARACHI (11 Ustads across neighborhoods & all 9 trades)
+  // KARACHI (11 Service Providers across neighborhoods & all 9 trades)
   {
-    fullName: 'Ustad Ahmed Khan',
+    fullName: 'Ahmed Khan',
     phoneNumber: '03001110004',
-    email: 'ahmed.ustad@qrs.pk',
+    email: 'ahmed.provider@qrs.pk',
     primaryTrade: 'electrical',
     profession: 'Master House & Solar Electrician (14 Yrs)',
     skills: ['House Wiring', 'Breaker & DB Panel', 'UPS & Inverter Setup', 'Solar Panel Wiring', 'Short Circuit Fault Repair'],
@@ -38,7 +39,7 @@ const LABORER_SEED = [
     phoneNumber: '03001110005',
     email: 'jabbar.plumber@qrs.pk',
     primaryTrade: 'plumbing',
-    profession: 'Senior Sanitary & Water Motor Ustad',
+    profession: 'Senior Sanitary & Water Motor Specialist',
     skills: ['Pipe Leak Repair', 'Water Motor & Pump Repair', 'Bathroom Sanitary Fitting', 'Overhead Tank Fitting', 'Drain & Sewerage Unblocking'],
     city: 'Karachi',
     area: 'Gulshan-e-Iqbal',
@@ -60,7 +61,7 @@ const LABORER_SEED = [
     bioUr: 'پی پی آر سی پائپ فٹنگ، پانی کی موٹر اور باتھ روم سینیٹری کے ماہر کاریگر۔ ایمرجنسی لیکیج کے لیے فوری دستیاب۔'
   },
   {
-    fullName: 'Ustad Wazeer Ali',
+    fullName: 'Wazeer Ali',
     phoneNumber: '03001110006',
     email: 'wazeer.ac@qrs.pk',
     primaryTrade: 'ac_hvac',
@@ -100,7 +101,7 @@ const LABORER_SEED = [
     avail: true,
     verified: true,
     score: 88,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.7,
     reviews: 31,
     jobs: 40,
@@ -112,7 +113,7 @@ const LABORER_SEED = [
     bioUr: 'دروازے، تالے، کچن کیبنٹ اور الماری کی مرمت و تیاری کے ماہر کارپینٹر۔'
   },
   {
-    fullName: 'Ustad Manzoor Raj Mistri',
+    fullName: 'Manzoor Hussain',
     phoneNumber: '03001110008',
     email: 'manzoor.mason@qrs.pk',
     primaryTrade: 'masonry',
@@ -152,7 +153,7 @@ const LABORER_SEED = [
     avail: true,
     verified: true,
     score: 86,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.7,
     reviews: 28,
     jobs: 35,
@@ -164,7 +165,7 @@ const LABORER_SEED = [
     bioUr: 'گھر اور آفس کا صاف ستھرا رنگ و روغن، سیم زدہ دیواروں کی مرمت اور فالس سیلنگ۔'
   },
   {
-    fullName: 'Sajjad Steel & Welding Ustad',
+    fullName: 'Sajjad Ali',
     phoneNumber: '03001110010',
     email: 'sajjad.welder@qrs.pk',
     primaryTrade: 'welding',
@@ -178,7 +179,7 @@ const LABORER_SEED = [
     avail: true,
     verified: true,
     score: 90,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.8,
     reviews: 33,
     jobs: 44,
@@ -194,7 +195,7 @@ const LABORER_SEED = [
     phoneNumber: '03001110011',
     email: 'nadeem.appliance@qrs.pk',
     primaryTrade: 'appliances',
-    profession: 'Automatic Washing Machine, Geyser & Oven Ustad',
+    profession: 'Automatic Washing Machine, Geyser & Oven Specialist',
     skills: ['Automatic Washing Machine', 'Gas & Electric Geyser Repair', 'Microwave Oven & Air Fryer', 'LED TV Wall Mounting', 'Water Purifier (RO Plant)'],
     city: 'Karachi',
     area: 'Federal B Area',
@@ -204,7 +205,7 @@ const LABORER_SEED = [
     avail: true,
     verified: false,
     score: 83,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.6,
     reviews: 22,
     jobs: 29,
@@ -230,7 +231,7 @@ const LABORER_SEED = [
     avail: true,
     verified: true,
     score: 89,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.8,
     reviews: 41,
     jobs: 53,
@@ -242,7 +243,7 @@ const LABORER_SEED = [
     bioUr: 'زیر زمین اور چھت کی ٹینکی کی جراثیم کش صفائی، صوفہ واش اور شفٹنگ مزدور۔'
   },
   {
-    fullName: 'Kamran Bijli Ustad',
+    fullName: 'Kamran Siddiqui',
     phoneNumber: '03001110013',
     email: 'kamran.elec@qrs.pk',
     primaryTrade: 'electrical',
@@ -256,7 +257,7 @@ const LABORER_SEED = [
     avail: true,
     verified: true,
     score: 85,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.7,
     reviews: 19,
     jobs: 24,
@@ -268,7 +269,7 @@ const LABORER_SEED = [
     bioUr: 'ڈی ایچ اے اور کلفٹن میں ایمرجنسی بجلی فالٹ، چینج اوور اور لائٹنگ کے ماہر۔'
   },
   {
-    fullName: 'Rizwan Sanitary Ustad',
+    fullName: 'Rizwan Malik',
     phoneNumber: '03001110014',
     email: 'rizwan.plumb@qrs.pk',
     primaryTrade: 'plumbing',
@@ -294,9 +295,9 @@ const LABORER_SEED = [
     bioUr: 'ملیر اور ماڈل کالونی میں پلمبنگ، پریشر پمپ اور نلکوں کی مرمت۔'
   },
 
-  // LAHORE (6 Ustads)
+  // LAHORE (6 Service Providers)
   {
-    fullName: 'Ustad Tariq Mahmood',
+    fullName: 'Tariq Mahmood',
     phoneNumber: '03001110015',
     email: 'tariq.elec@qrs.pk',
     primaryTrade: 'electrical',
@@ -319,7 +320,7 @@ const LABORER_SEED = [
     respMin: 7,
     sub: { skillQuality: 5.0, punctuality: 4.9, behavior: 4.9, fairPricing: 4.8 },
     bio: '3-phase distribution board load balancing, 5kW-15kW hybrid solar inverter installation, and concealed copper house wiring across Johar Town & Wapda Town.',
-    bioUr: 'جوہر ٹاؤن لاہور میں تھری فیز وائرنگ، ڈی بی بورڈ اور سولر سسٹم کے ماہر استاد۔'
+    bioUr: 'جوہر ٹاؤن لاہور میں تھری فیز وائرنگ، ڈی بی بورڈ اور سولر سسٹم کے ماہر سروس پرووائیڈر۔'
   },
   {
     fullName: 'Bashir Ahmed Plumber',
@@ -348,7 +349,7 @@ const LABORER_SEED = [
     bioUr: 'گلبرگ اور ماڈل ٹاؤن میں باتھ روم سینیٹری اور بند سیوریج لائن کھولنے کے ماہر۔'
   },
   {
-    fullName: 'Irfan Cooling Ustad',
+    fullName: 'Irfan Malik',
     phoneNumber: '03001110017',
     email: 'irfan.ac@qrs.pk',
     primaryTrade: 'ac_hvac',
@@ -374,7 +375,7 @@ const LABORER_SEED = [
     bioUr: 'ڈی ایچ اے لاہور میں انورٹر اے سی کارڈ مرمت، لیک ٹیسٹنگ اور سروس۔'
   },
   {
-    fullName: 'Shafiq Woodcraft Ustad',
+    fullName: 'Shafiq Ahmed',
     phoneNumber: '03001110018',
     email: 'shafiq.carpenter@qrs.pk',
     primaryTrade: 'carpentry',
@@ -388,7 +389,7 @@ const LABORER_SEED = [
     avail: true,
     verified: true,
     score: 87,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.7,
     reviews: 27,
     jobs: 34,
@@ -414,7 +415,7 @@ const LABORER_SEED = [
     avail: true,
     verified: false,
     score: 82,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.6,
     reviews: 21,
     jobs: 28,
@@ -426,7 +427,7 @@ const LABORER_SEED = [
     bioUr: 'علامہ اقبال ٹاؤن لاہور میں ٹائل، ماربل اور کلر زدہ دیواروں کی مرمت۔'
   },
   {
-    fullName: 'Dilshad Deco & Paint Ustad',
+    fullName: 'Dilshad Hussain',
     phoneNumber: '03001110020',
     email: 'dilshad.paint@qrs.pk',
     primaryTrade: 'painting',
@@ -440,7 +441,7 @@ const LABORER_SEED = [
     avail: true,
     verified: true,
     score: 88,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.8,
     reviews: 25,
     jobs: 33,
@@ -452,9 +453,9 @@ const LABORER_SEED = [
     bioUr: 'لاہور کینٹ میں گھر کی پینٹنگ اور فرنیچر پالش کے ماہر۔'
   },
 
-  // ISLAMABAD & RAWALPINDI (5 Ustads)
+  // ISLAMABAD & RAWALPINDI (5 Service Providers)
   {
-    fullName: 'Ustad Gulzar Khan',
+    fullName: 'Gulzar Khan',
     phoneNumber: '03001110021',
     email: 'gulzar.elec@qrs.pk',
     primaryTrade: 'electrical',
@@ -480,7 +481,7 @@ const LABORER_SEED = [
     bioUr: 'اسلام آباد سیکٹر ایف ٹین اور الیون میں سولر اور ہاؤس وائرنگ کے ماہر۔'
   },
   {
-    fullName: 'Qasim Heating & Plumbing Ustad',
+    fullName: 'Qasim Shah',
     phoneNumber: '03001110022',
     email: 'qasim.plumber@qrs.pk',
     primaryTrade: 'plumbing',
@@ -506,7 +507,7 @@ const LABORER_SEED = [
     bioUr: 'اسلام آباد میں گیزر فٹنگ، گرم پانی کی لائن اور باتھ روم سینیٹری کے ماہر۔'
   },
   {
-    fullName: 'Zafar Appliance & Geyser Ustad',
+    fullName: 'Zafar Iqbal',
     phoneNumber: '03001110023',
     email: 'zafar.app@qrs.pk',
     primaryTrade: 'appliances',
@@ -520,7 +521,7 @@ const LABORER_SEED = [
     avail: true,
     verified: true,
     score: 87,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.7,
     reviews: 24,
     jobs: 31,
@@ -536,7 +537,7 @@ const LABORER_SEED = [
     phoneNumber: '03001110024',
     email: 'rafaqat.weld@qrs.pk',
     primaryTrade: 'welding',
-    profession: 'Double-Glazed Aluminum Window & Iron Gate Ustad',
+    profession: 'Double-Glazed Aluminum Window & Iron Gate Specialist',
     skills: ['Aluminum Sliding Windows', 'Tempered Glass Door Fitting', 'Main Gate & Hinge Welding', 'Safety Window Grills'],
     city: 'Rawalpindi',
     area: 'Satellite Town & Commercial Market',
@@ -546,7 +547,7 @@ const LABORER_SEED = [
     avail: true,
     verified: true,
     score: 89,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.8,
     reviews: 30,
     jobs: 39,
@@ -562,7 +563,7 @@ const LABORER_SEED = [
     phoneNumber: '03001110025',
     email: 'imtiaz.ac@qrs.pk',
     primaryTrade: 'ac_hvac',
-    profession: 'Heat-and-Cool Inverter AC & Freezer Ustad',
+    profession: 'Heat-and-Cool Inverter AC & Freezer Specialist',
     skills: ['Split & Inverter AC Service', 'AC Gas Refilling (R410/R22)', 'PCB & Compressor Repair', 'Deep Freezer & Dispenser'],
     city: 'Rawalpindi',
     area: 'Bahria Town Rawalpindi',
@@ -572,7 +573,7 @@ const LABORER_SEED = [
     avail: true,
     verified: true,
     score: 86,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.7,
     reviews: 23,
     jobs: 30,
@@ -584,13 +585,13 @@ const LABORER_SEED = [
     bioUr: 'بحریہ ٹاؤن راولپنڈی میں ہیٹ اینڈ کول انورٹر اے سی اور فریزر کے ماہر۔'
   },
 
-  // HYDERABAD & FAISALABAD (4 Ustads)
+  // HYDERABAD & FAISALABAD (4 Service Providers)
   {
     fullName: 'Ghulam Mustafa Electrician',
     phoneNumber: '03001110026',
     email: 'mustafa.hyd@qrs.pk',
     primaryTrade: 'electrical',
-    profession: 'Solar Inverter, UPS & House Wiring Ustad',
+    profession: 'Solar Inverter, UPS & House Wiring Specialist',
     skills: ['Solar Panel Wiring', 'UPS & Inverter Setup', 'House Wiring', 'Ceiling Fan & Lights'],
     city: 'Hyderabad',
     area: 'Latifabad',
@@ -600,7 +601,7 @@ const LABORER_SEED = [
     avail: true,
     verified: true,
     score: 90,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.8,
     reviews: 29,
     jobs: 38,
@@ -612,7 +613,7 @@ const LABORER_SEED = [
     bioUr: 'لطیف آباد اور قاسم آباد حیدرآباد میں سولر، یو پی ایس اور بجلی وائرنگ کے ماہر۔'
   },
   {
-    fullName: 'Allah Dino Plumber & Motor Ustad',
+    fullName: 'Allah Dino',
     phoneNumber: '03001110027',
     email: 'allahdino.hyd@qrs.pk',
     primaryTrade: 'plumbing',
@@ -626,7 +627,7 @@ const LABORER_SEED = [
     avail: true,
     verified: false,
     score: 84,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.7,
     reviews: 18,
     jobs: 25,
@@ -638,7 +639,7 @@ const LABORER_SEED = [
     bioUr: 'قاسم آباد حیدرآباد میں پانی کی موٹر اور پائپ فٹنگ کے تجربہ کار کاریگر۔'
   },
   {
-    fullName: 'Mubashir AC & Fridge Ustad',
+    fullName: 'Mubashir Hassan',
     phoneNumber: '03001110028',
     email: 'mubashir.fsd@qrs.pk',
     primaryTrade: 'ac_hvac',
@@ -652,7 +653,7 @@ const LABORER_SEED = [
     avail: true,
     verified: true,
     score: 89,
-    tier: 'Trusted Ustad',
+    tier: 'Trusted Pro',
     rating: 4.8,
     reviews: 26,
     jobs: 34,
@@ -830,7 +831,7 @@ async function seedDatabase() {
       titleUr: `${item.area} میں ${tradeMeta.nameUr} کی معیاری سروس`,
       category: item.primaryTrade,
       subSkills: item.skills,
-      description: `${item.bio}\n\n• 100% Free Appointment Booking on QRS\n• Direct cash or bank transfer settlement with Ustad after your satisfaction\n• Tools & digital fault inspection included on visit.`,
+      description: `${item.bio}\n\n• 100% Free Appointment Booking on QuickRepair\n• Direct cash or bank transfer settlement with your Service Provider after your satisfaction\n• Tools & digital fault inspection included on visit.`,
       descriptionUr: item.bioUr,
       startingPricePkr: item.visitFee,
       packages: [
@@ -869,12 +870,12 @@ async function seedDatabase() {
       galleryUrls: [tradeMeta.image],
       faqs: [
         {
-          question: 'Do I pay anything online on Quick Repair Solutions?',
-          answer: 'No! QRS charges Rs. 0 platform fee. You settle directly with the Ustad after inspection or work completion.'
+          question: 'Do I pay anything online on QuickRepair?',
+          answer: 'No! QuickRepair charges Rs. 0 platform fee. You settle directly with the Service Provider after inspection or work completion.'
         },
         {
           question: 'What if spare parts or materials are needed?',
-          answer: 'You can provide your own parts or ask the Ustad to purchase genuine parts with a shop receipt.'
+          answer: 'You can provide your own parts or ask the Service Provider to purchase genuine parts with a shop receipt.'
         }
       ],
       emergencySameDay: item.avail,
@@ -934,17 +935,131 @@ async function seedDatabase() {
     }
   }
 
-  // Pre-save 2 favorite ustads on Ali Raza's client account so /saved looks great right away
+  // Pre-save 3 favorite providers on Ali Raza's client account so /saved looks great right away
   if (createdClients[0] && createdLaborers.length >= 3) {
     createdClients[0].savedLaborers = [createdLaborers[0]._id, createdLaborers[1]._id, createdLaborers[2]._id];
     await createdClients[0].save();
   }
 
+  // Seed realistic sample bookings across statuses
+  await Booking.deleteMany({});
+  if (createdClients[0] && createdLaborers.length >= 3) {
+    const today = new Date().toISOString().split('T')[0];
+    const tomorrowDate = new Date();
+    tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+    const tomorrow = tomorrowDate.toISOString().split('T')[0];
+    const ahmedSrv = await Service.findOne({ laborer: createdLaborers[0]._id });
+    const jabbarSrv = await Service.findOne({ laborer: createdLaborers[1]._id });
+    const wazeerSrv = await Service.findOne({ laborer: createdLaborers[2]._id });
+
+    await Booking.insertMany([
+      {
+        bookingCode: 'QR-1041',
+        client: createdClients[0]._id,
+        provider: createdLaborers[0]._id,
+        service: ahmedSrv?._id || null,
+        serviceTitle: ahmedSrv?.title || 'House Wiring & Breaker Panel Service',
+        tradeCategory: 'electrical',
+        packageName: 'Standard Repair Job',
+        estimatedRatePkr: 1500,
+        urgency: 'scheduled',
+        scheduledDate: today,
+        timeSlot: 'Afternoon (12 PM – 4 PM)',
+        city: 'Karachi',
+        area: 'Gulshan-e-Iqbal',
+        addressLine: 'House B-42, Block 13-D/2, Gulshan-e-Iqbal',
+        landmark: 'Near Practical Center',
+        clientLocation: { type: 'Point', coordinates: [67.0931, 24.9212] },
+        problemNote: 'Main distribution board breaker keeps tripping when kitchen appliances run.',
+        status: 'en_route',
+        etaMinutes: 20,
+        expectedArrivalAt: new Date(Date.now() + 20 * 60 * 1000),
+        timeline: [
+          { status: 'requested', label: 'Booking requested by homeowner', actorRole: 'client' },
+          { status: 'accepted', label: 'Confirmed by service provider', actorRole: 'provider' },
+          { status: 'en_route', label: 'Service provider on the way (ETA ~20 mins)', actorRole: 'provider' }
+        ]
+      },
+      {
+        bookingCode: 'QR-1042',
+        client: (createdClients[1] || createdClients[0])._id,
+        provider: createdLaborers[0]._id,
+        service: ahmedSrv?._id || null,
+        serviceTitle: ahmedSrv?.title || 'UPS & Solar Inverter Checkup',
+        tradeCategory: 'electrical',
+        packageName: 'Visit & Fault Diagnosis',
+        estimatedRatePkr: 500,
+        urgency: 'scheduled',
+        scheduledDate: tomorrow,
+        timeSlot: 'Morning (9 AM – 12 PM)',
+        city: 'Karachi',
+        area: 'DHA & Clifton',
+        addressLine: '44-C, Lane 6, Bukhari Commercial, DHA Phase 6',
+        landmark: 'Opposite Meezan Bank',
+        clientLocation: { type: 'Point', coordinates: [67.0581, 24.8051] },
+        problemNote: 'Hybrid solar inverter battery backup changeover delay checkup needed.',
+        status: 'requested',
+        timeline: [{ status: 'requested', label: 'Booking requested by homeowner', actorRole: 'client' }]
+      },
+      {
+        bookingCode: 'QR-1039',
+        client: createdClients[0]._id,
+        provider: createdLaborers[1]._id,
+        service: jabbarSrv?._id || null,
+        serviceTitle: jabbarSrv?.title || 'Pipe Leak & Water Motor Service',
+        tradeCategory: 'plumbing',
+        packageName: 'Visit & Fault Diagnosis',
+        estimatedRatePkr: 500,
+        urgency: 'scheduled',
+        scheduledDate: tomorrow,
+        timeSlot: 'Evening (4 PM – 8 PM)',
+        city: 'Karachi',
+        area: 'Gulshan-e-Iqbal',
+        addressLine: 'House B-42, Block 13-D/2, Gulshan-e-Iqbal',
+        landmark: 'Near Practical Center',
+        clientLocation: { type: 'Point', coordinates: [67.0931, 24.9212] },
+        problemNote: 'Overhead tank automatic float switch & kitchen mixer tap dripping.',
+        status: 'accepted',
+        timeline: [
+          { status: 'requested', label: 'Booking requested by homeowner', actorRole: 'client' },
+          { status: 'accepted', label: 'Confirmed by service provider', actorRole: 'provider' }
+        ]
+      },
+      {
+        bookingCode: 'QR-1035',
+        client: createdClients[0]._id,
+        provider: createdLaborers[2]._id,
+        service: wazeerSrv?._id || null,
+        serviceTitle: wazeerSrv?.title || 'Split Inverter AC Service',
+        tradeCategory: 'ac_hvac',
+        packageName: 'Standard Repair Job',
+        estimatedRatePkr: 1800,
+        urgency: 'scheduled',
+        scheduledDate: today,
+        timeSlot: 'Morning (9 AM – 12 PM)',
+        city: 'Karachi',
+        area: 'Gulshan-e-Iqbal',
+        addressLine: 'House B-42, Block 13-D/2, Gulshan-e-Iqbal',
+        landmark: 'Near Practical Center',
+        clientLocation: { type: 'Point', coordinates: [67.0931, 24.9212] },
+        problemNote: '1.5-ton DC Inverter split AC indoor unit chemical wash & pressure check.',
+        status: 'completed',
+        timeline: [
+          { status: 'requested', label: 'Booking requested by homeowner', actorRole: 'client' },
+          { status: 'accepted', label: 'Confirmed by service provider', actorRole: 'provider' },
+          { status: 'work_done', label: 'Work marked finished', actorRole: 'provider' },
+          { status: 'completed', label: 'Job confirmed completed by homeowner', actorRole: 'client' }
+        ]
+      }
+    ]);
+  }
+
   await User.syncIndexes();
   await Service.syncIndexes();
+  await Booking.syncIndexes();
 
   console.log(
-    `Phase 1 Seeding Complete: 1 Admin, ${createdClients.length} Clients, ${createdLaborers.length} Hard-Labor Ustads, ${serviceCounter} Services.`
+    `Seeding Complete: 1 Admin, ${createdClients.length} Homeowners, ${createdLaborers.length} Service Providers, ${serviceCounter} Services, 4 Bookings.`
   );
   await mongoose.disconnect();
 }

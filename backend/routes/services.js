@@ -93,6 +93,8 @@ router.get('/', async (req, res) => {
       items = items.map((srv) => {
         const lab = srv.laborerDoc;
         delete lab.password;
+        delete lab.phoneNumber;
+        delete lab.email;
         delete lab.resetOtpCode;
         delete lab.resetOtpExpiresAt;
         const distanceKm = Math.round((srv.distanceMeters / 1000) * 10) / 10;
@@ -112,7 +114,7 @@ router.get('/', async (req, res) => {
       const docs = await Service.find(match)
         .populate(
           'laborer',
-          'fullName phoneNumber avatarUrl primaryTrade profession skills city area isAvailableNow credibility verification voiceBioUrl startingVisitFeePkr location'
+          'fullName avatarUrl primaryTrade profession skills city area isAvailableNow credibility verification voiceBioUrl startingVisitFeePkr location'
         )
         .limit(120)
         .lean();
@@ -173,7 +175,7 @@ router.get('/:id', async (req, res) => {
     const service = await Service.findById(id)
       .populate(
         'laborer',
-        'fullName phoneNumber avatarUrl primaryTrade profession skills bio bioUr voiceBioUrl experienceYears startingVisitFeePkr city area isAvailableNow workingHours serviceRadiusKm location credibility verification portfolioPhotos workHistoryHighlights'
+        'fullName avatarUrl primaryTrade profession skills bio bioUr voiceBioUrl experienceYears startingVisitFeePkr city area isAvailableNow workingHours serviceRadiusKm location credibility verification portfolioPhotos workHistoryHighlights'
       )
       .lean();
 

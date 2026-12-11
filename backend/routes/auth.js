@@ -149,11 +149,11 @@ router.post('/signup', async (req, res) => {
         primaryTrade: tradeMeta ? tradeMeta.id : primaryTrade || 'electrical',
         profession:
           profession ||
-          (tradeMeta ? `Skilled ${tradeMeta.nameEn} Specialist` : 'Skilled Trade Ustad'),
+          (tradeMeta ? `${tradeMeta.nameEn} Specialist` : 'Home Repair Service Provider'),
         skills: parsedSkills,
         bio:
           bio ||
-          `Experienced ${tradeMeta ? tradeMeta.nameEn.toLowerCase() : 'repair'} ustad serving ${area}, ${city}. Direct on-site inspection and reliable workmanship.`,
+          `Experienced ${tradeMeta ? tradeMeta.nameEn.toLowerCase() : 'repair'} service provider serving ${area}, ${city}. Direct on-site inspection and reliable workmanship.`,
         bioUr: bioUr || '',
         voiceBioUrl: voiceBioUrl || '',
         experienceYears: Number(experienceYears) || 3,
@@ -163,7 +163,7 @@ router.post('/signup', async (req, res) => {
         isAvailableNow: true,
         credibility: {
           score: 74,
-          tier: 'New Worker',
+          tier: 'New Provider',
           averageRating: 0,
           totalReviews: 0,
           completedJobs: 0,

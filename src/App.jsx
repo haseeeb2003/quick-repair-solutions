@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import { useApp } from './context/AppContext';
 import Navbar from './components/Navbar';
 import SmartGuideBar from './components/SmartGuideBar';
@@ -10,12 +10,13 @@ const HomePage = lazy(() => import('./pages/HomePage'));
 const ExplorePage = lazy(() => import('./pages/ExplorePage'));
 const UstadProfilePage = lazy(() => import('./pages/UstadProfilePage'));
 const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
+const BookingPage = lazy(() => import('./pages/BookingPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const SignupPage = lazy(() => import('./pages/SignupPage'));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
 const SavedPage = lazy(() => import('./pages/SavedPage'));
 const ProfileSettingsPage = lazy(() => import('./pages/ProfileSettingsPage'));
-const DashboardPreviewPage = lazy(() => import('./pages/DashboardPreviewPage'));
 
 const HowItWorksPage = lazy(() =>
   import('./pages/InfoPages').then((m) => ({ default: m.HowItWorksPage }))
@@ -55,9 +56,18 @@ function PageLoader() {
 
 function ProtectedRoute({ children }) {
   const { user, authLoading } = useApp();
+  const location = useLocation();
   if (authLoading) return <PageLoader />;
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user) {
+    const redirect = encodeURIComponent(location.pathname + location.search);
+    return <Navigate to={`/login?redirect=${redirect}`} replace />;
+  }
   return children;
+}
+
+function LegacyProviderRedirect() {
+  const { id } = useParams();
+  return <Navigate to={`/provider/${id}`} replace />;
 }
 
 export default function App() {
@@ -77,8 +87,17 @@ export default function App() {
             <Route path="/explore" element={<ExplorePage />} />
             <Route path="/services" element={<ExplorePage />} />
             <Route path="/services/:id" element={<ServiceDetailPage />} />
-            <Route path="/ustad/:id" element={<UstadProfilePage />} />
+            <Route path="/ustad/:id" element={<LegacyProviderRedirect />} />
             <Route path="/provider/:id" element={<UstadProfilePage />} />
+
+            <Route
+              path="/book/:providerId"
+              element={
+                <ProtectedRoute>
+                  <BookingPage />
+                </ProtectedRoute>
+              }
+            />
 
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
@@ -104,7 +123,15 @@ export default function App() {
               path="/dashboard"
               element={
                 <ProtectedRoute>
-                  <DashboardPreviewPage />
+                  <DashboardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/bookings/:id"
+              element={
+                <ProtectedRoute>
+                  <DashboardPage />
                 </ProtectedRoute>
               }
             />

@@ -86,7 +86,7 @@ router.get('/', async (req, res) => {
 
       docs = await User.aggregate([
         geoStage,
-        { $project: { password: 0, resetOtpCode: 0, resetOtpExpiresAt: 0 } },
+        { $project: { password: 0, phoneNumber: 0, email: 0, resetOtpCode: 0, resetOtpExpiresAt: 0 } },
         { $limit: 120 }
       ]);
 
@@ -110,7 +110,7 @@ router.get('/', async (req, res) => {
       });
     } else {
       const rawUsers = await User.find(baseMatch)
-        .select('-password -resetOtpCode -resetOtpExpiresAt')
+        .select('-password -phoneNumber -email -resetOtpCode -resetOtpExpiresAt')
         .limit(120)
         .lean();
 
@@ -162,24 +162,25 @@ router.get('/', async (req, res) => {
     return res.json({
       count: enriched.length,
       hasGeo,
+      providers: enriched,
       ustads: enriched
     });
   } catch (err) {
-    console.error('GET /api/ustads error:', err);
-    return res.status(500).json({ error: 'Failed to search nearby skilled laborers' });
+    console.error('GET /api/providers error:', err);
+    return res.status(500).json({ error: 'Failed to search nearby service providers' });
   }
 });
 
-// GET /api/ustads/:id — Full Public Ustad Profile + Active Services
+// GET /api/providers/:id — Full Public Service Provider Profile (Phone strictly stripped!)
 router.get('/:id', async (req, res) => {
   try {
     const { id } = req.params;
     if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(404).json({ error: 'Ustad profile not found' });
+      return res.status(404).json({ error: 'Service provider profile not found' });
     }
     const user = await User.findById(id);
     if (!user || !['laborer', 'serviceProvider'].includes(user.role)) {
-      return res.status(404).json({ error: 'Ustad profile not found' });
+      return res.status(404).json({ error: 'Service provider profile not found' });
     }
 
     const services = await Service.find({ laborer: user._id, isActive: true })
@@ -187,6 +188,8 @@ router.get('/:id', async (req, res) => {
       .lean();
 
     const serialized = serializeUser(user);
+    delete serialized.phoneNumber;
+    delete serialized.email;
     const { lat, lng } = req.query;
     if (lat && lng && user.location?.coordinates?.length === 2) {
       serialized.distanceKm = haversineKm(
@@ -200,12 +203,13 @@ router.get('/:id', async (req, res) => {
     }
 
     return res.json({
+      provider: serialized,
       ustad: serialized,
       services
     });
   } catch (err) {
-    console.error('GET /api/ustads/:id error:', err);
-    return res.status(500).json({ error: 'Failed to load Ustad profile' });
+    console.error('GET /api/providers/:id error:', err);
+    return res.status(500).json({ error: 'Failed to load service provider profile' });
   }
 });
 

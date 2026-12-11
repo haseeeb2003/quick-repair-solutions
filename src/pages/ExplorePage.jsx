@@ -229,7 +229,7 @@ export default function ExplorePage() {
                     boxShadow: browseMode === 'ustads' ? 'var(--shadow-subtle)' : 'none'
                   }}
                 >
-                  Ustads
+                  Providers
                 </button>
                 <button
                   type="button"
@@ -293,7 +293,7 @@ export default function ExplorePage() {
               <span>
                 {loading
                   ? 'Searching nearby craftsmen...'
-                  : `${totalCount} ${browseMode === 'ustads' ? 'craftsmen' : 'service packages'} near ${viewerLocation.area}`}
+                  : `${totalCount} ${browseMode === 'ustads' ? 'service providers' : 'service packages'} near ${viewerLocation.area}`}
               </span>
               {(category !== 'all' || city !== 'all' || q || availableNow || verifiedOnly || radiusKm !== 'all') && (
                 <button
@@ -356,7 +356,7 @@ export default function ExplorePage() {
                 radiusKm={radiusKm}
                 ustads={mapUstads}
                 height="calc(100vh - 220px)"
-                onSelectUstad={(id) => navigate(`/ustad/${id}`)}
+                onSelectUstad={(id) => navigate(`/provider/${id}`)}
               />
             </div>
           )}

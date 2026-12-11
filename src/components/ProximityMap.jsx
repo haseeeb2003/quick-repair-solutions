@@ -100,7 +100,7 @@ export default function ProximityMap({
       });
 
       const marker = L.marker([uLat, uLng], { icon: pinIcon }).addTo(group);
-      const safeName = String(u.fullName || 'Ustad').replace(/[<>&"]/g, '');
+      const safeName = String(u.fullName || 'Service Provider').replace(/[<>&"]/g, '');
       const safeProf = String(u.profession || '').replace(/[<>&"]/g, '');
       const safeArea = String(u.area || u.city || '').replace(/[<>&"]/g, '');
 

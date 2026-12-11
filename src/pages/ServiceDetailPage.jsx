@@ -6,9 +6,10 @@ import {
   Star,
   ShieldCheck,
   Clock,
-  PhoneCall,
+  MessageSquare,
   Heart,
-  Check
+  Check,
+  ArrowRight
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { apiRequest, resolveMediaUrl } from '../api/client';
@@ -109,7 +110,7 @@ export default function ServiceDetailPage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <Link to="/explore?tab=services">Packages</Link>
           <span>/</span>
-          <Link to={`/ustad/${lab._id}`}>{lab.fullName}</Link>
+          <Link to={`/provider/${lab._id}`}>{lab.fullName}</Link>
         </div>
 
         <button
@@ -143,7 +144,7 @@ export default function ServiceDetailPage() {
 
           {/* Craftsman Strip */}
           <Link
-            to={`/ustad/${lab._id}`}
+            to={`/provider/${lab._id}`}
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -359,49 +360,32 @@ export default function ServiceDetailPage() {
               </div>
             )}
 
-            {visitRequested ? (
-              <div
-                style={{
-                  padding: '14px',
-                  borderRadius: 'var(--radius-sm)',
-                  background: 'var(--bg-stone)',
-                  border: '1px solid var(--ink-primary)',
-                  marginBottom: '10px',
-                  fontSize: '13.5px'
-                }}
-              >
-                <strong>Ready to connect:</strong> Dial <strong>{lab.phoneNumber}</strong> to
-                confirm your <strong>{currentPkg.tierName}</strong> slot (Est. PKR{' '}
-                {totalEstimatePkr} direct).
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setVisitRequested(true);
-                  notify(`Selected ${currentPkg.tierName} (PKR ${totalEstimatePkr} direct).`);
-                }}
-                className="btn btn-primary btn-lg"
-                style={{ width: '100%', marginBottom: '10px' }}
-              >
-                Select scope & connect
-              </button>
-            )}
+            <Link
+              to={`/book/${lab._id}?service=${service._id}&tier=${activeTierIdx}`}
+              className="btn btn-primary btn-lg"
+              style={{ width: '100%', marginBottom: '10px' }}
+            >
+              <span>Book Service</span>
+              <ArrowRight size={15} />
+            </Link>
 
-            <a
-              href={`tel:${lab.phoneNumber}`}
+            <button
+              type="button"
+              onClick={() =>
+                notify('All communication happens securely inside QuickRepair chat, voice & call — personal phone numbers remain private.')
+              }
               className="btn btn-secondary btn-lg"
               style={{ width: '100%', marginBottom: '16px' }}
             >
-              <PhoneCall size={15} />
-              <span>Call {lab.phoneNumber}</span>
-            </a>
+              <MessageSquare size={15} />
+              <span>Message on Platform</span>
+            </button>
 
             <div className="direct-settlement-box">
               <ShieldCheck size={16} color="var(--accent)" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
-                <strong style={{ color: 'var(--ink-primary)' }}>No online checkout.</strong> Settle
-                directly with the Ustad after work completion.
+                <strong style={{ color: 'var(--ink-primary)' }}>Private & commission-free.</strong>{' '}
+                Phone numbers stay protected; settle directly on-site after work.
               </div>
             </div>
           </div>

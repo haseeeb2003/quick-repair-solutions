@@ -5,11 +5,13 @@ import {
   MapPin,
   Navigation,
   ArrowRight,
-  ArrowUpRight
+  ArrowUpRight,
+  Compass
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { apiRequest } from '../api/client';
 import UstadCard from '../components/UstadCard';
+import TradeIcon from '../components/TradeIcon';
 import ListenButton from '../components/ListenButton';
 
 export default function HomePage() {
@@ -24,12 +26,14 @@ export default function HomePage() {
 
   const navigate = useNavigate();
   const [searchText, setSearchText] = useState('');
-  const [nearbyUstads, setNearbyUstads] = useState([]);
-  const [loadingUstads, setLoadingUstads] = useState(true);
+  const [activeCategory, setActiveCategory] = useState('all');
+  const [nearbyProviders, setNearbyProviders] = useState([]);
+  const [loadingProviders, setLoadingProviders] = useState(true);
   const [howTab, setHowTab] = useState('client');
 
   useEffect(() => {
-    setLoadingUstads(true);
+    let cancelled = false;
+    setLoadingProviders(true);
     const params = new URLSearchParams({
       lat: String(viewerLocation.lat),
       lng: String(viewerLocation.lng),
@@ -37,11 +41,23 @@ export default function HomePage() {
       sort: 'smart_match',
       limit: '6'
     });
-    apiRequest(`/api/ustads?${params.toString()}`)
-      .then((res) => setNearbyUstads(res.ustads || []))
-      .catch(() => setNearbyUstads([]))
-      .finally(() => setLoadingUstads(false));
-  }, [viewerLocation.lat, viewerLocation.lng]);
+    if (activeCategory !== 'all') {
+      params.set('category', activeCategory);
+    }
+    apiRequest(`/api/providers?${params.toString()}`)
+      .then((res) => {
+        if (!cancelled) setNearbyProviders(res.providers || res.ustads || []);
+      })
+      .catch(() => {
+        if (!cancelled) setNearbyProviders([]);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingProviders(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [viewerLocation.lat, viewerLocation.lng, activeCategory]);
 
   const handleHeroSearch = (e) => {
     e.preventDefault();
@@ -59,15 +75,15 @@ export default function HomePage() {
               <span className="eyebrow-dot" />
               <span>
                 {lang === 'ur'
-                  ? 'مقامی تصدیق شدہ کاریگر · بغیر کسی کمیشن کے'
-                  : 'Verified Local Craftsmen · Zero Platform Commission'}
+                  ? 'مقامی تصدیق شدہ سروس پرووائیڈرز · بغیر کسی کمیشن کے'
+                  : 'Verified Service Providers · Zero Platform Commission'}
               </span>
             </div>
 
             <h1 className="home-hero-title">
               {lang === 'ur'
-                ? 'اپنے محلے کے قابلِ اعتماد اور ماہر استاد سے براہِ راست رابطہ کریں۔'
-                : 'Hire trusted local craftsmen closest to your doorstep.'}
+                ? 'اپنے علاقے کے قابلِ اعتماد سروس پرووائیڈرز کی خدمات باآسانی بک کریں۔'
+                : 'Book trusted local service providers closest to your doorstep.'}
             </h1>
 
             <p className="home-hero-sub">
@@ -175,7 +191,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Top Local Ustads Near Viewer */}
+      {/* Closest Local Service Providers with Inline Category Tabs */}
       <section style={{ padding: '64px 0 40px' }}>
         <div className="qrs-container">
           <div
@@ -185,7 +201,7 @@ export default function HomePage() {
               justifyContent: 'space-between',
               alignItems: 'flex-end',
               gap: '16px',
-              marginBottom: '28px'
+              marginBottom: '16px'
             }}
           >
             <div>
@@ -193,12 +209,12 @@ export default function HomePage() {
                 Near {viewerLocation.area}, {viewerLocation.city}
               </div>
               <h2 style={{ fontSize: '26px', fontWeight: 700 }}>
-                Highest-credibility craftsmen near you
+                Closest service providers near you
               </h2>
             </div>
 
             <Link
-              to="/explore"
+              to={activeCategory === 'all' ? '/explore' : `/explore?category=${activeCategory}`}
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -208,20 +224,76 @@ export default function HomePage() {
                 color: 'var(--ink-primary)'
               }}
             >
-              <span>Explore map & directory</span>
+              <span>View all on map</span>
               <ArrowRight size={15} />
             </Link>
           </div>
 
-          {loadingUstads ? (
+          {/* Interactive Horizontal Category Tabs Strip */}
+          <div
+            className="explore-trade-strip"
+            role="tablist"
+            aria-label="Filter nearby service providers by category"
+            style={{
+              borderBottom: '1px solid var(--border-hairline)',
+              marginBottom: '26px',
+              paddingTop: '4px'
+            }}
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCategory === 'all'}
+              onClick={() => setActiveCategory('all')}
+              className={`trade-tab-btn ${activeCategory === 'all' ? 'active' : ''}`}
+            >
+              <Compass size={15} />
+              <span>{lang === 'ur' ? 'تمام کیٹیگریز' : 'All Categories'}</span>
+            </button>
+
+            {trades.map((tr) => {
+              const isSelected = activeCategory === tr.id;
+              return (
+                <button
+                  key={tr.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveCategory(tr.id)}
+                  className={`trade-tab-btn ${isSelected ? 'active' : ''}`}
+                >
+                  <TradeIcon tradeId={tr.id} size={15} />
+                  <span>{lang === 'ur' ? tr.nameUr : tr.nameEn}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {loadingProviders ? (
             <div className="grid-3">
               {[1, 2, 3].map((n) => (
                 <div key={n} className="skeleton" style={{ height: '270px' }} />
               ))}
             </div>
+          ) : nearbyProviders.length === 0 ? (
+            <div
+              className="qrs-card"
+              style={{ padding: '44px 24px', textAlign: 'center' }}
+            >
+              <p style={{ fontSize: '15px', color: 'var(--ink-secondary)', marginBottom: '14px' }}>
+                No service providers found in this category right now.
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveCategory('all')}
+                className="btn btn-secondary btn-sm"
+              >
+                Show all categories
+              </button>
+            </div>
           ) : (
             <div className="grid-3">
-              {nearbyUstads.map((u) => (
+              {nearbyProviders.map((u) => (
                 <UstadCard key={u._id} ustad={u} />
               ))}
             </div>
@@ -340,7 +412,7 @@ export default function HomePage() {
                   color: howTab === 'laborer' ? '#ffffff' : 'var(--ink-secondary)'
                 }}
               >
-                For Ustads / کاریگر
+                For Service Providers
               </button>
             </div>
           </div>
@@ -361,7 +433,7 @@ export default function HomePage() {
                 {
                   num: '03',
                   title: 'Connect free & settle on site',
-                  desc: 'Schedule directly with zero online payment walls. Pay the Ustad directly only after inspecting completed work.'
+                  desc: 'Schedule in seconds with zero online payment walls. Communicate on the platform and settle directly on-site after work.'
                 }
               ].map((item) => (
                 <div key={item.num} className="qrs-card" style={{ padding: '26px' }}>
@@ -437,7 +509,7 @@ export default function HomePage() {
           >
             <div style={{ maxWidth: '580px' }}>
               <div className="eyebrow" style={{ color: '#9c9c94', marginBottom: '10px' }}>
-                For Skilled Tradespeople
+                For Service Providers
               </div>
               <h2 style={{ color: '#ffffff', fontSize: '28px', fontWeight: 700, marginBottom: '10px' }}>
                 Grow your daily work in your own neighborhood.

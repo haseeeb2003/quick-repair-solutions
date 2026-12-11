@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import ListenButton from '../components/ListenButton';
@@ -7,6 +7,8 @@ import ListenButton from '../components/ListenButton';
 export default function LoginPage() {
   const { login, notify } = useApp();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const redirectTo = searchParams.get('redirect');
 
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
@@ -21,10 +23,10 @@ export default function LoginPage() {
       setLoading(true);
       const loggedInUser = await login(identifier, password);
       notify(`Welcome back, ${loggedInUser.fullName}`);
-      if (loggedInUser.role === 'laborer' || loggedInUser.role === 'admin') {
-        navigate('/dashboard');
+      if (redirectTo && redirectTo.startsWith('/')) {
+        navigate(redirectTo, { replace: true });
       } else {
-        navigate('/explore');
+        navigate('/dashboard');
       }
     } catch (err) {
       setError(err.message || 'Login failed');
@@ -80,7 +82,7 @@ export default function LoginPage() {
               onClick={() => quickFill('03001110004')}
               className="btn btn-secondary btn-sm"
             >
-              Ustad Ahmed
+              Provider Ahmed
             </button>
             <button
               type="button"
@@ -177,7 +179,10 @@ export default function LoginPage() {
 
         <p style={{ textAlign: 'center', marginTop: '22px', fontSize: '13.5px', color: 'var(--ink-tertiary)' }}>
           Don’t have an account?{' '}
-          <Link to="/signup" style={{ color: 'var(--ink-primary)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+          <Link
+            to={redirectTo ? `/signup?redirect=${encodeURIComponent(redirectTo)}` : '/signup'}
+            style={{ color: 'var(--ink-primary)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+          >
             Sign up free
           </Link>
         </p>

@@ -122,7 +122,7 @@ export function AppProvider({ children }) {
             source: 'gps'
           };
           updateViewerLocation(next);
-          notify('GPS location updated! Showing closest Ustads near you.');
+          notify('GPS location updated! Showing closest service providers near you.');
           if (onSuccess) onSuccess(next);
         },
         () => {
@@ -187,7 +187,7 @@ export function AppProvider({ children }) {
 
   const toggleSavedItem = async (targetType, targetId) => {
     if (!user) {
-      notify('Please log in to save favorite Ustads & Services.', 'error');
+      notify('Please log in to save favorite service providers & packages.', 'error');
       return false;
     }
     const res = await apiRequest('/api/saved/toggle', {

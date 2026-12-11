@@ -17,7 +17,7 @@ export default function UstadCard({ ustad }) {
     <article className="ustad-card">
       <div>
         <div className="ustad-card-head">
-          <Link to={`/ustad/${ustad._id}`} className="ustad-avatar-wrap">
+          <Link to={`/provider/${ustad._id}`} className="ustad-avatar-wrap">
             <img
               src={resolveMediaUrl(ustad.avatarUrl)}
               alt={ustad.fullName}
@@ -38,7 +38,7 @@ export default function UstadCard({ ustad }) {
 
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-              <Link to={`/ustad/${ustad._id}`} className="ustad-name-link">
+              <Link to={`/provider/${ustad._id}`} className="ustad-name-link">
                 {ustad.fullName}
               </Link>
               {ustad.verification?.isIdentityVerified && (
@@ -129,10 +129,19 @@ export default function UstadCard({ ustad }) {
           </span>
         </div>
 
-        <Link to={`/ustad/${ustad._id}`} className="btn btn-secondary btn-sm">
-          <span>View profile</span>
-          <ArrowUpRight size={14} />
-        </Link>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <Link
+            to={`/book/${ustad._id}`}
+            className="btn-text"
+            style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-secondary)' }}
+          >
+            Book
+          </Link>
+          <Link to={`/provider/${ustad._id}`} className="btn btn-secondary btn-sm">
+            <span>View profile</span>
+            <ArrowUpRight size={14} />
+          </Link>
+        </div>
       </div>
     </article>
   );

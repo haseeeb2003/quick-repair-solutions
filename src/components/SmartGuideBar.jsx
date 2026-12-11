@@ -9,9 +9,11 @@ function resolveGuideKey(pathname) {
   if (pathname === '/' || pathname === '/home') return 'home';
   if (pathname.startsWith('/explore') || pathname === '/services') return 'explore';
   if (pathname.startsWith('/signup') || pathname.startsWith('/login')) return 'signup';
+  if (pathname.startsWith('/book/')) return 'booking';
   if (pathname.startsWith('/ustad') || pathname.startsWith('/provider') || pathname.startsWith('/services/'))
     return 'profile';
-  if (pathname.startsWith('/dashboard') || pathname.startsWith('/settings')) return 'dashboard';
+  if (pathname.startsWith('/dashboard') || pathname.startsWith('/bookings') || pathname.startsWith('/settings'))
+    return 'dashboard';
   return 'home';
 }
 
