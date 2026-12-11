@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Save, Upload, Navigation, CheckCircle2 } from 'lucide-react';
+import { Upload, Navigation } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { uploadMediaFile, resolveMediaUrl } from '../api/client';
 import VoiceRecorder from '../components/VoiceRecorder';
@@ -39,7 +39,7 @@ export default function ProfileSettingsPage() {
       setUploadingAvatar(true);
       const res = await uploadMediaFile('image', file, file.name);
       setForm((prev) => ({ ...prev, avatarUrl: res.url }));
-      notify('Profile photo uploaded! Click Save Changes to apply.');
+      notify('Photo uploaded. Save changes to apply.');
     } catch (err) {
       notify(err.message, 'error');
     } finally {
@@ -77,9 +77,9 @@ export default function ProfileSettingsPage() {
           lat: Math.round(pos.coords.latitude * 10000) / 10000,
           lng: Math.round(pos.coords.longitude * 10000) / 10000
         }));
-        notify('GPS pin updated on map!');
+        notify('GPS pin updated.');
       },
-      () => notify('GPS permission declined — tap anywhere on the map instead.', 'error')
+      () => notify('GPS permission declined — click on the map below.', 'error')
     );
   };
 
@@ -105,7 +105,7 @@ export default function ProfileSettingsPage() {
           isAvailableNow: form.isAvailableNow
         })
       });
-      notify('Profile and proximity location saved!');
+      notify('Profile updated.');
     } catch (err) {
       notify(err.message, 'error');
     } finally {
@@ -114,32 +114,30 @@ export default function ProfileSettingsPage() {
   };
 
   return (
-    <div className="qrs-container" style={{ padding: '32px 20px 56px', maxWidth: '820px' }}>
-      <form onSubmit={handleSave} className="qrs-card" style={{ padding: '28px', display: 'grid', gap: '20px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+    <div className="qrs-container" style={{ padding: '40px 20px 64px', maxWidth: '780px' }}>
+      <form onSubmit={handleSave} className="qrs-card" style={{ padding: '36px 32px', display: 'grid', gap: '22px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
           <div>
-            <h1 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--qrs-ink)' }}>
-              Profile, Voice Bio & GPS Location Settings
-            </h1>
-            <p style={{ fontSize: '13.8px', color: 'var(--qrs-muted)' }}>
-              Registered Mobile: <strong>{user?.phoneNumber}</strong>
+            <div className="eyebrow" style={{ marginBottom: '4px' }}>Settings</div>
+            <h1 style={{ fontSize: '25px', fontWeight: 700 }}>Profile & location pin</h1>
+            <p style={{ fontSize: '13.5px', color: 'var(--ink-tertiary)' }}>
+              Registered mobile: <strong>{user?.phoneNumber}</strong>
             </p>
           </div>
-          <ListenButton text="Update your photo, voice bio, working neighborhood pin, and starting visit fee, then tap Save Changes." />
+          <ListenButton text="Update your photo, voice bio, working neighborhood pin, and starting visit fee, then click Save changes." />
         </div>
 
-        {/* Avatar Row */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '18px', flexWrap: 'wrap' }}>
           <img
             src={resolveMediaUrl(form.avatarUrl)}
             alt={form.fullName}
             width="72"
             height="72"
-            style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--qrs-green)' }}
+            style={{ width: '72px', height: '72px', borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--border-subtle)' }}
           />
-          <label className="btn btn-outline btn-sm" style={{ cursor: 'pointer' }}>
-            <Upload size={15} />
-            <span>{uploadingAvatar ? 'Uploading...' : 'Upload Profile Photo'}</span>
+          <label className="btn btn-secondary btn-sm" style={{ cursor: 'pointer' }}>
+            <Upload size={14} />
+            <span>{uploadingAvatar ? 'Uploading...' : 'Change portrait'}</span>
             <input
               type="file"
               accept="image/*"
@@ -151,7 +149,7 @@ export default function ProfileSettingsPage() {
 
         <div className="grid-2">
           <div>
-            <label className="form-label">Full Name *</label>
+            <label className="form-label">Full name</label>
             <input
               className="form-input"
               required
@@ -160,7 +158,7 @@ export default function ProfileSettingsPage() {
             />
           </div>
           <div>
-            <label className="form-label">Email (Optional)</label>
+            <label className="form-label">Email (optional)</label>
             <input
               type="email"
               className="form-input"
@@ -174,38 +172,37 @@ export default function ProfileSettingsPage() {
           <>
             <div
               style={{
-                padding: '14px 16px',
-                borderRadius: '12px',
-                background: form.isAvailableNow ? 'var(--qrs-green-soft)' : 'var(--qrs-bg)',
-                border: '1px solid var(--qrs-green-border)',
+                padding: '16px 18px',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--bg-stone)',
+                border: '1px solid var(--border-hairline)',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 flexWrap: 'wrap',
-                gap: '10px'
+                gap: '12px'
               }}
             >
               <div>
-                <strong style={{ display: 'block', color: 'var(--qrs-ink)' }}>
-                  Live Work Availability Status
+                <strong style={{ display: 'block', fontSize: '14.5px' }}>
+                  Live availability
                 </strong>
-                <span style={{ fontSize: '13px', color: 'var(--qrs-muted)' }}>
-                  Keep ON to receive a +10 ranking boost in nearby client searches.
+                <span style={{ fontSize: '13px', color: 'var(--ink-tertiary)' }}>
+                  Active status boosts visibility in nearby neighborhood searches.
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setForm({ ...form, isAvailableNow: !form.isAvailableNow })}
-                className={`btn ${form.isAvailableNow ? 'btn-primary' : 'btn-ghost'}`}
+                className={`btn btn-sm ${form.isAvailableNow ? 'btn-primary' : 'btn-secondary'}`}
               >
-                <CheckCircle2 size={16} />
-                <span>{form.isAvailableNow ? 'Available Now (ON)' : 'Busy (OFF)'}</span>
+                <span>{form.isAvailableNow ? 'Available (On)' : 'Busy (Off)'}</span>
               </button>
             </div>
 
             <div className="grid-2">
               <div>
-                <label className="form-label">Primary Hard-Labor Trade</label>
+                <label className="form-label">Primary trade</label>
                 <select
                   className="form-select"
                   value={form.primaryTrade}
@@ -213,18 +210,17 @@ export default function ProfileSettingsPage() {
                 >
                   {trades.map((tr) => (
                     <option key={tr.id} value={tr.id}>
-                      {tr.nameEn} ({tr.nameUr})
+                      {tr.nameEn}
                     </option>
                   ))}
                 </select>
               </div>
               <div>
-                <label className="form-label">Headline / Title</label>
+                <label className="form-label">Professional title</label>
                 <input
                   className="form-input"
                   value={form.profession}
                   onChange={(e) => setForm({ ...form, profession: e.target.value })}
-                  placeholder="e.g. Master House Electrician (10 Yrs)"
                 />
               </div>
             </div>
@@ -239,7 +235,7 @@ export default function ProfileSettingsPage() {
             </div>
 
             <div>
-              <label className="form-label">30-Second Voice Introduction</label>
+              <label className="form-label">30-second voice introduction</label>
               <VoiceRecorder
                 valueUrl={form.voiceBioUrl}
                 onUploaded={(url) => setForm({ ...form, voiceBioUrl: url })}
@@ -247,7 +243,7 @@ export default function ProfileSettingsPage() {
             </div>
 
             <div>
-              <label className="form-label">About Your Workmanship</label>
+              <label className="form-label">Overview</label>
               <textarea
                 className="form-textarea"
                 value={form.bio}
@@ -257,7 +253,7 @@ export default function ProfileSettingsPage() {
 
             <div className="grid-2">
               <div>
-                <label className="form-label">Starting Visit Fee (PKR — Direct)</label>
+                <label className="form-label">Starting visit estimate (PKR)</label>
                 <input
                   type="number"
                   className="form-input"
@@ -266,28 +262,28 @@ export default function ProfileSettingsPage() {
                 />
               </div>
               <div>
-                <label className="form-label">Service Radius: {form.serviceRadiusKm} km</label>
+                <label className="form-label">Travel radius: {form.serviceRadiusKm} km</label>
                 <input
                   type="range"
                   min="3"
                   max="35"
                   value={form.serviceRadiusKm}
                   onChange={(e) => setForm({ ...form, serviceRadiusKm: e.target.value })}
-                  style={{ width: '100%', marginTop: '12px', accentColor: 'var(--qrs-green)' }}
+                  style={{ width: '100%', marginTop: '12px', accentColor: 'var(--ink-primary)' }}
                 />
               </div>
             </div>
           </>
         )}
 
-        {/* Geospatial Pin */}
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
             <label className="form-label" style={{ marginBottom: 0 }}>
-              Base Neighborhood & Exact Map Pin
+              Neighborhood & map pin
             </label>
-            <button type="button" onClick={handleDetectGps} className="btn btn-outline btn-sm">
-              <Navigation size={14} /> Use Current GPS
+            <button type="button" onClick={handleDetectGps} className="btn btn-secondary btn-sm">
+              <Navigation size={13} color="var(--accent)" />
+              <span>Detect GPS</span>
             </button>
           </div>
 
@@ -319,15 +315,14 @@ export default function ProfileSettingsPage() {
           <ProximityMap
             centerLat={form.lat}
             centerLng={form.lng}
-            height="230px"
+            height="220px"
             selectable
             onSelectCoords={({ lat, lng }) => setForm({ ...form, lat, lng })}
           />
         </div>
 
         <button type="submit" disabled={saving} className="btn btn-primary btn-lg">
-          <Save size={18} />
-          <span>{saving ? 'Saving Profile...' : 'Save Changes'}</span>
+          <span>{saving ? 'Saving...' : 'Save changes'}</span>
         </button>
       </form>
     </div>

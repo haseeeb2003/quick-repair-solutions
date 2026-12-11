@@ -4,17 +4,12 @@ import {
   Search,
   MapPin,
   Navigation,
-  ShieldCheck,
-  Award,
-  Mic,
   ArrowRight,
-  CheckCircle2,
-  Star
+  ArrowUpRight
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { apiRequest } from '../api/client';
 import UstadCard from '../components/UstadCard';
-import TradeIcon from '../components/TradeIcon';
 import ListenButton from '../components/ListenButton';
 
 export default function HomePage() {
@@ -56,251 +51,132 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Hero Section — Upwork Clean Split Layout */}
-      <section
-        style={{
-          background: '#ffffff',
-          borderBottom: '1px solid var(--qrs-border-light)',
-          padding: '44px 0 54px'
-        }}
-      >
-        <div
-          className="qrs-container"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-            gap: '36px',
-            alignItems: 'center'
-          }}
-        >
+      {/* Editorial White Hero */}
+      <section className="home-hero">
+        <div className="qrs-container home-hero-grid">
           <div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px' }}>
-              <span className="badge badge-green">
-                <ShieldCheck size={13} /> {t('freeDirectBadge')}
+            <div className="eyebrow">
+              <span className="eyebrow-dot" />
+              <span>
+                {lang === 'ur'
+                  ? 'مقامی تصدیق شدہ کاریگر · بغیر کسی کمیشن کے'
+                  : 'Verified Local Craftsmen · Zero Platform Commission'}
               </span>
             </div>
 
-            <h1
-              style={{
-                fontSize: 'clamp(28px, 4vw, 44px)',
-                fontWeight: 800,
-                color: 'var(--qrs-ink)',
-                lineHeight: 1.15,
-                letterSpacing: '-0.02em',
-                marginBottom: '16px'
-              }}
-            >
-              {lang === 'ur' ? (
-                <>
-                  اپنے گھر کے سب سے قریبی اور قابلِ اعتماد{' '}
-                  <span style={{ color: 'var(--qrs-green)' }}>ہنرمند استاد</span> سے براہِ راست جڑیں
-                </>
-              ) : (
-                <>
-                  Connect Directly with the Closest Trusted{' '}
-                  <span style={{ color: 'var(--qrs-green)' }}>Skilled Ustads</span> Near Your
-                  Doorstep
-                </>
-              )}
+            <h1 className="home-hero-title">
+              {lang === 'ur'
+                ? 'اپنے محلے کے قابلِ اعتماد اور ماہر استاد سے براہِ راست رابطہ کریں۔'
+                : 'Hire trusted local craftsmen closest to your doorstep.'}
             </h1>
 
-            <p
-              style={{
-                fontSize: '16px',
-                color: 'var(--qrs-muted)',
-                marginBottom: '22px',
-                maxWidth: '560px'
-              }}
-            >
+            <p className="home-hero-sub">
               {lang === 'ur'
-                ? 'الیکٹریشن، پلمبر، اے سی مکینک، کارپینٹر اور راج مستری — ریٹنگ اور فاصلے کے حساب سے بہترین کاریگر چنیں۔ آن لائن کوئی کمیشن یا پیمنٹ نہیں!'
-                : 'Electricians, Plumbers, AC Mechanics, Carpenters, Masons & Welders — ranked by proximity to your home and verified client credibility. Zero online payment or commission.'}
+                ? 'الیکٹریشن، پلمبر، اے سی مکینک، کارپینٹر اور راج مستری — فاصلے اور پچھلے گاہکوں کے معیار کے مطابق ترتیب شدہ۔ آن لائن ادائیگی کے بغیر۔'
+                : 'Electricians, plumbers, AC technicians, carpenters, and masons — ranked transparently by distance from your street and verified client workmanship.'}
             </p>
 
-            {/* Search Box */}
-            <form
-              onSubmit={handleHeroSearch}
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '10px',
-                padding: '8px',
-                borderRadius: '16px',
-                background: 'var(--qrs-bg)',
-                border: '1.5px solid var(--qrs-border)',
-                marginBottom: '14px'
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  flex: '1 1 220px',
-                  paddingLeft: '8px'
-                }}
-              >
-                <Search size={19} color="var(--qrs-green)" />
+            {/* Unified Segmented Search Capsule */}
+            <form onSubmit={handleHeroSearch} className="unified-search">
+              <div className="unified-search-field">
+                <Search size={18} color="var(--ink-tertiary)" style={{ flexShrink: 0 }} />
                 <input
                   type="text"
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
                   placeholder={t('searchPlaceholder')}
-                  style={{
-                    border: 'none',
-                    background: 'transparent',
-                    outline: 'none',
-                    width: '100%',
-                    minHeight: '42px',
-                    color: 'var(--qrs-ink)',
-                    fontWeight: 500
-                  }}
                 />
               </div>
+
+              <button
+                type="button"
+                onClick={() => setLocationModalOpen(true)}
+                className="unified-search-loc"
+              >
+                <MapPin size={15} color="var(--accent)" />
+                <span>{viewerLocation.area}</span>
+              </button>
+
               <button type="submit" className="btn btn-primary">
-                <span>{t('searchBtn')}</span>
+                <span>{lang === 'ur' ? 'تلاش کریں' : 'Search'}</span>
               </button>
             </form>
 
-            {/* Location Proximity Bar */}
+            {/* Quiet Text Suggestions & GPS Trigger */}
             <div
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
                 alignItems: 'center',
-                gap: '10px',
-                fontSize: '13.5px'
+                gap: '8px 16px',
+                marginTop: '18px',
+                fontSize: '13px',
+                color: 'var(--ink-tertiary)'
               }}
             >
               <button
                 type="button"
                 onClick={() => detectBrowserGps()}
-                className="btn btn-outline btn-sm"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  fontWeight: 600,
+                  color: 'var(--ink-primary)'
+                }}
               >
-                <Navigation size={14} />
+                <Navigation size={13} color="var(--accent)" />
                 <span>{t('useMyGps')}</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setLocationModalOpen(true)}
-                className="btn btn-ghost btn-sm"
-              >
-                <MapPin size={14} color="var(--qrs-green)" />
-                <span>
-                  Showing near: <strong>{viewerLocation.area}, {viewerLocation.city}</strong>
-                </span>
-              </button>
-            </div>
+              <span>·</span>
 
-            {/* Quick Trade Pills */}
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '7px',
-                marginTop: '18px'
-              }}
-            >
-              {trades.slice(0, 5).map((tr) => (
+              <span>Popular:</span>
+              {trades.slice(0, 4).map((tr) => (
                 <Link
                   key={tr.id}
                   to={`/explore?category=${tr.id}`}
-                  className="skill-chip"
-                  style={{ background: '#fff' }}
+                  style={{
+                    color: 'var(--ink-secondary)',
+                    textDecoration: 'underline',
+                    textDecorationColor: 'var(--border-subtle)',
+                    textUnderlineOffset: '3px'
+                  }}
                 >
-                  <TradeIcon tradeId={tr.id} size={13} />
-                  <span>{lang === 'ur' ? tr.nameUr : tr.nameEn}</span>
+                  {lang === 'ur' ? tr.nameUr : tr.nameEn}
                 </Link>
               ))}
             </div>
           </div>
 
-          {/* Right Hero Visual Card */}
-          <div>
-            <div
-              className="qrs-card"
-              style={{
-                overflow: 'hidden',
-                padding: '12px',
-                background: 'var(--qrs-green-tint)',
-                borderColor: 'var(--qrs-green-border)'
-              }}
-            >
-              <img
-                src="/assets/hero/hero-craftsmen.webp"
-                alt="Skilled Pakistani Electrician and Plumber"
-                width="640"
-                height="400"
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  borderRadius: '12px',
-                  objectFit: 'cover'
-                }}
-              />
-              <div
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: 'repeat(3, 1fr)',
-                  gap: '10px',
-                  marginTop: '12px',
-                  textAlign: 'center'
-                }}
-              >
-                <div
-                  style={{
-                    background: '#fff',
-                    padding: '10px 8px',
-                    borderRadius: '10px',
-                    border: '1px solid var(--qrs-border-light)'
-                  }}
-                >
-                  <div style={{ fontWeight: 800, fontSize: '18px', color: 'var(--qrs-green)' }}>
-                    9 Trades
-                  </div>
-                  <div style={{ fontSize: '11.5px', color: 'var(--qrs-muted)' }}>
-                    Hard-Labor Only
-                  </div>
-                </div>
-                <div
-                  style={{
-                    background: '#fff',
-                    padding: '10px 8px',
-                    borderRadius: '10px',
-                    border: '1px solid var(--qrs-border-light)'
-                  }}
-                >
-                  <div style={{ fontWeight: 800, fontSize: '18px', color: 'var(--qrs-ink)' }}>
-                    GPS Ranked
-                  </div>
-                  <div style={{ fontSize: '11.5px', color: 'var(--qrs-muted)' }}>
-                    Closest First
-                  </div>
-                </div>
-                <div
-                  style={{
-                    background: '#fff',
-                    padding: '10px 8px',
-                    borderRadius: '10px',
-                    border: '1px solid var(--qrs-border-light)'
-                  }}
-                >
-                  <div style={{ fontWeight: 800, fontSize: '18px', color: 'var(--qrs-green)' }}>
-                    Rs. 0 Fee
-                  </div>
-                  <div style={{ fontSize: '11.5px', color: 'var(--qrs-muted)' }}>
-                    Direct Pay on Site
-                  </div>
-                </div>
+          {/* Right Editorial Photography + Architectural Hairline Ledger */}
+          <div className="hero-visual-frame">
+            <img
+              src="/assets/hero/hero-craftsmen.webp"
+              alt="Pakistani master electrician and plumber"
+              width="640"
+              height="420"
+            />
+            <div className="hero-ledger-bar">
+              <div className="hero-ledger-cell">
+                <div className="hero-ledger-val">9 Trades</div>
+                <div className="hero-ledger-lbl">Hard-labor specialists</div>
+              </div>
+              <div className="hero-ledger-cell">
+                <div className="hero-ledger-val">GPS Ranked</div>
+                <div className="hero-ledger-lbl">Nearest pros surface first</div>
+              </div>
+              <div className="hero-ledger-cell">
+                <div className="hero-ledger-val">Rs. 0 Fee</div>
+                <div className="hero-ledger-lbl">Direct settlement on site</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Closest Top-Credibility Ustads Near Viewer */}
-      <section style={{ padding: '48px 0 24px' }}>
+      {/* Top Local Ustads Near Viewer */}
+      <section style={{ padding: '64px 0 40px' }}>
         <div className="qrs-container">
           <div
             style={{
@@ -308,25 +184,31 @@ export default function HomePage() {
               flexWrap: 'wrap',
               justifyContent: 'space-between',
               alignItems: 'flex-end',
-              gap: '12px',
-              marginBottom: '22px'
+              gap: '16px',
+              marginBottom: '28px'
             }}
           >
             <div>
-              <span className="badge badge-green" style={{ marginBottom: '6px' }}>
-                <MapPin size={12} /> Nearest to {viewerLocation.area}, {viewerLocation.city}
-              </span>
-              <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--qrs-ink)' }}>
-                Top Local Skilled Ustads Near You
+              <div className="eyebrow" style={{ marginBottom: '6px' }}>
+                Near {viewerLocation.area}, {viewerLocation.city}
+              </div>
+              <h2 style={{ fontSize: '26px', fontWeight: 700 }}>
+                Highest-credibility craftsmen near you
               </h2>
-              <p style={{ fontSize: '14px', color: 'var(--qrs-muted)' }}>
-                Sorted automatically by closest distance to your location + verified client
-                credibility score.
-              </p>
             </div>
 
-            <Link to="/explore" className="btn btn-outline btn-sm">
-              <span>Explore All on Map & List</span>
+            <Link
+              to="/explore"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                fontSize: '14px',
+                fontWeight: 600,
+                color: 'var(--ink-primary)'
+              }}
+            >
+              <span>Explore map & directory</span>
               <ArrowRight size={15} />
             </Link>
           </div>
@@ -334,7 +216,7 @@ export default function HomePage() {
           {loadingUstads ? (
             <div className="grid-3">
               {[1, 2, 3].map((n) => (
-                <div key={n} className="skeleton" style={{ height: '280px' }} />
+                <div key={n} className="skeleton" style={{ height: '270px' }} />
               ))}
             </div>
           ) : (
@@ -347,17 +229,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* All 9 Hard-Labor Skilled Categories */}
-      <section style={{ padding: '40px 0' }}>
+      {/* All 9 Hard-Labor Categories — Editorial Photography Grid */}
+      <section style={{ padding: '44px 0 72px' }}>
         <div className="qrs-container">
-          <div style={{ marginBottom: '22px' }}>
-            <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--qrs-ink)' }}>
-              Browse by Hard-Labor Trade Category
-            </h2>
-            <p style={{ fontSize: '14px', color: 'var(--qrs-muted)' }}>
-              Dedicated strictly to real-world household & building skilled trades — tap any trade to
-              see nearby Ustads.
-            </p>
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'flex-end',
+              marginBottom: '28px',
+              flexWrap: 'wrap',
+              gap: '12px'
+            }}
+          >
+            <div>
+              <div className="eyebrow" style={{ marginBottom: '6px' }}>
+                Categories
+              </div>
+              <h2 style={{ fontSize: '26px', fontWeight: 700 }}>
+                Browse by skilled trade
+              </h2>
+            </div>
+            <span style={{ fontSize: '13.5px', color: 'var(--ink-tertiary)' }}>
+              Exclusively on-site physical & residential trades
+            </span>
           </div>
 
           <div className="grid-trades">
@@ -365,78 +260,37 @@ export default function HomePage() {
               <Link
                 key={tr.id}
                 to={`/explore?category=${tr.id}`}
-                className="qrs-card qrs-card-hover"
-                style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}
+                className="trade-tile"
               >
-                <div style={{ height: '160px', position: 'relative', background: '#e7efe7' }}>
+                <div className="trade-tile-media">
                   <img
                     src={tr.image}
                     alt={tr.nameEn}
                     width="420"
-                    height="160"
+                    height="262"
                     loading="lazy"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                   />
-                  <span
-                    className="badge"
-                    style={{
-                      position: 'absolute',
-                      bottom: '10px',
-                      left: '10px',
-                      background: 'rgba(0, 30, 0, 0.85)',
-                      color: '#fff'
-                    }}
-                  >
-                    Visit from PKR {tr.defaultVisitFeePkr}
-                  </span>
                 </div>
-
-                <div style={{ padding: '16px' }}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      fontWeight: 700,
-                      fontSize: '16px',
-                      color: 'var(--qrs-ink)',
-                      marginBottom: '4px'
-                    }}
-                  >
-                    <span
-                      style={{
-                        width: '32px',
-                        height: '32px',
-                        borderRadius: '8px',
-                        background: 'var(--qrs-green-soft)',
-                        color: 'var(--qrs-green)',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0
-                      }}
-                    >
-                      <TradeIcon tradeId={tr.id} size={17} />
-                    </span>
-                    <span>{lang === 'ur' ? tr.nameUr : tr.nameEn}</span>
-                  </div>
-                  <p style={{ fontSize: '13px', color: 'var(--qrs-muted)', marginTop: '4px' }}>
-                    {lang === 'ur' ? tr.shortDescUr : tr.shortDescEn}
-                  </p>
+                <div className="trade-tile-title">
+                  <span>{lang === 'ur' ? tr.nameUr : tr.nameEn}</span>
+                  <ArrowUpRight size={15} color="var(--ink-tertiary)" />
                 </div>
+                <p className="trade-tile-sub">
+                  {lang === 'ur' ? tr.shortDescUr : tr.shortDescEn}
+                </p>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Guided How-It-Works Section (Client vs Low-Literacy Laborer Flow) */}
+      {/* Architectural Stone Section — How It Works (Client vs Craftsman) */}
       <section
         style={{
-          background: '#ffffff',
-          borderTop: '1px solid var(--qrs-border-light)',
-          borderBottom: '1px solid var(--qrs-border-light)',
-          padding: '52px 0'
+          background: 'var(--bg-stone)',
+          borderTop: '1px solid var(--border-hairline)',
+          borderBottom: '1px solid var(--border-hairline)',
+          padding: '72px 0'
         }}
       >
         <div className="qrs-container">
@@ -445,35 +299,48 @@ export default function HomePage() {
               display: 'flex',
               flexWrap: 'wrap',
               justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '14px',
-              marginBottom: '26px'
+              alignItems: 'flex-end',
+              gap: '20px',
+              marginBottom: '36px'
             }}
           >
             <div>
-              <h2 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--qrs-ink)' }}>
-                Simple, Fast & Built for Everyone
+              <div className="eyebrow" style={{ marginBottom: '6px' }}>
+                How QuickRepair Works
+              </div>
+              <h2 style={{ fontSize: '26px', fontWeight: 700 }}>
+                Simple for households. Effortless for craftsmen.
               </h2>
-              <p style={{ fontSize: '14px', color: 'var(--qrs-muted)' }}>
-                Whether you need an urgent repair or you are a skilled Ustad looking for more local
-                work.
-              </p>
             </div>
 
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'inline-flex', background: '#ffffff', padding: '4px', borderRadius: 'var(--radius-pill)', border: '1px solid var(--border-subtle)' }}>
               <button
                 type="button"
                 onClick={() => setHowTab('client')}
-                className={`btn btn-sm ${howTab === 'client' ? 'btn-primary' : 'btn-ghost'}`}
+                style={{
+                  padding: '7px 16px',
+                  borderRadius: 'var(--radius-pill)',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  background: howTab === 'client' ? 'var(--ink-primary)' : 'transparent',
+                  color: howTab === 'client' ? '#ffffff' : 'var(--ink-secondary)'
+                }}
               >
-                For Homeowners / Clients
+                For Homeowners
               </button>
               <button
                 type="button"
                 onClick={() => setHowTab('laborer')}
-                className={`btn btn-sm ${howTab === 'laborer' ? 'btn-primary' : 'btn-ghost'}`}
+                style={{
+                  padding: '7px 16px',
+                  borderRadius: 'var(--radius-pill)',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  background: howTab === 'laborer' ? 'var(--ink-primary)' : 'transparent',
+                  color: howTab === 'laborer' ? '#ffffff' : 'var(--ink-secondary)'
+                }}
               >
-                For Skilled Ustads / کاریگر
+                For Ustads / کاریگر
               </button>
             </div>
           </div>
@@ -482,37 +349,34 @@ export default function HomePage() {
             <div className="grid-3">
               {[
                 {
-                  step: 'Step 1',
-                  title: 'Share Location & Pick a Trade',
-                  desc: 'Tap GPS or choose your neighborhood so Ustads closest to your street show up first with exact distance in km.'
+                  num: '01',
+                  title: 'Anchor your neighborhood',
+                  desc: 'Use one-tap GPS or choose your neighborhood so craftsmen closest to your street surface first with exact distance.'
                 },
                 {
-                  step: 'Step 2',
-                  title: 'Check Credibility & Past Clients',
-                  desc: 'Compare 0–100% Credibility Scores, 4-pillar ratings (Workmanship, Punctuality, Behavior, Fair Rate), and listen to Voice Intros.'
+                  num: '02',
+                  title: 'Verify credibility & past work',
+                  desc: 'Inspect 0–100% credibility scores, four-pillar ratings (workmanship, punctuality, behavior, fair pricing), and voice introductions.'
                 },
                 {
-                  step: 'Step 3',
-                  title: 'Book Free & Settle Directly on Site',
-                  desc: 'Schedule an urgent or timed visit for Rs. 0 platform fee. Pay the Ustad directly after inspecting the completed repair.'
+                  num: '03',
+                  title: 'Connect free & settle on site',
+                  desc: 'Schedule directly with zero online payment walls. Pay the Ustad directly only after inspecting completed work.'
                 }
               ].map((item) => (
-                <div key={item.step} className="qrs-card" style={{ padding: '22px' }}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      marginBottom: '10px'
-                    }}
-                  >
-                    <span className="badge badge-green">{item.step}</span>
+                <div key={item.num} className="qrs-card" style={{ padding: '26px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                    <span style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '13px', fontWeight: 700, color: 'var(--ink-tertiary)' }}>
+                      {item.num}
+                    </span>
                     <ListenButton text={`${item.title}. ${item.desc}`} />
                   </div>
-                  <h3 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--qrs-ink)', marginBottom: '6px' }}>
+                  <h3 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px' }}>
                     {item.title}
                   </h3>
-                  <p style={{ fontSize: '13.8px', color: 'var(--qrs-muted)' }}>{item.desc}</p>
+                  <p style={{ fontSize: '14px', color: 'var(--ink-tertiary)', lineHeight: 1.6 }}>
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
@@ -520,37 +384,34 @@ export default function HomePage() {
             <div className="grid-3">
               {[
                 {
-                  step: '1 — No Email Needed',
-                  title: 'Register with Just Your Mobile Number',
-                  desc: 'Tap your trade picture, select your skill buttons, and record a 30-second voice introduction instead of typing long forms!'
+                  num: '01',
+                  title: 'Register with mobile number only',
+                  desc: 'No email required. Select your trade photograph, tap your skill buttons, and record a 30-second voice introduction instead of typing.'
                 },
                 {
-                  step: '2 — Get Nearby Jobs',
-                  title: 'Turn On "Available Now" & Hear Alerts',
-                  desc: 'Clients in your neighborhood find you on the map. Use the Urdu toggle and green Listen speaker button on every screen.'
+                  num: '02',
+                  title: 'Audio & Urdu guidance everywhere',
+                  desc: 'Switch to Urdu in one tap and use the Listen speaker button on any screen to hear instructions read aloud clearly.'
                 },
                 {
-                  step: '3 — Keep 100% of Your Earnings',
-                  title: 'Build Reviews & Climb the Rank',
-                  desc: 'QRS takes zero cut from your hard work. Deliver on time to earn Top Rated Pro badges and win more daily clients!'
+                  num: '03',
+                  title: 'Keep 100% of your hard-earned pay',
+                  desc: 'QuickRepair deducts zero commission. Deliver punctual, clean work to earn Top Rated status and steady local clients.'
                 }
               ].map((item) => (
-                <div key={item.step} className="qrs-card" style={{ padding: '22px' }}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      marginBottom: '10px'
-                    }}
-                  >
-                    <span className="badge badge-gold">{item.step}</span>
+                <div key={item.num} className="qrs-card" style={{ padding: '26px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                    <span style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '13px', fontWeight: 700, color: 'var(--accent)' }}>
+                      {item.num}
+                    </span>
                     <ListenButton text={`${item.title}. ${item.desc}`} />
                   </div>
-                  <h3 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--qrs-ink)', marginBottom: '6px' }}>
+                  <h3 style={{ fontSize: '17px', fontWeight: 700, marginBottom: '8px' }}>
                     {item.title}
                   </h3>
-                  <p style={{ fontSize: '13.8px', color: 'var(--qrs-muted)' }}>{item.desc}</p>
+                  <p style={{ fontSize: '14px', color: 'var(--ink-tertiary)', lineHeight: 1.6 }}>
+                    {item.desc}
+                  </p>
                 </div>
               ))}
             </div>
@@ -558,53 +419,49 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Ustad Onboarding Callout Banner */}
-      <section style={{ padding: '48px 0 12px' }}>
+      {/* Restrained Dark Editorial CTA */}
+      <section style={{ padding: '64px 0 0' }}>
         <div className="qrs-container">
           <div
-            className="qrs-card"
             style={{
-              background: '#001E00',
+              background: '#181818',
               color: '#ffffff',
-              padding: '36px 32px',
+              borderRadius: 'var(--radius-lg)',
+              padding: '48px 44px',
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
               justifyContent: 'space-between',
-              gap: '24px'
+              gap: '28px'
             }}
           >
-            <div style={{ maxWidth: '640px' }}>
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '10px' }}>
-                <span className="badge badge-green">
-                  <Mic size={12} /> Voice-Friendly 60-Second Registration
-                </span>
-                <span className="badge badge-gold">
-                  <Award size={12} /> Keep 100% of Your Labor Earnings
-                </span>
+            <div style={{ maxWidth: '580px' }}>
+              <div className="eyebrow" style={{ color: '#9c9c94', marginBottom: '10px' }}>
+                For Skilled Tradespeople
               </div>
-              <h2 style={{ fontSize: '26px', fontWeight: 800, marginBottom: '8px' }}>
-                Are You a Skilled Ustad or Know a Hardworking Craftsman?
+              <h2 style={{ color: '#ffffff', fontSize: '28px', fontWeight: 700, marginBottom: '10px' }}>
+                Grow your daily work in your own neighborhood.
               </h2>
-              <p style={{ color: '#c4d7c1', fontSize: '14.5px' }}>
-                Join Quick Repair Solutions for free using just a mobile phone number. Tap trade
-                icons, record a voice bio, set your area pin, and connect directly with nearby
-                families needing repairs.
+              <p style={{ color: '#b5b5ad', fontSize: '15px', lineHeight: 1.6 }}>
+                Register in under a minute with your mobile phone number, voice bio, and area pin.
+                Free forever for craftsmen.
               </p>
             </div>
 
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <Link to="/signup?role=laborer" className="btn btn-primary btn-lg">
-                <CheckCircle2 size={18} />
                 <span>{t('joinAsUstad')}</span>
               </Link>
               <Link
                 to="/explore"
-                className="btn btn-ghost btn-lg"
-                style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', borderColor: 'rgba(255,255,255,0.25)' }}
+                className="btn btn-lg"
+                style={{
+                  background: 'rgba(255,255,255,0.08)',
+                  color: '#ffffff',
+                  border: '1px solid rgba(255,255,255,0.18)'
+                }}
               >
-                <Star size={17} />
-                <span>Browse Ustads</span>
+                <span>Browse directory</span>
               </Link>
             </div>
           </div>

@@ -1,14 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  CheckCircle2,
+  Check,
   ArrowRight,
   ArrowLeft,
   Navigation,
   Eye,
-  EyeOff,
-  Wrench,
-  Home
+  EyeOff
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import TradeIcon from '../components/TradeIcon';
@@ -94,7 +92,7 @@ export default function SignupPage() {
 
   const detectStepGps = () => {
     if (!navigator.geolocation) {
-      notify('GPS not supported — tap your neighborhood from the list.', 'error');
+      notify('GPS not supported — select your neighborhood below.', 'error');
       return;
     }
     navigator.geolocation.getCurrentPosition(
@@ -104,9 +102,9 @@ export default function SignupPage() {
           lat: Math.round(pos.coords.latitude * 10000) / 10000,
           lng: Math.round(pos.coords.longitude * 10000) / 10000
         }));
-        notify('Exact GPS location detected!');
+        notify('GPS pin updated.');
       },
-      () => notify('Could not read GPS — pick your city & area below.', 'error')
+      () => notify('GPS permission declined — select your neighborhood below.', 'error')
     );
   };
 
@@ -134,7 +132,7 @@ export default function SignupPage() {
           startingVisitFeePkr: Number(form.startingVisitFeePkr)
         })
       });
-      notify(`Account created! Welcome, ${created.fullName}.`);
+      notify(`Welcome to QuickRepair, ${created.fullName}`);
       navigate(created.role === 'laborer' ? '/dashboard' : '/explore');
     } catch (err) {
       setError(err.message || 'Could not create account');
@@ -144,15 +142,19 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="qrs-container" style={{ padding: '32px 20px 56px', maxWidth: '840px' }}>
-      <div className="qrs-card" style={{ padding: '28px' }}>
-        {/* Role Switch Tabs */}
+    <div className="qrs-container" style={{ padding: '44px 20px 72px', maxWidth: '780px' }}>
+      <div className="qrs-card" style={{ padding: '36px 32px' }}>
+        {/* Clean Upwork Role Segmented Switch */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(2, 1fr)',
+            gridTemplateColumns: '1fr 1fr',
             gap: '10px',
-            marginBottom: '24px'
+            padding: '5px',
+            borderRadius: 'var(--radius-md)',
+            background: 'var(--bg-stone)',
+            border: '1px solid var(--border-hairline)',
+            marginBottom: '28px'
           }}
         >
           <button
@@ -162,23 +164,16 @@ export default function SignupPage() {
               setError('');
             }}
             style={{
-              padding: '14px',
-              borderRadius: '12px',
-              border:
-                roleTab === 'client'
-                  ? '2px solid var(--qrs-green)'
-                  : '1.5px solid var(--qrs-border)',
-              background: roleTab === 'client' ? 'var(--qrs-green-soft)' : '#fff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
-              fontWeight: 700,
-              color: 'var(--qrs-ink)'
+              padding: '12px',
+              borderRadius: 'var(--radius-sm)',
+              background: roleTab === 'client' ? '#ffffff' : 'transparent',
+              boxShadow: roleTab === 'client' ? 'var(--shadow-subtle)' : 'none',
+              fontWeight: 600,
+              fontSize: '14px',
+              color: roleTab === 'client' ? 'var(--ink-primary)' : 'var(--ink-tertiary)'
             }}
           >
-            <Home size={19} color="var(--qrs-green)" />
-            <span>I Need a Repair (Client)</span>
+            I’m a homeowner hiring
           </button>
 
           <button
@@ -189,23 +184,16 @@ export default function SignupPage() {
               setError('');
             }}
             style={{
-              padding: '14px',
-              borderRadius: '12px',
-              border:
-                roleTab === 'laborer'
-                  ? '2px solid var(--qrs-green)'
-                  : '1.5px solid var(--qrs-border)',
-              background: roleTab === 'laborer' ? 'var(--qrs-green-soft)' : '#fff',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '8px',
-              fontWeight: 700,
-              color: 'var(--qrs-ink)'
+              padding: '12px',
+              borderRadius: 'var(--radius-sm)',
+              background: roleTab === 'laborer' ? '#ffffff' : 'transparent',
+              boxShadow: roleTab === 'laborer' ? 'var(--shadow-subtle)' : 'none',
+              fontWeight: 600,
+              fontSize: '14px',
+              color: roleTab === 'laborer' ? 'var(--ink-primary)' : 'var(--ink-tertiary)'
             }}
           >
-            <Wrench size={19} color="var(--qrs-green)" />
-            <span>I Am a Skilled Ustad / کاریگر</span>
+            I’m a skilled Ustad / کاریگر
           </button>
         </div>
 
@@ -213,27 +201,27 @@ export default function SignupPage() {
           <div
             style={{
               padding: '12px 14px',
-              borderRadius: '10px',
-              background: 'var(--qrs-danger-soft)',
-              color: 'var(--qrs-danger)',
-              fontWeight: 600,
-              marginBottom: '16px'
+              borderRadius: 'var(--radius-sm)',
+              background: 'var(--danger-soft)',
+              color: 'var(--danger)',
+              fontWeight: 500,
+              fontSize: '13.5px',
+              marginBottom: '18px'
             }}
           >
             {error}
           </div>
         )}
 
-        {/* CLIENT 1-STEP SIMPLE SIGNUP */}
         {roleTab === 'client' ? (
-          <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '16px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+          <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '18px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', flexWrap: 'wrap' }}>
               <div>
-                <h1 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--qrs-ink)' }}>
-                  Create Free Homeowner Account
+                <h1 style={{ fontSize: '25px', fontWeight: 700, marginBottom: '4px' }}>
+                  Create homeowner account
                 </h1>
-                <p style={{ fontSize: '13.8px', color: 'var(--qrs-muted)' }}>
-                  Find verified Ustads closest to your street — 0% fee, no credit card ever.
+                <p style={{ fontSize: '14px', color: 'var(--ink-tertiary)' }}>
+                  Connect directly with verified neighborhood craftsmen — zero platform fees.
                 </p>
               </div>
               <ListenButton text="Fill your name, mobile number, city, neighborhood, and password to create a free homeowner account." />
@@ -241,17 +229,17 @@ export default function SignupPage() {
 
             <div className="grid-2">
               <div>
-                <label className="form-label">Full Name *</label>
+                <label className="form-label">Full name</label>
                 <input
                   className="form-input"
                   required
                   value={form.fullName}
                   onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                  placeholder="e.g. Ali Raza"
+                  placeholder="Ali Raza"
                 />
               </div>
               <div>
-                <label className="form-label">Mobile Number (03XX-XXXXXXX) *</label>
+                <label className="form-label">Mobile number</label>
                 <input
                   className="form-input"
                   required
@@ -264,17 +252,17 @@ export default function SignupPage() {
 
             <div className="grid-2">
               <div>
-                <label className="form-label">Email (Optional)</label>
+                <label className="form-label">Email (optional)</label>
                 <input
                   type="email"
                   className="form-input"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  placeholder="Optional email"
+                  placeholder="Optional"
                 />
               </div>
               <div>
-                <label className="form-label">Create Password *</label>
+                <label className="form-label">Password</label>
                 <div style={{ position: 'relative' }}>
                   <input
                     type={showPass ? 'text' : 'password'}
@@ -283,12 +271,12 @@ export default function SignupPage() {
                     minLength={4}
                     value={form.password}
                     onChange={(e) => setForm({ ...form, password: e.target.value })}
-                    placeholder="At least 4 characters"
+                    placeholder="4+ characters"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPass(!showPass)}
-                    style={{ position: 'absolute', right: '12px', top: '12px', border: 'none', background: 'none' }}
+                    style={{ position: 'absolute', right: '12px', top: '13px', color: 'var(--ink-tertiary)' }}
                   >
                     {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -298,7 +286,7 @@ export default function SignupPage() {
 
             <div className="grid-2">
               <div>
-                <label className="form-label">Your City</label>
+                <label className="form-label">City</label>
                 <select
                   className="form-select"
                   value={form.city}
@@ -312,7 +300,7 @@ export default function SignupPage() {
                 </select>
               </div>
               <div>
-                <label className="form-label">Your Neighborhood</label>
+                <label className="form-label">Neighborhood</label>
                 <select
                   className="form-select"
                   value={form.area}
@@ -328,33 +316,36 @@ export default function SignupPage() {
             </div>
 
             <button type="submit" disabled={submitting} className="btn btn-primary btn-lg">
-              <span>{submitting ? 'Creating Account...' : 'Create Free Account'}</span>
+              <span>{submitting ? 'Creating account...' : 'Create free account'}</span>
             </button>
           </form>
         ) : (
-          /* LABORER 3-STEP ICON-FIRST & VOICE VISUAL WIZARD */
+          /* 3-STEP VISUAL LABORER ONBOARDING */
           <form onSubmit={handleSubmit}>
-            {/* Step Progress Indicator */}
             <div
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                gap: '8px',
-                marginBottom: '20px',
+                gap: '12px',
+                paddingBottom: '18px',
+                marginBottom: '22px',
+                borderBottom: '1px solid var(--border-hairline)',
                 flexWrap: 'wrap'
               }}
             >
-              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '16px', fontSize: '13px' }}>
                 {[
-                  { n: 1, label: '1. Pick Trade & Mobile' },
-                  { n: 2, label: '2. Tap Skills & Voice Intro' },
-                  { n: 3, label: '3. Location Pin & Visit Fee' }
+                  { n: 1, label: '01 Trade & Mobile' },
+                  { n: 2, label: '02 Skills & Voice' },
+                  { n: 3, label: '03 Location & Rate' }
                 ].map((s) => (
                   <span
                     key={s.n}
-                    className={`badge ${step === s.n ? 'badge-green' : 'badge-neutral'}`}
-                    style={{ padding: '6px 12px', fontSize: '12.5px' }}
+                    style={{
+                      fontWeight: step === s.n ? 700 : 500,
+                      color: step === s.n ? 'var(--ink-primary)' : 'var(--ink-faint)'
+                    }}
                   >
                     {s.label}
                   </span>
@@ -364,31 +355,29 @@ export default function SignupPage() {
               <ListenButton
                 text={
                   step === 1
-                    ? 'Step 1 of 3. Tap the picture of your skilled work, then enter your name, mobile number, and a 4 digit PIN or password. No email is needed.'
+                    ? 'Step 1 of 3. Select your skilled work photograph, then enter your name, mobile phone number, and a 4 digit PIN. No email needed.'
                     : step === 2
-                      ? 'Step 2 of 3. Tap the green buttons for the jobs you know how to do. Then tap the microphone button to speak for 20 seconds about your experience.'
-                      : 'Step 3 of 3. Tap Detect My GPS Location or choose your neighborhood so nearby houses can find you, and set your starting visit fee.'
+                      ? 'Step 2 of 3. Tap the tasks you perform, and optionally record a 30 second voice introduction instead of typing.'
+                      : 'Step 3 of 3. Set your neighborhood pin and starting visit fee.'
                 }
               />
             </div>
 
-            {/* STEP 1: VISUAL TRADE CARDS + NAME + MOBILE + PIN */}
             {step === 1 && (
-              <div style={{ display: 'grid', gap: '18px' }}>
+              <div style={{ display: 'grid', gap: '20px' }}>
                 <div>
-                  <h1 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--qrs-ink)', marginBottom: '4px' }}>
-                    Step 1: Tap Your Skilled Work (اپنا ہنر منتخب کریں)
+                  <h1 style={{ fontSize: '23px', fontWeight: 700, marginBottom: '4px' }}>
+                    Choose your trade · اپنا ہنر منتخب کریں
                   </h1>
-                  <p style={{ fontSize: '13.5px', color: 'var(--qrs-muted)' }}>
-                    No email address required — just tap your trade card below and enter your mobile
-                    number.
+                  <p style={{ fontSize: '13.5px', color: 'var(--ink-tertiary)' }}>
+                    No email address required — register with your mobile number only.
                   </p>
                 </div>
 
                 <div
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(175px, 1fr))',
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(165px, 1fr))',
                     gap: '10px'
                   }}
                 >
@@ -401,28 +390,27 @@ export default function SignupPage() {
                         onClick={() => setForm({ ...form, primaryTrade: tr.id })}
                         style={{
                           textAlign: 'left',
-                          borderRadius: '12px',
+                          borderRadius: 'var(--radius-sm)',
                           overflow: 'hidden',
                           border: active
-                            ? '2.5px solid var(--qrs-green)'
-                            : '1px solid var(--qrs-border)',
-                          background: active ? 'var(--qrs-green-soft)' : '#fff',
-                          padding: 0
+                            ? '2px solid var(--ink-primary)'
+                            : '1px solid var(--border-hairline)',
+                          background: active ? 'var(--bg-stone)' : '#fff'
                         }}
                       >
                         <img
                           src={tr.image}
                           alt={tr.nameEn}
                           width="220"
-                          height="92"
-                          style={{ width: '100%', height: '86px', objectFit: 'cover' }}
+                          height="88"
+                          style={{ width: '100%', height: '84px', objectFit: 'cover' }}
                         />
-                        <div style={{ padding: '9px 10px' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '13.5px', color: 'var(--qrs-ink)' }}>
-                            <TradeIcon tradeId={tr.id} size={15} />
+                        <div style={{ padding: '10px' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600, fontSize: '13px' }}>
+                            <TradeIcon tradeId={tr.id} size={14} />
                             <span>{tr.nameEn}</span>
                           </div>
-                          <div style={{ fontSize: '12px', color: 'var(--qrs-muted)', marginTop: '2px' }}>
+                          <div style={{ fontSize: '11.5px', color: 'var(--ink-tertiary)', marginTop: '2px' }}>
                             {tr.nameUr}
                           </div>
                         </div>
@@ -433,17 +421,17 @@ export default function SignupPage() {
 
                 <div className="grid-3">
                   <div>
-                    <label className="form-label">Your Name (نام) *</label>
+                    <label className="form-label">Full name (نام)</label>
                     <input
                       className="form-input"
                       required
                       value={form.fullName}
                       onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                      placeholder="e.g. Ustad Rashid"
+                      placeholder="Ustad Rashid"
                     />
                   </div>
                   <div>
-                    <label className="form-label">Mobile Number (موبائل نمبر) *</label>
+                    <label className="form-label">Mobile number</label>
                     <input
                       className="form-input"
                       required
@@ -453,7 +441,7 @@ export default function SignupPage() {
                     />
                   </div>
                   <div>
-                    <label className="form-label">4+ Digit PIN / Password *</label>
+                    <label className="form-label">4+ digit PIN / password</label>
                     <input
                       type={showPass ? 'text' : 'password'}
                       className="form-input"
@@ -461,7 +449,7 @@ export default function SignupPage() {
                       minLength={4}
                       value={form.password}
                       onChange={(e) => setForm({ ...form, password: e.target.value })}
-                      placeholder="Simple PIN or password"
+                      placeholder="Simple PIN"
                     />
                   </div>
                 </div>
@@ -471,35 +459,34 @@ export default function SignupPage() {
                     type="button"
                     onClick={() => {
                       if (!form.fullName.trim() || !form.phoneNumber.trim() || form.password.length < 4) {
-                        setError('Please enter your name, mobile number, and at least a 4-character PIN/password.');
+                        setError('Please enter your name, mobile number, and at least a 4-character PIN.');
                         return;
                       }
                       setError('');
                       setStep(2);
                     }}
-                    className="btn btn-primary btn-lg"
+                    className="btn btn-dark btn-lg"
                   >
-                    <span>Next: Tap Skills & Voice</span>
-                    <ArrowRight size={18} />
+                    <span>Continue</span>
+                    <ArrowRight size={16} />
                   </button>
                 </div>
               </div>
             )}
 
-            {/* STEP 2: TAPPABLE SKILL CHIPS + VOICE BIO RECORDER */}
             {step === 2 && (
-              <div style={{ display: 'grid', gap: '18px' }}>
+              <div style={{ display: 'grid', gap: '20px' }}>
                 <div>
-                  <h2 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--qrs-ink)', marginBottom: '4px' }}>
-                    Step 2: Tap Your Skills & Record Voice Intro
+                  <h2 style={{ fontSize: '23px', fontWeight: 700, marginBottom: '4px' }}>
+                    Select your skills & optional voice intro
                   </h2>
-                  <p style={{ fontSize: '13.5px', color: 'var(--qrs-muted)' }}>
-                    Tap all the tasks you perform. You can record your voice instead of typing!
+                  <p style={{ fontSize: '13.5px', color: 'var(--ink-tertiary)' }}>
+                    Tap the tasks you handle. You can speak into the microphone instead of typing.
                   </p>
                 </div>
 
                 <div>
-                  <label className="form-label">Tap Skills You Offer</label>
+                  <label className="form-label">Skills you offer</label>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                     {(selectedTradeMeta?.commonSkills || []).map((sk) => {
                       const active = form.skills.includes(sk);
@@ -508,9 +495,9 @@ export default function SignupPage() {
                           key={sk}
                           type="button"
                           onClick={() => toggleSkillChip(sk)}
-                          className={`btn btn-sm ${active ? 'btn-primary' : 'btn-ghost'}`}
+                          className={`filter-chip-toggle ${active ? 'active' : ''}`}
                         >
-                          {active && <CheckCircle2 size={14} />}
+                          {active && <Check size={13} />}
                           <span>{sk}</span>
                         </button>
                       );
@@ -519,9 +506,7 @@ export default function SignupPage() {
                 </div>
 
                 <div>
-                  <label className="form-label">
-                    Voice Introduction (Recommended — No Typing Needed!)
-                  </label>
+                  <label className="form-label">Voice introduction (optional — zero typing)</label>
                   <VoiceRecorder
                     valueUrl={form.voiceBioUrl}
                     onUploaded={(url) => setForm({ ...form, voiceBioUrl: url })}
@@ -529,60 +514,43 @@ export default function SignupPage() {
                 </div>
 
                 <div>
-                  <label className="form-label">Short Text Note (Optional)</label>
+                  <label className="form-label">Written summary (optional)</label>
                   <textarea
                     className="form-textarea"
                     value={form.bio}
                     onChange={(e) => setForm({ ...form, bio: e.target.value })}
-                    placeholder="Optional — if left blank, we automatically create a neat summary from your selected skills."
+                    placeholder="If left blank, we generate a clean summary from your selected skills."
                   />
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px' }}>
-                  <button
-                    type="button"
-                    onClick={() => setStep(1)}
-                    className="btn btn-ghost"
-                  >
-                    <ArrowLeft size={17} />
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <button type="button" onClick={() => setStep(1)} className="btn btn-secondary">
+                    <ArrowLeft size={15} />
                     <span>Back</span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setStep(3)}
-                    className="btn btn-primary btn-lg"
-                  >
-                    <span>Next: Set Location & Visit Fee</span>
-                    <ArrowRight size={18} />
+                  <button type="button" onClick={() => setStep(3)} className="btn btn-dark btn-lg">
+                    <span>Continue</span>
+                    <ArrowRight size={16} />
                   </button>
                 </div>
               </div>
             )}
 
-            {/* STEP 3: 1-TAP GPS / PIN MAP + AREA + VISIT FEE */}
             {step === 3 && (
-              <div style={{ display: 'grid', gap: '18px' }}>
-                <div>
-                  <h2 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--qrs-ink)', marginBottom: '4px' }}>
-                    Step 3: Where Do You Work & Visit Fee?
-                  </h2>
-                  <p style={{ fontSize: '13.5px', color: 'var(--qrs-muted)' }}>
-                    Homeowners closest to your pin will see you at the top of search results.
-                  </p>
-                </div>
-
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-                  <button
-                    type="button"
-                    onClick={detectStepGps}
-                    className="btn btn-outline"
-                  >
-                    <Navigation size={16} />
-                    <span>Detect My Current GPS Location</span>
+              <div style={{ display: 'grid', gap: '20px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+                  <div>
+                    <h2 style={{ fontSize: '23px', fontWeight: 700, marginBottom: '4px' }}>
+                      Base neighborhood & visit estimate
+                    </h2>
+                    <p style={{ fontSize: '13.5px', color: 'var(--ink-tertiary)' }}>
+                      Nearby households around this pin see your profile first.
+                    </p>
+                  </div>
+                  <button type="button" onClick={detectStepGps} className="btn btn-secondary btn-sm">
+                    <Navigation size={14} color="var(--accent)" />
+                    <span>Use current GPS</span>
                   </button>
-                  <span style={{ fontSize: '13px', color: 'var(--qrs-muted)' }}>
-                    or choose City & Area / tap the map below:
-                  </span>
                 </div>
 
                 <div className="grid-2">
@@ -601,7 +569,7 @@ export default function SignupPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="form-label">Base Neighborhood / Stand</label>
+                    <label className="form-label">Neighborhood</label>
                     <select
                       className="form-select"
                       value={form.area}
@@ -619,16 +587,14 @@ export default function SignupPage() {
                 <ProximityMap
                   centerLat={form.lat}
                   centerLng={form.lng}
-                  height="230px"
+                  height="220px"
                   selectable
                   onSelectCoords={({ lat, lng }) => setForm({ ...form, lat, lng })}
                 />
 
                 <div className="grid-2">
                   <div>
-                    <label className="form-label">
-                      Starting Visit / Fault Check Fee (PKR — Paid Direct to You)
-                    </label>
+                    <label className="form-label">Starting visit estimate (PKR — paid direct)</label>
                     <input
                       type="number"
                       min="200"
@@ -639,28 +605,25 @@ export default function SignupPage() {
                     />
                   </div>
                   <div>
-                    <label className="form-label">
-                      Travel Radius Around Your Area: <strong>{form.serviceRadiusKm} km</strong>
-                    </label>
+                    <label className="form-label">Travel radius: {form.serviceRadiusKm} km</label>
                     <input
                       type="range"
                       min="3"
                       max="30"
                       value={form.serviceRadiusKm}
                       onChange={(e) => setForm({ ...form, serviceRadiusKm: e.target.value })}
-                      style={{ width: '100%', marginTop: '12px', accentColor: 'var(--qrs-green)' }}
+                      style={{ width: '100%', marginTop: '12px', accentColor: 'var(--ink-primary)' }}
                     />
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
-                  <button type="button" onClick={() => setStep(2)} className="btn btn-ghost">
-                    <ArrowLeft size={17} />
+                <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+                  <button type="button" onClick={() => setStep(2)} className="btn btn-secondary">
+                    <ArrowLeft size={15} />
                     <span>Back</span>
                   </button>
                   <button type="submit" disabled={submitting} className="btn btn-primary btn-lg">
-                    <CheckCircle2 size={18} />
-                    <span>{submitting ? 'Registering Ustad...' : 'Finish & Go Live for Free'}</span>
+                    <span>{submitting ? 'Publishing profile...' : 'Complete registration'}</span>
                   </button>
                 </div>
               </div>
@@ -668,10 +631,10 @@ export default function SignupPage() {
           </form>
         )}
 
-        <p style={{ textAlign: 'center', marginTop: '22px', fontSize: '14px', color: 'var(--qrs-muted)' }}>
-          Already registered?{' '}
-          <Link to="/login" style={{ color: 'var(--qrs-green)', fontWeight: 700 }}>
-            Log In Here
+        <p style={{ textAlign: 'center', marginTop: '24px', fontSize: '13.5px', color: 'var(--ink-tertiary)' }}>
+          Already have an account?{' '}
+          <Link to="/login" style={{ color: 'var(--ink-primary)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+            Log in
           </Link>
         </p>
       </div>

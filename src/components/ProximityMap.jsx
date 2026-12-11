@@ -26,7 +26,7 @@ export default function ProximityMap({
     });
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
+      attribution: '&copy; OpenStreetMap',
       maxZoom: 18
     }).addTo(map);
 
@@ -63,22 +63,23 @@ export default function ProximityMap({
       !Number.isNaN(centerLng);
 
     if (validCenter) {
-      map.setView([centerLat, centerLng], radiusKm && radiusKm <= 5 ? 13 : 12);
+      map.setView([centerLat, centerLng], radiusKm && Number(radiusKm) <= 5 ? 13 : 12);
 
       const userIcon = L.divIcon({
         className: '',
-        html: `<div class="qrs-user-pin">${selectable ? '📍 Selected Pin' : '📍 Your Area'}</div>`,
-        iconAnchor: [52, 16]
+        html: `<div class="qrs-user-pin">${selectable ? 'Selected Pin' : 'Your Location'}</div>`,
+        iconAnchor: [48, 15]
       });
       L.marker([centerLat, centerLng], { icon: userIcon }).addTo(group);
 
       if (radiusKm && radiusKm !== 'all' && Number(radiusKm) > 0 && !selectable) {
         L.circle([centerLat, centerLng], {
           radius: Number(radiusKm) * 1000,
-          color: '#14A800',
-          weight: 1.5,
-          fillColor: '#14A800',
-          fillOpacity: 0.07
+          color: '#181818',
+          weight: 1,
+          dashArray: '4 4',
+          fillColor: '#181818',
+          fillOpacity: 0.03
         }).addTo(group);
       }
     }
@@ -89,14 +90,13 @@ export default function ProximityMap({
       const [uLng, uLat] = coords;
       if (Number.isNaN(uLat) || Number.isNaN(uLng)) return;
 
-      const rating = u.credibility?.averageRating ? `${u.credibility.averageRating}★` : 'New';
-      const dist =
-        typeof u.distanceKm === 'number' ? ` • ${u.distanceKm}km` : '';
+      const rating = u.credibility?.averageRating ? `${u.credibility.averageRating.toFixed(1)} ★` : 'New';
+      const price = `PKR ${u.startingVisitFeePkr || 500}`;
 
       const pinIcon = L.divIcon({
         className: '',
-        html: `<div class="qrs-map-pin">🛠️ ${rating}${dist}</div>`,
-        iconAnchor: [48, 16]
+        html: `<div class="qrs-map-pin">${price} · ${rating}</div>`,
+        iconAnchor: [52, 16]
       });
 
       const marker = L.marker([uLat, uLng], { icon: pinIcon }).addTo(group);
@@ -105,10 +105,10 @@ export default function ProximityMap({
       const safeArea = String(u.area || u.city || '').replace(/[<>&"]/g, '');
 
       marker.bindPopup(
-        `<div style="min-width:190px;font-family:Inter,sans-serif">
-          <div style="font-weight:700;color:#001E00;font-size:14px">${safeName}</div>
-          <div style="font-size:12px;color:#5E6D55;margin:2px 0 6px">${safeProf}</div>
-          <div style="font-size:12px;color:#14A800;font-weight:600">📍 ${safeArea} • PKR ${u.startingVisitFeePkr || 500} Visit</div>
+        `<div style="min-width:196px;font-family:Inter,sans-serif;padding:2px">
+          <div style="font-weight:700;color:#181818;font-size:13.5px">${safeName}</div>
+          <div style="font-size:12px;color:#6B6B65;margin:2px 0 6px">${safeProf}</div>
+          <div style="font-size:12px;color:#181818;font-weight:600">${safeArea} · PKR ${u.startingVisitFeePkr || 500} visit</div>
         </div>`
       );
 
@@ -123,9 +123,9 @@ export default function ProximityMap({
       style={{
         width: '100%',
         height,
-        borderRadius: '14px',
+        borderRadius: 'var(--radius-lg)',
         overflow: 'hidden',
-        border: '1px solid var(--qrs-border)',
+        border: '1px solid var(--border-hairline)',
         position: 'relative',
         zIndex: 1
       }}
@@ -135,18 +135,18 @@ export default function ProximityMap({
         <div
           style={{
             position: 'absolute',
-            bottom: '10px',
-            left: '10px',
+            bottom: '12px',
+            left: '12px',
             zIndex: 500,
-            background: 'rgba(0, 30, 0, 0.82)',
+            background: 'rgba(24, 24, 24, 0.86)',
             color: '#fff',
-            padding: '5px 11px',
+            padding: '5px 12px',
             borderRadius: '999px',
             fontSize: '12px',
-            fontWeight: 600
+            fontWeight: 500
           }}
         >
-          Tap anywhere on map to move your exact pin
+          Click anywhere on map to adjust your exact pin
         </div>
       )}
     </div>

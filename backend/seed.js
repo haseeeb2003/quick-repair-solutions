@@ -744,10 +744,22 @@ async function seedDatabase() {
   const createdLaborers = [];
   let serviceCounter = 0;
 
+  const tradePortraitMap = {
+    electrical: '/assets/avatars/ustad-1.webp',
+    plumbing: '/assets/avatars/ustad-2.webp',
+    ac_hvac: '/assets/avatars/ustad-3.webp',
+    carpentry: '/assets/avatars/ustad-4.webp',
+    masonry: '/assets/avatars/ustad-5.webp',
+    painting: '/assets/avatars/ustad-6.webp',
+    welding: '/assets/avatars/ustad-7.webp',
+    appliances: '/assets/avatars/ustad-8.webp',
+    cleaning_labor: '/assets/avatars/ustad-6.webp'
+  };
+
   for (let i = 0; i < LABORER_SEED.length; i++) {
     const item = LABORER_SEED[i];
     const tradeMeta = HARD_LABOR_TRADES.find((t) => t.id === item.primaryTrade) || HARD_LABOR_TRADES[0];
-    const avatarUrl = `/assets/avatars/ustad-${(i % 12) + 1}.svg`;
+    const avatarUrl = tradePortraitMap[item.primaryTrade] || `/assets/avatars/ustad-${(i % 8) + 1}.webp`;
 
     const laborer = await User.create({
       fullName: item.fullName.trim(),

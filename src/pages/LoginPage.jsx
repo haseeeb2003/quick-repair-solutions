@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, LogIn, Zap } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import ListenButton from '../components/ListenButton';
 
@@ -20,7 +20,7 @@ export default function LoginPage() {
     try {
       setLoading(true);
       const loggedInUser = await login(identifier, password);
-      notify(`Welcome back, ${loggedInUser.fullName}!`);
+      notify(`Welcome back, ${loggedInUser.fullName}`);
       if (loggedInUser.role === 'laborer' || loggedInUser.role === 'admin') {
         navigate('/dashboard');
       } else {
@@ -40,8 +40,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="qrs-container" style={{ padding: '42px 20px', maxWidth: '520px' }}>
-      <div className="qrs-card" style={{ padding: '32px' }}>
+    <div className="qrs-container" style={{ padding: '56px 20px', maxWidth: '460px' }}>
+      <div className="qrs-card" style={{ padding: '36px 32px' }}>
         <div
           style={{
             display: 'flex',
@@ -50,50 +50,49 @@ export default function LoginPage() {
             marginBottom: '12px'
           }}
         >
-          <span className="badge badge-green">Mobile Number or Email Login</span>
+          <span className="eyebrow">Sign In</span>
           <ListenButton text="Enter your mobile phone number or email address, then enter your password and tap Log In." />
         </div>
 
-        <h1 style={{ fontSize: '26px', fontWeight: 800, color: 'var(--qrs-ink)', marginBottom: '6px' }}>
-          Log In to Quick Repair
+        <h1 style={{ fontSize: '26px', fontWeight: 700, marginBottom: '6px' }}>
+          Welcome back
         </h1>
-        <p style={{ fontSize: '14px', color: 'var(--qrs-muted)', marginBottom: '20px' }}>
-          Skilled Ustads can log in directly with their <strong>03XX-XXXXXXX</strong> mobile number.
+        <p style={{ fontSize: '14px', color: 'var(--ink-tertiary)', marginBottom: '22px' }}>
+          Craftsmen can sign in directly with their <strong>03XX-XXXXXXX</strong> mobile number.
         </p>
 
-        {/* Demo Quick-Fill Helper Pills for Easy Evaluation */}
+        {/* Quiet Demo Switcher */}
         <div
           style={{
-            padding: '12px',
-            borderRadius: '12px',
-            background: 'var(--qrs-green-tint)',
-            border: '1px solid var(--qrs-green-border)',
-            marginBottom: '18px'
+            padding: '12px 14px',
+            borderRadius: 'var(--radius-sm)',
+            background: 'var(--bg-stone)',
+            border: '1px solid var(--border-hairline)',
+            marginBottom: '20px'
           }}
         >
-          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--qrs-ink)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '5px' }}>
-            <Zap size={13} color="var(--qrs-green)" />
-            <span>1-Tap Test Accounts (Password: Password123)</span>
+          <div style={{ fontSize: '11.5px', fontWeight: 600, color: 'var(--ink-tertiary)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            Demo Quick Fill
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
             <button
               type="button"
               onClick={() => quickFill('03001110004')}
-              className="btn btn-ghost btn-sm"
+              className="btn btn-secondary btn-sm"
             >
-              Ustad Ahmed (Phone)
+              Ustad Ahmed
             </button>
             <button
               type="button"
               onClick={() => quickFill('ali.client@qrs.pk')}
-              className="btn btn-ghost btn-sm"
+              className="btn btn-secondary btn-sm"
             >
               Client Ali
             </button>
             <button
               type="button"
               onClick={() => quickFill('admin@qrs.pk')}
-              className="btn btn-ghost btn-sm"
+              className="btn btn-secondary btn-sm"
             >
               Admin
             </button>
@@ -104,22 +103,22 @@ export default function LoginPage() {
           <div
             style={{
               padding: '11px 14px',
-              borderRadius: '10px',
-              background: 'var(--qrs-danger-soft)',
-              color: 'var(--qrs-danger)',
-              fontWeight: 600,
+              borderRadius: 'var(--radius-sm)',
+              background: 'var(--danger-soft)',
+              color: 'var(--danger)',
+              fontWeight: 500,
               fontSize: '13.5px',
-              marginBottom: '14px'
+              marginBottom: '16px'
             }}
           >
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '15px' }}>
+        <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '16px' }}>
           <div>
             <label className="form-label" htmlFor="login-id">
-              Mobile Number (03XX-XXXXXXX) or Email *
+              Mobile number or email
             </label>
             <input
               id="login-id"
@@ -128,20 +127,20 @@ export default function LoginPage() {
               required
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
-              placeholder="e.g. 03001110004 or ali.client@qrs.pk"
+              placeholder="03001110004 or email"
             />
           </div>
 
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <label className="form-label" htmlFor="login-pass">
-                Password / PIN *
+                Password or PIN
               </label>
               <Link
                 to="/forgot-password"
-                style={{ fontSize: '13px', fontWeight: 600, color: 'var(--qrs-green)', marginBottom: '6px' }}
+                style={{ fontSize: '12.5px', fontWeight: 500, color: 'var(--ink-tertiary)', marginBottom: '6px' }}
               >
-                Forgot Password?
+                Forgot password?
               </Link>
             </div>
             <div style={{ position: 'relative' }}>
@@ -152,8 +151,8 @@ export default function LoginPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password or PIN"
-                style={{ paddingRight: '44px' }}
+                placeholder="Enter password"
+                style={{ paddingRight: '42px' }}
               />
               <button
                 type="button"
@@ -162,27 +161,24 @@ export default function LoginPage() {
                 style={{
                   position: 'absolute',
                   right: '12px',
-                  top: '12px',
-                  border: 'none',
-                  background: 'none',
-                  color: 'var(--qrs-muted)'
+                  top: '13px',
+                  color: 'var(--ink-tertiary)'
                 }}
               >
-                {showPass ? <EyeOff size={19} /> : <Eye size={19} />}
+                {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
           </div>
 
-          <button type="submit" disabled={loading} className="btn btn-primary btn-lg">
-            <LogIn size={18} />
-            <span>{loading ? 'Signing In...' : 'Log In'}</span>
+          <button type="submit" disabled={loading} className="btn btn-primary btn-lg" style={{ marginTop: '4px' }}>
+            <span>{loading ? 'Signing in...' : 'Continue'}</span>
           </button>
         </form>
 
-        <p style={{ textAlign: 'center', marginTop: '18px', fontSize: '14px', color: 'var(--qrs-muted)' }}>
-          New to Quick Repair Solutions?{' '}
-          <Link to="/signup" style={{ color: 'var(--qrs-green)', fontWeight: 700 }}>
-            Create Free Account
+        <p style={{ textAlign: 'center', marginTop: '22px', fontSize: '13.5px', color: 'var(--ink-tertiary)' }}>
+          Don’t have an account?{' '}
+          <Link to="/signup" style={{ color: 'var(--ink-primary)', fontWeight: 600, textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+            Sign up free
           </Link>
         </p>
       </div>

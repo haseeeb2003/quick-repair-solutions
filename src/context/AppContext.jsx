@@ -26,8 +26,8 @@ export function AppProvider({ children }) {
   const [locations, setLocations] = useState([]);
   const [lang, setLang] = useState(() => localStorage.getItem('qrs_lang') || 'en');
   const [guideOpen, setGuideOpen] = useState(() => {
-    const saved = localStorage.getItem('qrs_guide');
-    return saved === null ? true : saved === 'true';
+    const saved = localStorage.getItem('qrs_guide_v2');
+    return saved === 'true';
   });
   const [locationModalOpen, setLocationModalOpen] = useState(false);
   const [viewerLocation, setViewerLocation] = useState(() => {
@@ -59,7 +59,7 @@ export function AppProvider({ children }) {
   const toggleGuide = useCallback(() => {
     setGuideOpen((prev) => {
       const next = !prev;
-      localStorage.setItem('qrs_guide', String(next));
+      localStorage.setItem('qrs_guide_v2', String(next));
       return next;
     });
   }, []);

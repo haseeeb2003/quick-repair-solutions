@@ -27,14 +27,10 @@ export default function SavedPage() {
   const total = savedLaborers.length + savedServices.length;
 
   return (
-    <div className="qrs-container" style={{ padding: '32px 20px 56px' }}>
-      <div style={{ marginBottom: '22px' }}>
-        <h1 style={{ fontSize: '26px', fontWeight: 800, color: 'var(--qrs-ink)' }}>
-          Saved Ustads & Service Packages
-        </h1>
-        <p style={{ color: 'var(--qrs-muted)', fontSize: '14px' }}>
-          Keep your trusted neighborhood electricians, plumbers, and craftsmen one tap away.
-        </p>
+    <div className="qrs-container" style={{ padding: '40px 28px 64px' }}>
+      <div style={{ marginBottom: '28px', paddingBottom: '20px', borderBottom: '1px solid var(--border-hairline)' }}>
+        <div className="eyebrow" style={{ marginBottom: '6px' }}>Bookmarks</div>
+        <h1 style={{ fontSize: '28px', fontWeight: 700 }}>Saved craftsmen & packages</h1>
       </div>
 
       {loading ? (
@@ -44,24 +40,24 @@ export default function SavedPage() {
           ))}
         </div>
       ) : total === 0 ? (
-        <div className="qrs-card" style={{ padding: '44px 24px', textAlign: 'center' }}>
-          <Heart size={34} color="var(--qrs-green)" style={{ margin: '0 auto 12px' }} />
-          <h3 style={{ fontSize: '19px', fontWeight: 700, marginBottom: '6px' }}>
-            No Saved Favorites Yet
+        <div className="qrs-card" style={{ padding: '56px 24px', textAlign: 'center' }}>
+          <Heart size={28} color="var(--ink-tertiary)" style={{ margin: '0 auto 12px' }} />
+          <h3 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '6px' }}>
+            Nothing saved yet
           </h3>
-          <p style={{ color: 'var(--qrs-muted)', marginBottom: '18px' }}>
-            Tap the heart icon on any Ustad or Service card to save them here for quick access.
+          <p style={{ color: 'var(--ink-tertiary)', fontSize: '14px', marginBottom: '20px' }}>
+            Tap the heart icon on any craftsman or package to bookmark them here.
           </p>
-          <Link to="/explore" className="btn btn-primary">
-            Explore Nearby Ustads
+          <Link to="/explore" className="btn btn-dark">
+            Explore directory
           </Link>
         </div>
       ) : (
-        <div style={{ display: 'grid', gap: '28px' }}>
+        <div style={{ display: 'grid', gap: '36px' }}>
           {savedLaborers.length > 0 && (
             <div>
-              <h2 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '12px' }}>
-                Saved Skilled Ustads ({savedLaborers.length})
+              <h2 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '16px' }}>
+                Craftsmen ({savedLaborers.length})
               </h2>
               <div className="grid-3">
                 {savedLaborers.map((u) => (
@@ -73,8 +69,8 @@ export default function SavedPage() {
 
           {savedServices.length > 0 && (
             <div>
-              <h2 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '12px' }}>
-                Saved 3-Tier Service Packages ({savedServices.length})
+              <h2 style={{ fontSize: '18px', fontWeight: 700, marginBottom: '16px' }}>
+                Service packages ({savedServices.length})
               </h2>
               <div className="grid-3">
                 {savedServices.map((s) => (

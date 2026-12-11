@@ -6,8 +6,6 @@ import {
   Mic,
   Award,
   CheckCircle2,
-  HelpCircle,
-  Send,
   Search,
   AlertTriangle
 } from 'lucide-react';
@@ -17,76 +15,76 @@ import ListenButton from '../components/ListenButton';
 
 export function HowItWorksPage() {
   return (
-    <div className="qrs-container" style={{ padding: '40px 20px' }}>
-      <div className="qrs-card" style={{ padding: '32px', marginBottom: '24px' }}>
-        <span className="badge badge-green" style={{ marginBottom: '10px' }}>
-          100% Free Connection Platform • Zero Commission
-        </span>
-        <h1 style={{ fontSize: '30px', fontWeight: 800, color: 'var(--qrs-ink)', marginBottom: '10px' }}>
-          How Quick Repair Solutions Works
+    <div className="qrs-container" style={{ padding: '56px 28px' }}>
+      <div style={{ maxWidth: '720px', marginBottom: '44px' }}>
+        <div className="eyebrow" style={{ marginBottom: '10px' }}>How It Works</div>
+        <h1 style={{ fontSize: '36px', fontWeight: 700, lineHeight: 1.15, marginBottom: '14px' }}>
+          A direct bridge between households and local skilled craftsmen.
         </h1>
-        <p style={{ color: 'var(--qrs-muted)', maxWidth: '760px', fontSize: '15.5px' }}>
-          We eliminated confusing online payment walls and built a fast, transparent bridge between
-          households needing urgent repairs and skilled local craftsmen closest to their street.
+        <p style={{ color: 'var(--ink-tertiary)', fontSize: '16px', lineHeight: 1.65 }}>
+          No online payment walls or platform markups. Discover craftsmen closest to your street,
+          review verified client history, and settle directly on-site after work.
         </p>
       </div>
 
       <div className="grid-2">
-        <div className="qrs-card" style={{ padding: '26px' }}>
-          <h2 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--qrs-ink)', marginBottom: '14px' }}>
-            For Homeowners & Clients
+        <div className="qrs-card" style={{ padding: '32px' }}>
+          <div className="eyebrow" style={{ marginBottom: '8px' }}>For Homeowners</div>
+          <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '18px' }}>
+            Hiring a verified Ustad
           </h2>
-          <ol style={{ paddingLeft: '18px', display: 'grid', gap: '12px', color: 'var(--qrs-text)' }}>
+          <ol style={{ paddingLeft: '18px', display: 'grid', gap: '14px', color: 'var(--ink-secondary)', fontSize: '14.5px' }}>
             <li>
-              <strong>Set Your GPS or Neighborhood:</strong> Our geospatial ranking immediately
-              places Ustads closest to your doorstep at the top.
+              <strong style={{ color: 'var(--ink-primary)' }}>Anchor your street:</strong> Select
+              your neighborhood or use GPS so the nearest craftsmen appear first.
             </li>
             <li>
-              <strong>Verify Skill & Credibility:</strong> Inspect 0–100% Credibility Scores,
-              verified neighborhood reviews, 3-tier scope estimates, and listen to the Ustad’s Voice
-              Bio.
+              <strong style={{ color: 'var(--ink-primary)' }}>Compare credibility:</strong> Review
+              0–100% credibility scores, four-pillar ratings, and voice introductions.
             </li>
             <li>
-              <strong>Schedule & Communicate Easily:</strong> Share fault photos, voice notes, and
-              your exact location pin so the Ustad arrives on time.
+              <strong style={{ color: 'var(--ink-primary)' }}>Inspect 3-tier scope:</strong> Compare
+              visit, standard repair, and major work estimates before calling.
             </li>
             <li>
-              <strong>Pay Ustad Directly After Work:</strong> Settle cash or direct transfer with
-              the craftsman once the job is completed — Rs. 0 platform fee.
+              <strong style={{ color: 'var(--ink-primary)' }}>Settle directly on site:</strong> Pay
+              cash or direct transfer after inspecting finished work — Rs. 0 platform fee.
             </li>
           </ol>
-          <div style={{ marginTop: '20px' }}>
-            <Link to="/explore" className="btn btn-primary">
-              Find Nearby Ustads
+          <div style={{ marginTop: '26px' }}>
+            <Link to="/explore" className="btn btn-dark">
+              Explore local craftsmen
             </Link>
           </div>
         </div>
 
-        <div className="qrs-card" style={{ padding: '26px' }}>
-          <h2 style={{ fontSize: '20px', fontWeight: 800, color: 'var(--qrs-ink)', marginBottom: '14px' }}>
-            For Skilled Ustads (کاریگر بھائیوں کے لیے)
+        <div className="qrs-card" style={{ padding: '32px' }}>
+          <div className="eyebrow" style={{ marginBottom: '8px' }}>For Craftsmen · کاریگر</div>
+          <h2 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '18px' }}>
+            Earning steady neighborhood work
           </h2>
-          <ol style={{ paddingLeft: '18px', display: 'grid', gap: '12px', color: 'var(--qrs-text)' }}>
+          <ol style={{ paddingLeft: '18px', display: 'grid', gap: '14px', color: 'var(--ink-secondary)', fontSize: '14.5px' }}>
             <li>
-              <strong>60-Second Icon & Voice Signup:</strong> Register with your mobile number (no
-              email required!), tap your trade card, and record a short 30-second voice intro.
+              <strong style={{ color: 'var(--ink-primary)' }}>60-second visual signup:</strong>{' '}
+              Register with your mobile number only, pick your trade photo, and record a short voice
+              intro.
             </li>
             <li>
-              <strong>Toggle "Available Now":</strong> Whenever you are free for work, flip your
-              green availability switch to rank higher in your area.
+              <strong style={{ color: 'var(--ink-primary)' }}>Toggle live availability:</strong>{' '}
+              Flip your status to Available during working hours to surface higher nearby.
             </li>
             <li>
-              <strong>Audio Assistance Everywhere:</strong> Switch to Urdu anytime and tap the
-              speaker button (`🔊 Listen`) to hear instructions read aloud.
+              <strong style={{ color: 'var(--ink-primary)' }}>Urdu & audio read-aloud:</strong> Use
+              one-tap Urdu mode and the Listen speaker button on any guide or instruction.
             </li>
             <li>
-              <strong>Earn Top Rated Badges:</strong> Arrive on your promised ETA and deliver clean
-              workmanship to boost your Credibility Score and attract repeat clients!
+              <strong style={{ color: 'var(--ink-primary)' }}>Keep 100% of earnings:</strong>{' '}
+              Punctual arrival and clean workmanship elevate your rank and repeat bookings.
             </li>
           </ol>
-          <div style={{ marginTop: '20px' }}>
-            <Link to="/signup?role=laborer" className="btn btn-outline">
-              Register as Skilled Ustad
+          <div style={{ marginTop: '26px' }}>
+            <Link to="/signup?role=laborer" className="btn btn-primary">
+              Register as skilled Ustad
             </Link>
           </div>
         </div>
@@ -97,51 +95,49 @@ export function HowItWorksPage() {
 
 export function AboutPage() {
   return (
-    <div className="qrs-container" style={{ padding: '40px 20px' }}>
-      <div className="qrs-card" style={{ padding: '36px', marginBottom: '24px' }}>
-        <span className="badge badge-green" style={{ marginBottom: '10px' }}>
-          Our Mission
-        </span>
-        <h1 style={{ fontSize: '32px', fontWeight: 800, color: 'var(--qrs-ink)', marginBottom: '12px' }}>
-          Empowering Skilled Hands to Build Better Lives
+    <div className="qrs-container" style={{ padding: '56px 28px' }}>
+      <div style={{ maxWidth: '760px', marginBottom: '48px' }}>
+        <div className="eyebrow" style={{ marginBottom: '10px' }}>Our Mission</div>
+        <h1 style={{ fontSize: '36px', fontWeight: 700, lineHeight: 1.15, marginBottom: '16px' }}>
+          Empowering skilled hands with dignified local opportunity.
         </h1>
-        <p style={{ fontSize: '15.5px', color: 'var(--qrs-text)', maxWidth: '820px', lineHeight: 1.7 }}>
-          Across Pakistan, thousands of talented electricians, plumbers, carpenters, masons, welders,
-          and AC technicians sit at street corners waiting for daily work, while families struggle to
-          find reliable, verified craftsmen near their homes. Quick Repair Solutions bridges that
-          gap with dignity, zero commission fees, and low-literacy-friendly voice & icon technology.
+        <p style={{ fontSize: '16px', color: 'var(--ink-secondary)', lineHeight: 1.72 }}>
+          Thousands of master electricians, plumbers, carpenters, masons, welders, and technicians
+          across Pakistan rely on word-of-mouth or street-corner waiting for daily income—while
+          nearby families struggle to locate dependable craftsmen. QuickRepair connects them
+          directly, without middlemen or commissions.
         </p>
       </div>
 
       <div className="grid-3">
-        <div className="qrs-card" style={{ padding: '24px' }}>
-          <MapPin size={26} color="var(--qrs-green)" />
-          <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '10px 0 6px' }}>
-            Hyper-Local Proximity First
+        <div className="qrs-card" style={{ padding: '28px' }}>
+          <MapPin size={22} color="var(--accent)" />
+          <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '14px 0 8px' }}>
+            Proximity-first discovery
           </h3>
-          <p style={{ fontSize: '13.8px', color: 'var(--qrs-muted)' }}>
-            Faster arrival times and lower travel costs by matching homeowners with top-rated Ustads
-            right inside their own neighborhood.
+          <p style={{ fontSize: '14px', color: 'var(--ink-tertiary)', lineHeight: 1.6 }}>
+            Shorter travel distances mean faster doorstep arrival for families and lower fuel cost
+            for craftsmen.
           </p>
         </div>
-        <div className="qrs-card" style={{ padding: '24px' }}>
-          <Mic size={26} color="var(--qrs-green)" />
-          <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '10px 0 6px' }}>
-            Accessible to Every Craftsman
+        <div className="qrs-card" style={{ padding: '28px' }}>
+          <Mic size={22} color="var(--accent)" />
+          <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '14px 0 8px' }}>
+            Voice & low-literacy friendly
           </h3>
-          <p style={{ fontSize: '13.8px', color: 'var(--qrs-muted)' }}>
-            Built with Urdu/English support, audio read-aloud buttons, mobile-number login, and
-            voice bios so literacy is never a barrier to earning fairly.
+          <p style={{ fontSize: '14px', color: 'var(--ink-tertiary)', lineHeight: 1.6 }}>
+            Mobile-number sign-in, visual trade cards, voice introductions, and audio read-aloud
+            remove literacy barriers.
           </p>
         </div>
-        <div className="qrs-card" style={{ padding: '24px' }}>
-          <Award size={26} color="var(--qrs-green)" />
-          <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '10px 0 6px' }}>
-            Merit & Credibility Driven
+        <div className="qrs-card" style={{ padding: '28px' }}>
+          <Award size={22} color="var(--accent)" />
+          <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '14px 0 8px' }}>
+            Merit-driven credibility
           </h3>
-          <p style={{ fontSize: '13.8px', color: 'var(--qrs-muted)' }}>
-            Transparent 4-pillar ratings reward honest pricing, punctuality, and neat craftsmanship,
-            creating healthy competition that uplifts service quality.
+          <p style={{ fontSize: '14px', color: 'var(--ink-tertiary)', lineHeight: 1.6 }}>
+            Four-pillar ratings reward punctuality, fair rates, and clean workmanship so great
+            craftsmen thrive.
           </p>
         </div>
       </div>
@@ -188,61 +184,60 @@ export function ContactPage() {
   };
 
   return (
-    <div className="qrs-container" style={{ padding: '40px 20px', maxWidth: '760px' }}>
-      <div className="qrs-card" style={{ padding: '32px' }}>
-        <h1 style={{ fontSize: '28px', fontWeight: 800, color: 'var(--qrs-ink)', marginBottom: '6px' }}>
-          Contact QRS Support Desk
+    <div className="qrs-container" style={{ padding: '56px 20px', maxWidth: '680px' }}>
+      <div className="qrs-card" style={{ padding: '36px 32px' }}>
+        <div className="eyebrow" style={{ marginBottom: '8px' }}>Support</div>
+        <h1 style={{ fontSize: '28px', fontWeight: 700, marginBottom: '8px' }}>
+          Contact our team
         </h1>
-        <p style={{ color: 'var(--qrs-muted)', fontSize: '14.5px', marginBottom: '22px' }}>
-          Need help registering as an Ustad, reporting an issue, or suggesting a neighborhood? Send
-          us a message below.
+        <p style={{ color: 'var(--ink-tertiary)', fontSize: '14.5px', marginBottom: '26px' }}>
+          Need assistance with craftsman onboarding, neighborhood coverage, or reporting an issue?
         </p>
 
         {ticketId && (
-          <div className="direct-settlement-box" style={{ marginBottom: '18px' }}>
-            <CheckCircle2 size={18} color="var(--qrs-green)" />
+          <div className="direct-settlement-box" style={{ marginBottom: '20px' }}>
+            <CheckCircle2 size={17} color="var(--accent)" />
             <div>
-              <strong>Support Ticket Logged!</strong> Reference ID: <code>{ticketId}</code>. Our
-              team will respond shortly.
+              <strong>Ticket logged.</strong> Reference: <code>{ticketId}</code>
             </div>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '14px' }}>
+        <form onSubmit={handleSubmit} style={{ display: 'grid', gap: '16px' }}>
           <div className="grid-2">
             <div>
-              <label className="form-label">Your Full Name *</label>
+              <label className="form-label">Full name</label>
               <input
                 className="form-input"
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="e.g. Ali Raza or Ustad Ahmed"
+                placeholder="Your name"
               />
             </div>
             <div>
-              <label className="form-label">Mobile Number or Email *</label>
+              <label className="form-label">Mobile or email</label>
               <input
                 className="form-input"
                 required
                 value={form.phoneOrEmail}
                 onChange={(e) => setForm({ ...form, phoneOrEmail: e.target.value })}
-                placeholder="0300-1234567 or email"
+                placeholder="03001234567"
               />
             </div>
           </div>
 
           <div className="grid-2">
             <div>
-              <label className="form-label">I am contacting as</label>
+              <label className="form-label">Role</label>
               <select
                 className="form-select"
                 value={form.roleType}
                 onChange={(e) => setForm({ ...form, roleType: e.target.value })}
               >
-                <option value="client">Homeowner / Client</option>
-                <option value="laborer">Skilled Ustad / Laborer</option>
-                <option value="general">General Visitor</option>
+                <option value="client">Homeowner</option>
+                <option value="laborer">Skilled Ustad</option>
+                <option value="general">Visitor</option>
               </select>
             </div>
             <div>
@@ -252,39 +247,38 @@ export function ContactPage() {
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
               >
-                <option value="General Help">General Help & Navigation</option>
-                <option value="Ustad Onboarding">Ustad Registration / Verification</option>
-                <option value="Trust & Safety Report">Report No-Show or Misconduct</option>
-                <option value="City Expansion">Request New City / Neighborhood</option>
+                <option value="General Help">General Help</option>
+                <option value="Ustad Onboarding">Ustad Verification</option>
+                <option value="Trust & Safety Report">Trust & Safety Report</option>
+                <option value="City Expansion">City Expansion</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label className="form-label">Subject *</label>
+            <label className="form-label">Subject</label>
             <input
               className="form-input"
               required
               value={form.subject}
               onChange={(e) => setForm({ ...form, subject: e.target.value })}
-              placeholder="Brief summary of your question"
+              placeholder="Summary"
             />
           </div>
 
           <div>
-            <label className="form-label">Message *</label>
+            <label className="form-label">Message</label>
             <textarea
               className="form-textarea"
               required
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
-              placeholder="Describe how we can help..."
+              placeholder="How can we help?"
             />
           </div>
 
-          <button type="submit" disabled={submitting} className="btn btn-primary">
-            <Send size={16} />
-            <span>{submitting ? 'Sending...' : 'Submit Inquiry'}</span>
+          <button type="submit" disabled={submitting} className="btn btn-dark btn-lg">
+            <span>{submitting ? 'Sending...' : 'Send message'}</span>
           </button>
         </form>
       </div>
@@ -294,24 +288,20 @@ export function ContactPage() {
 
 const FAQS = [
   {
-    q: 'Does Quick Repair Solutions charge any online payment or commission?',
-    a: 'No! Booking and connecting on QRS is 100% free. You do not enter any credit card or wallet payment on our website. Payment is settled directly between the homeowner and the Ustad after inspection or completion of work.'
+    q: 'Does QuickRepair charge any online payment or commission?',
+    a: 'No. Connecting and scheduling on QuickRepair is completely free. There is no online checkout or platform fee — you settle directly with the Ustad on-site after work.'
   },
   {
-    q: 'How can a skilled Ustad register if he does not have an email or cannot type long English paragraphs?',
-    a: 'Ustads can register using ONLY their Pakistani mobile number (03XX-XXXXXXX). Our 3-step visual onboarding uses trade pictures, tappable skill buttons, a 30-second microphone Voice Bio recorder, Urdu translation, and a Listen speaker button on every step.'
+    q: 'Can an Ustad register without an email address or typing long English text?',
+    a: 'Yes. Craftsmen register with only their Pakistani mobile number (03XX-XXXXXXX), tap visual trade cards, record a 30-second voice introduction, and can tap Listen on any guide.'
   },
   {
-    q: 'How does QRS decide which Ustad shows up first in search?',
-    a: 'Our Smart Local Match ranks craftsmen using your GPS or neighborhood pin (45% proximity distance), verified Credibility Score from previous clients (40%), live Available Now status (+10%), and response speed (5%).'
+    q: 'How are craftsmen ranked in search results?',
+    a: 'Results combine proximity distance from your GPS or neighborhood pin (45%), verified client credibility score (40%), live availability (+10%), and response speed (5%).'
   },
   {
-    q: 'What does the Visit / Inspection Fee on a profile mean?',
-    a: 'It is an informational estimate set by the Ustad for coming to your doorstep, checking the fault, and giving a final labor quote. If you proceed with the full repair, most Ustads adjust the visit fee into the final repair labor.'
-  },
-  {
-    q: 'How do Credibility Scores and Badges work without online payments?',
-    a: 'Every completed booking unlocks a verified 4-pillar review (Workmanship, Punctuality, Behavior, Fair Rate). Ustads who arrive on time and deliver quality work earn Trusted Ustad and Top Rated Pro badges, while no-shows reduce credibility and search visibility.'
+    q: 'What does the starting visit estimate represent?',
+    a: 'It is the Ustad’s transparent doorstep inspection estimate for diagnosing the fault on-site and quoting final labor before starting major repairs.'
   }
 ];
 
@@ -324,16 +314,14 @@ export function HelpPage() {
   );
 
   return (
-    <div className="qrs-container" style={{ padding: '40px 20px', maxWidth: '880px' }}>
-      <div className="qrs-card" style={{ padding: '30px', marginBottom: '20px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-          <HelpCircle size={22} color="var(--qrs-green)" />
-          <h1 style={{ fontSize: '26px', fontWeight: 800, color: 'var(--qrs-ink)' }}>
-            Guided Help Center & Audio FAQs
-          </h1>
-        </div>
-        <p style={{ color: 'var(--qrs-muted)', marginBottom: '16px', fontSize: '14.5px' }}>
-          Tap the green <strong>Listen</strong> button next to any question to hear it read aloud.
+    <div className="qrs-container" style={{ padding: '56px 20px', maxWidth: '780px' }}>
+      <div style={{ marginBottom: '32px' }}>
+        <div className="eyebrow" style={{ marginBottom: '8px' }}>Help Center</div>
+        <h1 style={{ fontSize: '30px', fontWeight: 700, marginBottom: '8px' }}>
+          Guided answers & audio read-aloud
+        </h1>
+        <p style={{ color: 'var(--ink-tertiary)', marginBottom: '20px', fontSize: '14.5px' }}>
+          Select <strong>Listen</strong> beside any question to hear it read aloud.
         </p>
 
         <div style={{ position: 'relative' }}>
@@ -342,34 +330,40 @@ export function HelpPage() {
             className="form-input"
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            placeholder="Search help topics (e.g. free, voice, registration, location)..."
+            placeholder="Filter topics (commission, voice, ranking, visit fee)..."
           />
           <Search
-            size={17}
-            color="var(--qrs-muted)"
-            style={{ position: 'absolute', right: '14px', top: '14px' }}
+            size={16}
+            color="var(--ink-tertiary)"
+            style={{ position: 'absolute', right: '14px', top: '15px' }}
           />
         </div>
       </div>
 
-      <div style={{ display: 'grid', gap: '14px' }}>
+      <div>
         {filtered.map((item, idx) => (
-          <div key={idx} className="qrs-card" style={{ padding: '22px' }}>
+          <div
+            key={idx}
+            style={{
+              padding: '22px 0',
+              borderTop: '1px solid var(--border-hairline)'
+            }}
+          >
             <div
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'flex-start',
-                gap: '12px',
+                gap: '16px',
                 marginBottom: '8px'
               }}
             >
-              <h3 style={{ fontSize: '16.5px', fontWeight: 700, color: 'var(--qrs-ink)' }}>
-                {item.q}
-              </h3>
+              <h3 style={{ fontSize: '16.5px', fontWeight: 600 }}>{item.q}</h3>
               <ListenButton text={`${item.q} ${item.a}`} />
             </div>
-            <p style={{ fontSize: '14px', color: 'var(--qrs-text)' }}>{item.a}</p>
+            <p style={{ fontSize: '14.5px', color: 'var(--ink-secondary)', lineHeight: 1.65 }}>
+              {item.a}
+            </p>
           </div>
         ))}
       </div>
@@ -379,25 +373,25 @@ export function HelpPage() {
 
 export function TrustSafetyPage() {
   return (
-    <div className="qrs-container" style={{ padding: '40px 20px', maxWidth: '880px' }}>
-      <div className="qrs-card" style={{ padding: '32px' }}>
-        <ShieldCheck size={32} color="var(--qrs-green)" />
-        <h1 style={{ fontSize: '28px', fontWeight: 800, color: 'var(--qrs-ink)', margin: '10px 0' }}>
-          Credibility, Trust & Home-Visit Safety Guidelines
+    <div className="qrs-container" style={{ padding: '56px 20px', maxWidth: '760px' }}>
+      <div className="qrs-card" style={{ padding: '36px' }}>
+        <ShieldCheck size={26} color="var(--accent)" />
+        <h1 style={{ fontSize: '28px', fontWeight: 700, margin: '12px 0 16px' }}>
+          Trust, verification & home-visit standards
         </h1>
-        <div style={{ display: 'grid', gap: '14px', marginTop: '16px', fontSize: '14.5px' }}>
+        <div style={{ display: 'grid', gap: '16px', fontSize: '14.5px', color: 'var(--ink-secondary)', lineHeight: 1.65 }}>
           <p>
-            <strong>1. CNIC & Trade Verification Badges:</strong> Look for the green checkmark next
-            to an Ustad’s name indicating verified identity and trade credentials.
+            <strong style={{ color: 'var(--ink-primary)' }}>1. Identity & trade verification:</strong>{' '}
+            Verified checkmarks indicate reviewed CNIC and workshop/trade credentials.
           </p>
           <p>
-            <strong>2. Agree on Scope Before Work Starts:</strong> Because settlement is direct
-            between client and Ustad, always confirm the final labor & spare-parts cost right after
-            on-site fault diagnosis before major work begins.
+            <strong style={{ color: 'var(--ink-primary)' }}>2. Clear on-site agreement:</strong>{' '}
+            Confirm final labor and material costs right after doorstep fault diagnosis before work
+            begins.
           </p>
           <p>
-            <strong>3. Honest Reviews Protect the Community:</strong> Leave accurate 4-pillar
-            ratings after every appointment so skilled, punctual craftsmen rise to the top.
+            <strong style={{ color: 'var(--ink-primary)' }}>3. Community accountability:</strong>{' '}
+            Honest four-pillar reviews directly determine search visibility and tier standing.
           </p>
         </div>
       </div>
@@ -407,16 +401,16 @@ export function TrustSafetyPage() {
 
 export function TermsPage() {
   return (
-    <div className="qrs-container" style={{ padding: '40px 20px', maxWidth: '880px' }}>
-      <div className="qrs-card" style={{ padding: '32px' }}>
-        <h1 style={{ fontSize: '26px', fontWeight: 800, color: 'var(--qrs-ink)', marginBottom: '12px' }}>
+    <div className="qrs-container" style={{ padding: '56px 20px', maxWidth: '760px' }}>
+      <div className="qrs-card" style={{ padding: '36px' }}>
+        <h1 style={{ fontSize: '26px', fontWeight: 700, marginBottom: '12px' }}>
           Terms of Service
         </h1>
-        <p style={{ fontSize: '14.5px', color: 'var(--qrs-text)', lineHeight: 1.7 }}>
-          Quick Repair Solutions operates strictly as a free discovery, communication, appointment
-          scheduling, and credibility-review directory connecting households with independent
-          hard-labor craftsmen. All service execution, spare-part purchases, and direct cash or
-          transfer settlements occur directly between the Client and the independent Ustad on-site.
+        <p style={{ fontSize: '14.5px', color: 'var(--ink-secondary)', lineHeight: 1.7 }}>
+          QuickRepair operates strictly as a free discovery, communication, scheduling, and
+          credibility-review directory connecting households with independent skilled tradespeople.
+          All repair work and direct settlements take place directly between the client and the
+          craftsman.
         </p>
       </div>
     </div>
@@ -425,16 +419,15 @@ export function TermsPage() {
 
 export function PrivacyPage() {
   return (
-    <div className="qrs-container" style={{ padding: '40px 20px', maxWidth: '880px' }}>
-      <div className="qrs-card" style={{ padding: '32px' }}>
-        <h1 style={{ fontSize: '26px', fontWeight: 800, color: 'var(--qrs-ink)', marginBottom: '12px' }}>
+    <div className="qrs-container" style={{ padding: '56px 20px', maxWidth: '760px' }}>
+      <div className="qrs-card" style={{ padding: '36px' }}>
+        <h1 style={{ fontSize: '26px', fontWeight: 700, marginBottom: '12px' }}>
           Privacy Policy
         </h1>
-        <p style={{ fontSize: '14.5px', color: 'var(--qrs-text)', lineHeight: 1.7 }}>
-          We collect only the profile details, approximate neighborhood/GPS coordinates, and optional
-          voice introductions needed to match nearby skilled Ustads with local clients. Passwords
-          are encrypted using bcrypt hashing, and exact doorstep landmarks are only shared when you
-          initiate a booking or share a location pin.
+        <p style={{ fontSize: '14.5px', color: 'var(--ink-secondary)', lineHeight: 1.7 }}>
+          We store only the profile details, approximate neighborhood coordinates, and optional
+          voice introductions required to match nearby craftsmen with local households. Passwords
+          are bcrypt-hashed and never exposed.
         </p>
       </div>
     </div>
@@ -443,17 +436,17 @@ export function PrivacyPage() {
 
 export function NotAuthorizedPage() {
   return (
-    <div className="qrs-container" style={{ padding: '64px 20px', textAlign: 'center' }}>
-      <div className="qrs-card" style={{ padding: '40px', maxWidth: '480px', margin: '0 auto' }}>
-        <AlertTriangle size={36} color="var(--qrs-danger)" style={{ margin: '0 auto 12px' }} />
-        <h1 style={{ fontSize: '22px', fontWeight: 800, marginBottom: '8px' }}>
-          Access Restricted
+    <div className="qrs-container" style={{ padding: '72px 20px', textAlign: 'center' }}>
+      <div className="qrs-card" style={{ padding: '44px', maxWidth: '440px', margin: '0 auto' }}>
+        <AlertTriangle size={28} color="var(--danger)" style={{ margin: '0 auto 12px' }} />
+        <h1 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '8px' }}>
+          Access restricted
         </h1>
-        <p style={{ color: 'var(--qrs-muted)', marginBottom: '20px' }}>
-          Your current account role does not have permission to view this page.
+        <p style={{ color: 'var(--ink-tertiary)', fontSize: '14px', marginBottom: '20px' }}>
+          Your current role does not have access to this view.
         </p>
-        <Link to="/" className="btn btn-primary">
-          Back to Home
+        <Link to="/" className="btn btn-dark">
+          Return home
         </Link>
       </div>
     </div>
@@ -462,19 +455,17 @@ export function NotAuthorizedPage() {
 
 export function NotFoundPage() {
   return (
-    <div className="qrs-container" style={{ padding: '64px 20px', textAlign: 'center' }}>
-      <div className="qrs-card" style={{ padding: '40px', maxWidth: '480px', margin: '0 auto' }}>
-        <h1 style={{ fontSize: '32px', fontWeight: 800, color: 'var(--qrs-green)', marginBottom: '8px' }}>
-          404
+    <div className="qrs-container" style={{ padding: '72px 20px', textAlign: 'center' }}>
+      <div className="qrs-card" style={{ padding: '44px', maxWidth: '440px', margin: '0 auto' }}>
+        <div className="eyebrow" style={{ justifyContent: 'center', marginBottom: '8px' }}>404</div>
+        <h1 style={{ fontSize: '22px', fontWeight: 700, marginBottom: '8px' }}>
+          Page not found
         </h1>
-        <h2 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '8px' }}>
-          Page Not Found
-        </h2>
-        <p style={{ color: 'var(--qrs-muted)', marginBottom: '20px' }}>
-          Let’s take you back to nearby verified skilled Ustads.
+        <p style={{ color: 'var(--ink-tertiary)', fontSize: '14px', marginBottom: '20px' }}>
+          Return to the directory of verified local craftsmen.
         </p>
-        <Link to="/explore" className="btn btn-primary">
-          Explore Local Ustads
+        <Link to="/explore" className="btn btn-dark">
+          Explore craftsmen
         </Link>
       </div>
     </div>

@@ -38,50 +38,46 @@ export default function LocationModal() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            marginBottom: '16px'
+            marginBottom: '12px'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <MapPin size={20} color="var(--qrs-green)" />
-            <h3 style={{ fontSize: '18px', fontWeight: 700, color: 'var(--qrs-ink)' }}>
-              Set Your Location for Closest Ustads
-            </h3>
+            <MapPin size={18} color="var(--accent)" />
+            <h3 style={{ fontSize: '18px', fontWeight: 700 }}>Choose your neighborhood</h3>
           </div>
           <button
             type="button"
             onClick={() => setLocationModalOpen(false)}
-            className="btn btn-ghost btn-sm"
+            className="save-icon-btn"
           >
-            <X size={16} />
+            <X size={17} />
           </button>
         </div>
 
-        <p style={{ fontSize: '13.5px', color: 'var(--qrs-muted)', marginBottom: '14px' }}>
-          Quick Repair Solutions ranks skilled laborers closest to your doorstep first. Use live GPS
-          or pick your city and neighborhood below:
+        <p style={{ fontSize: '13.5px', color: 'var(--ink-tertiary)', marginBottom: '18px' }}>
+          Craftsmen are ranked by distance from your location combined with verified client
+          credibility.
         </p>
 
         <button
           type="button"
           onClick={() => detectBrowserGps(() => setLocationModalOpen(false))}
-          className="btn btn-primary"
-          style={{ width: '100%', marginBottom: '18px' }}
+          className="btn btn-dark"
+          style={{ width: '100%', marginBottom: '22px' }}
         >
-          <Navigation size={17} />
-          <span>Use My Current GPS Location (1-Tap)</span>
+          <Navigation size={15} />
+          <span>Use current GPS location</span>
         </button>
 
-        <div style={{ marginBottom: '14px' }}>
-          <label className="form-label">Choose City</label>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+        <div style={{ marginBottom: '16px' }}>
+          <label className="form-label">City</label>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px' }}>
             {locations.map((loc) => (
               <button
                 key={loc.city}
                 type="button"
                 onClick={() => setSelectedCity(loc.city)}
-                className={`btn btn-sm ${
-                  selectedCity === loc.city ? 'btn-primary' : 'btn-ghost'
-                }`}
+                className={`filter-chip-toggle ${selectedCity === loc.city ? 'active' : ''}`}
               >
                 {loc.city}
               </button>
@@ -91,11 +87,11 @@ export default function LocationModal() {
 
         {cityObj && (
           <div>
-            <label className="form-label">Select Neighborhood in {cityObj.city}</label>
+            <label className="form-label">Neighborhoods in {cityObj.city}</label>
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
                 gap: '8px'
               }}
             >
@@ -113,18 +109,18 @@ export default function LocationModal() {
                       justifyContent: 'space-between',
                       textAlign: 'left',
                       padding: '10px 12px',
-                      borderRadius: '10px',
+                      borderRadius: 'var(--radius-sm)',
                       border: isCurrent
-                        ? '1.5px solid var(--qrs-green)'
-                        : '1px solid var(--qrs-border)',
-                      background: isCurrent ? 'var(--qrs-green-soft)' : '#fff',
-                      fontWeight: isCurrent ? 700 : 500,
+                        ? '1.5px solid var(--ink-primary)'
+                        : '1px solid var(--border-hairline)',
+                      background: isCurrent ? 'var(--bg-stone)' : '#fff',
+                      fontWeight: isCurrent ? 600 : 400,
                       fontSize: '13.5px',
-                      color: 'var(--qrs-ink)'
+                      color: 'var(--ink-primary)'
                     }}
                   >
                     <span>{area.name}</span>
-                    {isCurrent && <Check size={15} color="var(--qrs-green)" />}
+                    {isCurrent && <Check size={14} color="var(--accent)" />}
                   </button>
                 );
               })}

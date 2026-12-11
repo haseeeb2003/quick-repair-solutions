@@ -8,7 +8,7 @@ import {
   Clock,
   PhoneCall,
   Heart,
-  Zap
+  Check
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { apiRequest, resolveMediaUrl } from '../api/client';
@@ -46,21 +46,21 @@ export default function ServiceDetailPage() {
 
   if (loading) {
     return (
-      <div className="qrs-container" style={{ padding: '32px 20px' }}>
-        <div className="skeleton" style={{ height: '360px' }} />
+      <div className="qrs-container" style={{ padding: '48px 28px' }}>
+        <div className="skeleton" style={{ height: '380px' }} />
       </div>
     );
   }
 
   if (!service) {
     return (
-      <div className="qrs-container" style={{ padding: '48px 20px', textAlign: 'center' }}>
-        <div className="qrs-card" style={{ padding: '36px', maxWidth: '480px', margin: '0 auto' }}>
-          <h2 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '8px' }}>
+      <div className="qrs-container" style={{ padding: '64px 28px', textAlign: 'center' }}>
+        <div className="qrs-card" style={{ padding: '44px', maxWidth: '480px', margin: '0 auto' }}>
+          <h2 style={{ fontSize: '20px', fontWeight: 700, marginBottom: '12px' }}>
             Service Package Not Found
           </h2>
-          <Link to="/explore?tab=services" className="btn btn-primary">
-            Browse All Services
+          <Link to="/explore?tab=services" className="btn btn-dark">
+            Browse all packages
           </Link>
         </div>
       </div>
@@ -93,190 +93,182 @@ export default function ServiceDetailPage() {
   };
 
   return (
-    <div className="qrs-container" style={{ padding: '28px 20px 48px' }}>
+    <div className="qrs-container">
+      {/* Breadcrumb */}
       <div
         style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(310px, 1fr))',
-          gap: '24px',
-          alignItems: 'start'
+          paddingTop: '24px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '12px',
+          fontSize: '13px',
+          color: 'var(--ink-tertiary)'
         }}
       >
-        {/* Left Details Column */}
-        <div style={{ gridColumn: 'span 2', minWidth: 0 }} className="service-main-col">
-          <div className="qrs-card" style={{ padding: '26px', marginBottom: '22px' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
-              {service.emergencySameDay && (
-                <span className="badge badge-green">
-                  <Zap size={12} /> Same-Day Arrival Available
-                </span>
-              )}
-              <span className="badge badge-neutral">
-                <MapPin size={12} /> {service.area}, {service.city}
-                {typeof service.distanceKm === 'number' && ` • ${service.distanceKm} km away`}
-              </span>
-            </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <Link to="/explore?tab=services">Packages</Link>
+          <span>/</span>
+          <Link to={`/ustad/${lab._id}`}>{lab.fullName}</Link>
+        </div>
 
+        <button
+          type="button"
+          onClick={() => toggleSavedItem('service', service._id)}
+          className="btn btn-secondary btn-sm"
+        >
+          <Heart
+            size={14}
+            color={isSaved ? 'var(--accent)' : 'currentColor'}
+            fill={isSaved ? 'var(--accent)' : 'none'}
+          />
+          <span>{isSaved ? 'Saved' : 'Save'}</span>
+        </button>
+      </div>
+
+      <div className="profile-layout">
+        {/* Main Editorial Content */}
+        <div>
+          <div className="eyebrow" style={{ marginBottom: '10px' }}>
+            <MapPin size={13} color="var(--accent)" />
+            <span>
+              {service.area}, {service.city}
+              {typeof service.distanceKm === 'number' && ` · ${service.distanceKm} km away`}
+            </span>
+          </div>
+
+          <h1 style={{ fontSize: '28px', fontWeight: 700, lineHeight: 1.22, marginBottom: '20px' }}>
+            {lang === 'ur' && service.titleUr ? service.titleUr : service.title}
+          </h1>
+
+          {/* Craftsman Strip */}
+          <Link
+            to={`/ustad/${lab._id}`}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '14px',
+              padding: '14px 0',
+              borderTop: '1px solid var(--border-hairline)',
+              borderBottom: '1px solid var(--border-hairline)',
+              marginBottom: '24px'
+            }}
+          >
+            <img
+              src={resolveMediaUrl(lab.avatarUrl)}
+              alt={lab.fullName}
+              width="48"
+              height="48"
+              style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover' }}
+            />
+            <div style={{ flex: 1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 600, fontSize: '15px' }}>
+                <span>{lab.fullName}</span>
+                {lab.verification?.isIdentityVerified && (
+                  <CheckCircle2 size={15} color="var(--accent)" />
+                )}
+              </div>
+              <div style={{ fontSize: '13px', color: 'var(--ink-tertiary)' }}>
+                {lab.profession} · {lab.credibility?.score ?? 74}% credibility ·{' '}
+                <Star size={12} fill="var(--ink-primary)" color="var(--ink-primary)" style={{ display: 'inline' }} />{' '}
+                {(lab.credibility?.averageRating || service.averageRating || 4.8).toFixed(1)}
+              </div>
+            </div>
+            <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ink-primary)' }}>
+              View profile →
+            </span>
+          </Link>
+
+          {/* Photography */}
+          {service.galleryUrls?.[0] && (
             <div
               style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'flex-start',
-                gap: '12px',
-                marginBottom: '14px'
+                borderRadius: 'var(--radius-lg)',
+                overflow: 'hidden',
+                marginBottom: '28px',
+                border: '1px solid var(--border-hairline)'
               }}
             >
-              <h1 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--qrs-ink)' }}>
-                {lang === 'ur' && service.titleUr ? service.titleUr : service.title}
-              </h1>
-
-              <button
-                type="button"
-                onClick={() => toggleSavedItem('service', service._id)}
-                className="btn btn-ghost btn-sm"
-              >
-                <Heart
-                  size={15}
-                  color={isSaved ? 'var(--qrs-green)' : 'currentColor'}
-                  fill={isSaved ? 'var(--qrs-green)' : 'none'}
-                />
-              </button>
-            </div>
-
-            {/* Ustad Banner */}
-            <Link
-              to={`/ustad/${lab._id}`}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '12px',
-                padding: '12px 14px',
-                borderRadius: '12px',
-                background: 'var(--qrs-bg)',
-                border: '1px solid var(--qrs-border-light)',
-                marginBottom: '18px'
-              }}
-            >
-              <img
-                src={resolveMediaUrl(lab.avatarUrl)}
-                alt={lab.fullName}
-                width="48"
-                height="48"
-                style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover' }}
-              />
-              <div style={{ flex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700 }}>
-                  <span>{lab.fullName}</span>
-                  {lab.verification?.isIdentityVerified && (
-                    <CheckCircle2 size={15} color="var(--qrs-green)" />
-                  )}
-                </div>
-                <div style={{ fontSize: '12.8px', color: 'var(--qrs-muted)' }}>
-                  {lab.profession} • {lab.credibility?.score ?? 74}% Credibility •{' '}
-                  <Star size={12} color="#F59E0B" fill="#F59E0B" style={{ display: 'inline' }} />{' '}
-                  {(lab.credibility?.averageRating || service.averageRating || 4.8).toFixed(1)}
-                </div>
-              </div>
-              <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--qrs-green)' }}>
-                View Profile →
-              </span>
-            </Link>
-
-            {/* Hero Gallery Image */}
-            {service.galleryUrls?.[0] && (
               <img
                 src={resolveMediaUrl(service.galleryUrls[0])}
                 alt={service.title}
-                width="760"
-                height="360"
-                style={{
-                  width: '100%',
-                  maxHeight: '340px',
-                  objectFit: 'cover',
-                  borderRadius: '12px',
-                  marginBottom: '18px'
-                }}
+                width="780"
+                height="420"
+                style={{ width: '100%', maxHeight: '380px', objectFit: 'cover' }}
               />
-            )}
-
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: '8px'
-              }}
-            >
-              <h2 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--qrs-ink)' }}>
-                Scope of Work & Details
-              </h2>
-              <ListenButton text={`${service.title}. ${service.description}`} />
-            </div>
-
-            <p style={{ whiteSpace: 'pre-line', fontSize: '14.5px', lineHeight: 1.7 }}>
-              {lang === 'ur' && service.descriptionUr ? service.descriptionUr : service.description}
-            </p>
-
-            {service.subSkills?.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '7px', marginTop: '16px' }}>
-                {service.subSkills.map((s) => (
-                  <span key={s} className="skill-chip">
-                    {s}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* FAQs */}
-          {service.faqs?.length > 0 && (
-            <div className="qrs-card" style={{ padding: '24px', marginBottom: '22px' }}>
-              <h2 style={{ fontSize: '18px', fontWeight: 800, marginBottom: '14px' }}>
-                Common Questions
-              </h2>
-              <div style={{ display: 'grid', gap: '12px' }}>
-                {service.faqs.map((f, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      padding: '12px 14px',
-                      borderRadius: '10px',
-                      background: 'var(--qrs-bg)'
-                    }}
-                  >
-                    <strong style={{ display: 'block', marginBottom: '4px', color: 'var(--qrs-ink)' }}>
-                      {f.question}
-                    </strong>
-                    <p style={{ fontSize: '13.8px', color: 'var(--qrs-muted)' }}>{f.answer}</p>
-                  </div>
-                ))}
-              </div>
             </div>
           )}
 
+          {/* Description */}
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginBottom: '12px'
+            }}
+          >
+            <h2 style={{ fontSize: '19px', fontWeight: 700 }}>Scope & Workmanship</h2>
+            <ListenButton text={`${service.title}. ${service.description}`} />
+          </div>
+
+          <p style={{ whiteSpace: 'pre-line', fontSize: '15px', lineHeight: 1.72, color: 'var(--ink-secondary)' }}>
+            {lang === 'ur' && service.descriptionUr ? service.descriptionUr : service.description}
+          </p>
+
+          {service.subSkills?.length > 0 && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '20px' }}>
+              {service.subSkills.map((s) => (
+                <span key={s} className="tag-quiet">
+                  {s}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* FAQs */}
+          {service.faqs?.length > 0 && (
+            <section className="profile-section" style={{ marginTop: '32px' }}>
+              <h2 style={{ fontSize: '19px', fontWeight: 700, marginBottom: '16px' }}>
+                Frequently asked questions
+              </h2>
+              <div style={{ display: 'grid', gap: '16px' }}>
+                {service.faqs.map((f, i) => (
+                  <div key={i}>
+                    <strong style={{ display: 'block', fontSize: '15px', marginBottom: '4px' }}>
+                      {f.question}
+                    </strong>
+                    <p style={{ fontSize: '14px', color: 'var(--ink-tertiary)', lineHeight: 1.6 }}>
+                      {f.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {moreFromUstad.length > 0 && (
-            <div>
-              <h3 style={{ fontSize: '18px', fontWeight: 800, marginBottom: '12px' }}>
-                More Services by {lab.fullName}
+            <section className="profile-section">
+              <h3 style={{ fontSize: '19px', fontWeight: 700, marginBottom: '18px' }}>
+                More packages by {lab.fullName}
               </h3>
               <div className="grid-2">
                 {moreFromUstad.map((m) => (
                   <ServiceCard key={m._id} service={{ ...m, laborer: lab }} />
                 ))}
               </div>
-            </div>
+            </section>
           )}
         </div>
 
-        {/* Right 3-Tier Package & Direct-Settlement Card */}
-        <aside className="qrs-card" style={{ overflow: 'hidden' }}>
-          {/* Tier Tabs */}
+        {/* Right 3-Tier Scope Selector Panel */}
+        <aside className="profile-hire-panel" style={{ padding: 0, overflow: 'hidden' }}>
           <div
             style={{
               display: 'grid',
               gridTemplateColumns: `repeat(${packages.length}, 1fr)`,
-              borderBottom: '1px solid var(--qrs-border-light)',
-              background: 'var(--qrs-bg)'
+              borderBottom: '1px solid var(--border-hairline)',
+              background: 'var(--bg-stone)'
             }}
           >
             {packages.map((pkg, idx) => (
@@ -285,14 +277,15 @@ export default function ServiceDetailPage() {
                 type="button"
                 onClick={() => setActiveTierIdx(idx)}
                 style={{
-                  padding: '12px 8px',
-                  border: 'none',
+                  padding: '14px 8px',
                   borderBottom:
-                    activeTierIdx === idx ? '3px solid var(--qrs-green)' : '3px solid transparent',
+                    activeTierIdx === idx
+                      ? '2px solid var(--ink-primary)'
+                      : '2px solid transparent',
                   background: activeTierIdx === idx ? '#ffffff' : 'transparent',
-                  fontWeight: 700,
-                  fontSize: '12.5px',
-                  color: activeTierIdx === idx ? 'var(--qrs-green)' : 'var(--qrs-muted)'
+                  fontWeight: 600,
+                  fontSize: '13px',
+                  color: activeTierIdx === idx ? 'var(--ink-primary)' : 'var(--ink-tertiary)'
                 }}
               >
                 {idx === 0 ? 'Visit' : idx === 1 ? 'Standard' : 'Complete'}
@@ -300,43 +293,42 @@ export default function ServiceDetailPage() {
             ))}
           </div>
 
-          <div style={{ padding: '22px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
-              <h3 style={{ fontSize: '16.5px', fontWeight: 800, color: 'var(--qrs-ink)' }}>
+          <div style={{ padding: '24px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '10px', marginBottom: '8px' }}>
+              <h3 style={{ fontSize: '16px', fontWeight: 700 }}>
                 {lang === 'ur' && currentPkg.tierNameUr ? currentPkg.tierNameUr : currentPkg.tierName}
               </h3>
-              <span style={{ fontSize: '22px', fontWeight: 800, color: 'var(--qrs-ink)' }}>
+              <span style={{ fontFamily: 'Plus Jakarta Sans, sans-serif', fontSize: '24px', fontWeight: 700 }}>
                 PKR {totalEstimatePkr}
               </span>
             </div>
 
-            <p style={{ fontSize: '13.5px', color: 'var(--qrs-muted)', margin: '8px 0 12px' }}>
+            <p style={{ fontSize: '13.5px', color: 'var(--ink-tertiary)', lineHeight: 1.55, marginBottom: '14px' }}>
               {currentPkg.description}
             </p>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 600, marginBottom: '12px' }}>
-              <Clock size={14} color="var(--qrs-green)" />
-              <span>Typical Time: {currentPkg.estimatedDuration || '1 - 2 hours'}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', fontWeight: 500, color: 'var(--ink-secondary)', marginBottom: '14px' }}>
+              <Clock size={14} />
+              <span>Est. duration: {currentPkg.estimatedDuration || '1 – 2 hours'}</span>
             </div>
 
             {currentPkg.includedItems?.length > 0 && (
-              <ul style={{ listStyle: 'none', display: 'grid', gap: '6px', marginBottom: '16px', fontSize: '13.2px' }}>
+              <ul style={{ listStyle: 'none', display: 'grid', gap: '7px', marginBottom: '18px', fontSize: '13.5px', color: 'var(--ink-secondary)' }}>
                 {currentPkg.includedItems.map((it) => (
-                  <li key={it} style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
-                    <CheckCircle2 size={14} color="var(--qrs-green)" />
+                  <li key={it} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Check size={14} color="var(--accent)" />
                     <span>{it}</span>
                   </li>
                 ))}
               </ul>
             )}
 
-            {/* Optional Add-ons */}
             {service.addons?.length > 0 && (
-              <div style={{ marginBottom: '16px', paddingTop: '12px', borderTop: '1px solid var(--qrs-border-light)' }}>
-                <div style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--qrs-muted)', marginBottom: '8px' }}>
-                  OPTIONAL ADD-ONS (ESTIMATE)
+              <div style={{ marginBottom: '18px', paddingTop: '14px', borderTop: '1px solid var(--border-hairline)' }}>
+                <div className="eyebrow" style={{ marginBottom: '10px' }}>
+                  Optional Add-ons
                 </div>
-                <div style={{ display: 'grid', gap: '7px' }}>
+                <div style={{ display: 'grid', gap: '8px' }}>
                   {service.addons.map((addon) => {
                     const checked = selectedAddons.some((a) => a.title === addon.title);
                     return (
@@ -350,15 +342,16 @@ export default function ServiceDetailPage() {
                           cursor: 'pointer'
                         }}
                       >
-                        <span style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <input
                             type="checkbox"
                             checked={checked}
                             onChange={() => toggleAddon(addon)}
+                            style={{ accentColor: 'var(--ink-primary)' }}
                           />
                           <span>{addon.title}</span>
                         </span>
-                        <strong>+PKR {addon.estimatedPricePkr}</strong>
+                        <span style={{ fontWeight: 600 }}>+PKR {addon.estimatedPricePkr}</span>
                       </label>
                     );
                   })}
@@ -366,62 +359,54 @@ export default function ServiceDetailPage() {
               </div>
             )}
 
-            <div className="direct-settlement-box" style={{ marginBottom: '16px' }}>
-              <ShieldCheck size={18} color="var(--qrs-green)" style={{ flexShrink: 0 }} />
-              <div>
-                <strong>Zero Online Checkout:</strong> You pay Rs. 0 on QRS. Settle labor directly
-                with {lab.fullName?.split(' ')[0] || 'Ustad'} on-site after work!
-              </div>
-            </div>
-
             {visitRequested ? (
               <div
                 style={{
                   padding: '14px',
-                  borderRadius: '12px',
-                  background: 'var(--qrs-green-soft)',
-                  border: '1px solid var(--qrs-green)',
+                  borderRadius: 'var(--radius-sm)',
+                  background: 'var(--bg-stone)',
+                  border: '1px solid var(--ink-primary)',
                   marginBottom: '10px',
                   fontSize: '13.5px'
                 }}
               >
-                <strong>Direct Contact Ready!</strong> Call{' '}
-                <strong>{lab.phoneNumber}</strong> to confirm your{' '}
-                <strong>{currentPkg.tierName}</strong> time slot (Est. PKR {totalEstimatePkr}).
+                <strong>Ready to connect:</strong> Dial <strong>{lab.phoneNumber}</strong> to
+                confirm your <strong>{currentPkg.tierName}</strong> slot (Est. PKR{' '}
+                {totalEstimatePkr} direct).
               </div>
             ) : (
               <button
                 type="button"
                 onClick={() => {
                   setVisitRequested(true);
-                  notify(`Selected ${currentPkg.tierName} (Est. PKR ${totalEstimatePkr} direct).`);
+                  notify(`Selected ${currentPkg.tierName} (PKR ${totalEstimatePkr} direct).`);
                 }}
-                className="btn btn-primary"
+                className="btn btn-primary btn-lg"
                 style={{ width: '100%', marginBottom: '10px' }}
               >
-                Select Scope & Connect Free
+                Select scope & connect
               </button>
             )}
 
             <a
               href={`tel:${lab.phoneNumber}`}
-              className="btn btn-outline"
-              style={{ width: '100%' }}
+              className="btn btn-secondary btn-lg"
+              style={{ width: '100%', marginBottom: '16px' }}
             >
-              <PhoneCall size={16} />
-              <span>Call Ustad ({lab.phoneNumber})</span>
+              <PhoneCall size={15} />
+              <span>Call {lab.phoneNumber}</span>
             </a>
+
+            <div className="direct-settlement-box">
+              <ShieldCheck size={16} color="var(--accent)" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <div>
+                <strong style={{ color: 'var(--ink-primary)' }}>No online checkout.</strong> Settle
+                directly with the Ustad after work completion.
+              </div>
+            </div>
           </div>
         </aside>
       </div>
-
-      <style>{`
-        @media (max-width: 960px) {
-          .service-main-col {
-            grid-column: span 1 !important;
-          }
-        }
-      `}</style>
     </div>
   );
 }

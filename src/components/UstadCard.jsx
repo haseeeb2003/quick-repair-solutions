@@ -1,337 +1,137 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {
-  CheckCircle2,
-  MapPin,
-  Star,
-  Heart,
-  Clock,
-  Award,
-  Volume2,
-  Repeat
-} from 'lucide-react';
+import { CheckCircle2, Star, Heart, ArrowUpRight } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { resolveMediaUrl } from '../api/client';
-import TradeIcon from './TradeIcon';
+import AudioWavePlayer from './AudioWavePlayer';
 
 export default function UstadCard({ ustad }) {
-  const { user, toggleSavedItem, trades, lang, t } = useApp();
+  const { user, toggleSavedItem, lang, t } = useApp();
 
   const isSaved = (user?.savedLaborers || []).some((id) => String(id) === String(ustad._id));
-  const tradeMeta = trades.find((tr) => tr.id === ustad.primaryTrade);
   const cred = ustad.credibility || {};
-  const score = cred.score ?? 72;
+  const score = cred.score ?? 74;
   const rating = cred.averageRating ? cred.averageRating.toFixed(1) : 'New';
 
   return (
-    <article
-      className="qrs-card qrs-card-hover"
-      style={{
-        padding: '20px',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        gap: '14px'
-      }}
-    >
+    <article className="ustad-card">
       <div>
-        {/* Header Zone — Upwork Talent Identity */}
-        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
-          <div style={{ position: 'relative', flexShrink: 0 }}>
+        <div className="ustad-card-head">
+          <Link to={`/ustad/${ustad._id}`} className="ustad-avatar-wrap">
             <img
               src={resolveMediaUrl(ustad.avatarUrl)}
               alt={ustad.fullName}
-              width="60"
-              height="60"
+              width="56"
+              height="56"
               loading="lazy"
+              className="ustad-avatar"
               onError={(e) => {
                 e.currentTarget.onerror = null;
                 e.currentTarget.src = '/brand/default-avatar.svg';
               }}
-              style={{
-                width: '60px',
-                height: '60px',
-                borderRadius: '50%',
-                objectFit: 'cover',
-                border: '2px solid var(--qrs-border-light)'
-              }}
             />
             <span
-              title={ustad.isAvailableNow ? 'Available Now' : 'Busy'}
-              style={{
-                position: 'absolute',
-                bottom: '2px',
-                right: '2px',
-                width: '14px',
-                height: '14px',
-                borderRadius: '50%',
-                background: ustad.isAvailableNow ? '#14A800' : '#9ca3af',
-                border: '2.5px solid #ffffff'
-              }}
+              className={`ustad-online-ring ${ustad.isAvailableNow ? '' : 'offline'}`}
+              title={ustad.isAvailableNow ? 'Available now' : 'Currently busy'}
             />
-          </div>
+          </Link>
 
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
-                flexWrap: 'wrap'
-              }}
-            >
-              <Link
-                to={`/ustad/${ustad._id}`}
-                style={{
-                  fontWeight: 700,
-                  fontSize: '16.5px',
-                  color: 'var(--qrs-ink)'
-                }}
-              >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <Link to={`/ustad/${ustad._id}`} className="ustad-name-link">
                 {ustad.fullName}
               </Link>
               {ustad.verification?.isIdentityVerified && (
                 <CheckCircle2
-                  size={16}
-                  color="var(--qrs-green)"
+                  size={15}
+                  color="var(--accent)"
+                  style={{ flexShrink: 0 }}
                   title="CNIC & Trade Verified"
                 />
               )}
             </div>
-
-            <p
-              style={{
-                fontSize: '13.5px',
-                fontWeight: 600,
-                color: 'var(--qrs-muted)',
-                marginTop: '2px'
-              }}
-            >
-              {ustad.profession || (tradeMeta ? tradeMeta.nameEn : 'Skilled Trade Ustad')}
+            <p className="ustad-headline">
+              {ustad.profession}
             </p>
-
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                gap: '6px',
-                marginTop: '7px'
-              }}
-            >
-              {cred.tier && (
-                <span
-                  className={`badge ${
-                    cred.tier === 'Top Rated Pro' ? 'badge-gold' : 'badge-green'
-                  }`}
-                >
-                  <Award size={12} />
-                  {cred.tier}
-                </span>
-              )}
-              {tradeMeta && (
-                <span className="badge badge-neutral">
-                  <TradeIcon tradeId={tradeMeta.id} size={12} />
-                  {lang === 'ur' ? tradeMeta.nameUr : tradeMeta.nameEn}
-                </span>
-              )}
-            </div>
           </div>
 
           <button
             type="button"
             onClick={() => toggleSavedItem('laborer', ustad._id)}
-            aria-label="Save Ustad"
-            style={{
-              width: '38px',
-              height: '38px',
-              borderRadius: '50%',
-              border: '1px solid var(--qrs-border)',
-              background: isSaved ? 'var(--qrs-green-soft)' : '#fff',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0
-            }}
+            aria-label="Save craftsman"
+            className={`save-icon-btn ${isSaved ? 'saved' : ''}`}
           >
-            <Heart
-              size={17}
-              color={isSaved ? 'var(--qrs-green)' : '#6b7280'}
-              fill={isSaved ? 'var(--qrs-green)' : 'none'}
-            />
+            <Heart size={17} fill={isSaved ? 'currentColor' : 'none'} />
           </button>
         </div>
 
-        {/* Metrics Bar — Proximity, Credibility, Rating & Direct Rate */}
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            gap: '8px 14px',
-            marginTop: '14px',
-            padding: '10px 12px',
-            borderRadius: '10px',
-            background: 'var(--qrs-bg)',
-            border: '1px solid var(--qrs-border-light)',
-            fontSize: '12.8px'
-          }}
-        >
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-              fontWeight: 700,
-              color: 'var(--qrs-green-dark)'
-            }}
-          >
-            <MapPin size={14} color="var(--qrs-green)" />
-            {typeof ustad.distanceKm === 'number'
-              ? `${ustad.distanceKm} ${t('awayKm')} • ${ustad.area}`
-              : `${ustad.area}, ${ustad.city}`}
-          </span>
-
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-              fontWeight: 700,
-              color: 'var(--qrs-ink)'
-            }}
-          >
-            <Star size={14} color="#F59E0B" fill="#F59E0B" />
+        {/* Clean Single-Line Architectural Metrics */}
+        <div className="ustad-metrics-inline">
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 600, color: 'var(--ink-primary)' }}>
+            <Star size={13} fill="var(--ink-primary)" color="var(--ink-primary)" />
             {rating}
             {cred.totalReviews > 0 && (
-              <span style={{ color: 'var(--qrs-muted)', fontWeight: 500 }}>
+              <span style={{ color: 'var(--ink-tertiary)', fontWeight: 400 }}>
                 ({cred.totalReviews})
               </span>
             )}
           </span>
-
-          <span style={{ fontWeight: 700, color: 'var(--qrs-ink)' }}>
-            {score}% {t('credibility')}
+          <span className="metric-dot">·</span>
+          <span>
+            <strong style={{ color: 'var(--ink-primary)', fontWeight: 600 }}>{score}%</strong>{' '}
+            {t('credibility').toLowerCase()}
           </span>
-
-          {cred.repeatClients > 0 && (
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '4px',
-                color: 'var(--qrs-muted)'
-              }}
-            >
-              <Repeat size={13} /> {cred.repeatClients} repeat
-            </span>
-          )}
+          <span className="metric-dot">·</span>
+          <span style={{ color: 'var(--ink-tertiary)' }}>
+            {typeof ustad.distanceKm === 'number'
+              ? `${ustad.distanceKm} km · ${ustad.area}`
+              : `${ustad.area}, ${ustad.city}`}
+          </span>
         </div>
 
-        {/* Bio Snippet */}
-        <p
-          style={{
-            marginTop: '12px',
-            fontSize: '13.5px',
-            color: 'var(--qrs-text)',
-            display: '-webkit-box',
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: 'vertical',
-            overflow: 'hidden'
-          }}
-        >
+        {/* Restrained 2-line Overview */}
+        <p className="ustad-bio-excerpt">
           {lang === 'ur' && ustad.bioUr ? ustad.bioUr : ustad.bio}
         </p>
 
-        {/* Inline Voice Bio Player if present */}
+        {/* Sleek Custom Audio Waveform if Voice Bio exists */}
         {ustad.voiceBioUrl && (
-          <div
-            style={{
-              marginTop: '10px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              padding: '6px 10px',
-              borderRadius: '8px',
-              background: 'var(--qrs-green-tint)'
-            }}
-          >
-            <Volume2 size={15} color="var(--qrs-green)" />
-            <span style={{ fontSize: '12px', fontWeight: 600 }}>Voice Intro:</span>
-            <audio
-              controls
-              src={resolveMediaUrl(ustad.voiceBioUrl)}
-              style={{ height: '28px', flex: 1, maxWidth: '210px' }}
-            />
+          <div style={{ marginTop: '12px' }}>
+            <AudioWavePlayer src={ustad.voiceBioUrl} compact />
           </div>
         )}
 
-        {/* Skill Tag Cloud */}
+        {/* Quiet Monochrome Skill Tags (Max 3 — Zero Border Clutter) */}
         {Array.isArray(ustad.skills) && ustad.skills.length > 0 && (
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '6px',
-              marginTop: '12px'
-            }}
-          >
-            {ustad.skills.slice(0, 4).map((skill) => (
-              <span key={skill} className="skill-chip">
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '14px' }}>
+            {ustad.skills.slice(0, 3).map((skill) => (
+              <span key={skill} className="tag-quiet">
                 {skill}
               </span>
             ))}
+            {ustad.skills.length > 3 && (
+              <span className="tag-quiet" style={{ color: 'var(--ink-tertiary)' }}>
+                +{ustad.skills.length - 3}
+              </span>
+            )}
           </div>
         )}
       </div>
 
-      {/* Footer Zone — Direct Rate & Actions */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '10px',
-          paddingTop: '12px',
-          borderTop: '1px solid var(--qrs-border-light)',
-          flexWrap: 'wrap'
-        }}
-      >
+      {/* Hairline Action Footer */}
+      <div className="ustad-card-foot">
         <div>
-          <div style={{ fontSize: '11.5px', color: 'var(--qrs-muted)' }}>
-            {t('visitEstimate')} (Direct)
-          </div>
-          <div style={{ fontWeight: 800, fontSize: '16px', color: 'var(--qrs-ink)' }}>
+          <span style={{ fontSize: '15px', fontWeight: 700, color: 'var(--ink-primary)' }}>
             PKR {ustad.startingVisitFeePkr || 500}
-            <span
-              style={{
-                fontSize: '11.5px',
-                fontWeight: 600,
-                color: 'var(--qrs-green)',
-                marginLeft: '5px'
-              }}
-            >
-              • 0% Fee
-            </span>
-          </div>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-              fontSize: '11.5px',
-              color: ustad.isAvailableNow ? 'var(--qrs-green-dark)' : 'var(--qrs-muted)'
-            }}
-          >
-            <Clock size={12} />
-            {ustad.isAvailableNow
-              ? `${t('availableNow')} • ~${cred.avgResponseMinutes || 10}m reply`
-              : t('busyStatus')}
-          </div>
+          </span>
+          <span style={{ fontSize: '12.5px', color: 'var(--ink-tertiary)', marginLeft: '5px' }}>
+            visit · direct
+          </span>
         </div>
 
-        <Link to={`/ustad/${ustad._id}`} className="btn btn-primary btn-sm">
-          {t('viewProfile')}
+        <Link to={`/ustad/${ustad._id}`} className="btn btn-secondary btn-sm">
+          <span>View profile</span>
+          <ArrowUpRight size={14} />
         </Link>
       </div>
     </article>

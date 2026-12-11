@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
-import { Lightbulb, X, CheckCircle2 } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { ROUTE_GUIDES } from '../i18n/translations';
 import ListenButton from './ListenButton';
@@ -26,68 +26,54 @@ export default function SmartGuideBar() {
   const fullSpeechText = `${block.title}. ${block.steps.join(' ')}`;
 
   return (
-    <div
-      style={{
-        background: 'var(--qrs-green-soft)',
-        borderBottom: '1px solid var(--qrs-green-border)',
-        padding: '10px 0'
-      }}
-    >
-      <div
-        className="qrs-container"
-        style={{
-          display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-          gap: '14px',
-          flexWrap: 'wrap'
-        }}
-      >
-        <div style={{ flex: '1 1 520px', minWidth: 0 }}>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              fontWeight: 700,
-              color: 'var(--qrs-ink)',
-              fontSize: '13.5px',
-              marginBottom: '4px',
-              flexWrap: 'wrap'
-            }}
-          >
-            <Lightbulb size={16} color="var(--qrs-green)" />
-            <span>{block.title}</span>
-            <span className="badge badge-green" style={{ fontSize: '11px' }}>
-              <CheckCircle2 size={11} /> Rs. 0 Platform Fee
-            </span>
-          </div>
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '6px 18px',
-              fontSize: '12.8px',
-              color: 'var(--qrs-text)'
-            }}
-          >
-            {block.steps.map((step, idx) => (
-              <span key={idx}>{step}</span>
-            ))}
+    <div className="guide-floating-dock" aria-live="polite">
+      <div className="guide-popover-card">
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '10px',
+            marginBottom: '10px'
+          }}
+        >
+          <span className="eyebrow">
+            <span className="eyebrow-dot" />
+            {lang === 'ur' ? 'قدم بہ قدم رہنمائی' : 'Quick Step Guide'}
+          </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <ListenButton text={fullSpeechText} />
+            <button
+              type="button"
+              onClick={toggleGuide}
+              className="save-icon-btn"
+              aria-label="Close guide"
+              style={{ width: '28px', height: '28px' }}
+            >
+              <X size={15} />
+            </button>
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <ListenButton text={fullSpeechText} />
-          <button
-            type="button"
-            onClick={toggleGuide}
-            className="btn btn-ghost btn-sm"
-            aria-label="Hide guide tips"
-            style={{ padding: '5px 10px', minHeight: '32px' }}
-          >
-            <X size={14} />
-          </button>
+        <div
+          style={{
+            fontWeight: 600,
+            fontSize: '14px',
+            color: 'var(--ink-primary)',
+            marginBottom: '10px',
+            lineHeight: 1.4
+          }}
+        >
+          {block.title}
+        </div>
+
+        <div>
+          {block.steps.map((step, idx) => (
+            <div key={idx} className="guide-step-row">
+              <span className="guide-step-num">0{idx + 1}</span>
+              <span>{step.replace(/^[0-9١٢٣]+[.۔]\s*/, '')}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>

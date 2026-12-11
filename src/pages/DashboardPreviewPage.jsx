@@ -1,15 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  CheckCircle2,
   Plus,
   Trash2,
-  Eye,
-  Award,
   MapPin,
   Settings,
   ShieldCheck,
-  Heart
+  Heart,
+  ArrowUpRight
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { apiRequest } from '../api/client';
@@ -81,7 +79,7 @@ export default function DashboardPreviewPage() {
           ]
         }
       });
-      notify('New 3-tier service published live on map & search!');
+      notify('Service package published.');
       setShowNewModal(false);
       setNewSrv({ ...newSrv, title: '', description: '' });
       loadLaborerServices();
@@ -93,7 +91,7 @@ export default function DashboardPreviewPage() {
   const handleDeleteService = async (srvId) => {
     try {
       await apiRequest(`/api/services/${srvId}`, { method: 'DELETE' });
-      notify('Service listing removed.');
+      notify('Service package removed.');
       loadLaborerServices();
     } catch (err) {
       notify(err.message, 'error');
@@ -103,53 +101,44 @@ export default function DashboardPreviewPage() {
   const handleToggleAvailable = async () => {
     const next = !user.isAvailableNow;
     await updateProfile({ isAvailableNow: next });
-    notify(next ? 'You are now Available Now!' : 'Status set to Busy.');
+    notify(next ? 'Status: Available now' : 'Status: Busy');
   };
 
   if (!user) return null;
 
   return (
-    <div className="qrs-container" style={{ padding: '28px 20px 56px' }}>
-      {/* Top Role Workspace Banner */}
+    <div className="qrs-container" style={{ padding: '40px 28px 72px' }}>
+      {/* Clean Editorial Workspace Header */}
       <div
-        className="qrs-card"
         style={{
-          padding: '24px',
-          marginBottom: '22px',
           display: 'flex',
           flexWrap: 'wrap',
-          alignItems: 'center',
+          alignItems: 'flex-end',
           justifyContent: 'space-between',
-          gap: '16px'
+          gap: '20px',
+          paddingBottom: '28px',
+          marginBottom: '32px',
+          borderBottom: '1px solid var(--border-hairline)'
         }}
       >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
-            <span className="badge badge-green">
-              {user.role === 'laborer'
-                ? 'Skilled Ustad Workspace'
-                : user.role === 'admin'
-                  ? 'Platform Admin Workspace'
-                  : 'Homeowner Workspace'}
-            </span>
-            <span className="badge badge-neutral">
-              <MapPin size={12} /> {user.area}, {user.city}
-            </span>
+          <div className="eyebrow" style={{ marginBottom: '6px' }}>
+            {user.role === 'laborer'
+              ? 'Craftsman Workspace'
+              : user.role === 'admin'
+                ? 'Administration'
+                : 'Homeowner Workspace'}{' '}
+            · {user.area}, {user.city}
           </div>
-          <h1 style={{ fontSize: '25px', fontWeight: 800, color: 'var(--qrs-ink)' }}>
-            Welcome, {user.fullName}
-          </h1>
-          <p style={{ fontSize: '13.8px', color: 'var(--qrs-muted)' }}>
-            100% Free Platform • Direct Settlement on Site • Zero Commission Deducted
-          </p>
+          <h1 style={{ fontSize: '28px', fontWeight: 700 }}>{user.fullName}</h1>
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
           <ListenButton
             text={
               user.role === 'laborer'
-                ? `Welcome ${user.fullName}. Keep your green Available button turned on during work hours so nearby houses see your profile first.`
-                : `Welcome ${user.fullName}. Explore nearby verified Ustads on the map or view your saved craftsmen.`
+                ? `Welcome ${user.fullName}. Keep your availability turned on during working hours to surface at the top of nearby searches.`
+                : `Welcome ${user.fullName}. Browse nearby craftsmen or manage your saved favorites.`
             }
           />
 
@@ -157,65 +146,47 @@ export default function DashboardPreviewPage() {
             <button
               type="button"
               onClick={handleToggleAvailable}
-              className={`btn btn-lg ${user.isAvailableNow ? 'btn-primary' : 'btn-ghost'}`}
+              className={`btn ${user.isAvailableNow ? 'btn-primary' : 'btn-secondary'}`}
             >
-              <CheckCircle2 size={18} />
-              <span>
-                {user.isAvailableNow ? '🟢 I Am Available for Work' : '🔴 Busy (Tap to Go Online)'}
-              </span>
+              <span className={`live-dot ${user.isAvailableNow ? '' : 'offline'}`} style={user.isAvailableNow ? { background: '#fff' } : undefined} />
+              <span>{user.isAvailableNow ? 'Available for work' : 'Currently busy'}</span>
             </button>
           )}
 
-          <Link to="/settings/profile" className="btn btn-outline btn-sm">
-            <Settings size={15} />
-            <span>Edit Profile & GPS Pin</span>
+          <Link to="/settings/profile" className="btn btn-secondary btn-sm">
+            <Settings size={14} />
+            <span>Profile & pin</span>
           </Link>
         </div>
       </div>
 
-      {/* LABORER WORKSPACE */}
-      {user.role === 'laborer' && (
-        <div style={{ display: 'grid', gap: '22px' }}>
-          <div className="grid-3">
-            <div className="qrs-card" style={{ padding: '20px' }}>
-              <div style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--qrs-muted)' }}>
-                ACCOUNT CREDIBILITY
-              </div>
-              <div style={{ fontSize: '30px', fontWeight: 800, color: 'var(--qrs-green)', margin: '4px 0' }}>
-                {user.credibility?.score ?? 74}%
-              </div>
-              <span className="badge badge-gold">
-                <Award size={12} /> {user.credibility?.tier || 'New Worker'}
-              </span>
+      {user.role === 'laborer' ? (
+        <div style={{ display: 'grid', gap: '32px' }}>
+          <div className="profile-cred-ledger" style={{ margin: 0 }}>
+            <div className="profile-cred-cell">
+              <div className="profile-cred-num">{user.credibility?.score ?? 74}%</div>
+              <div className="profile-cred-lbl">Credibility ({user.credibility?.tier || 'New Worker'})</div>
             </div>
-
-            <div className="qrs-card" style={{ padding: '20px' }}>
-              <div style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--qrs-muted)' }}>
-                COMPLETED VERIFIED JOBS
-              </div>
-              <div style={{ fontSize: '30px', fontWeight: 800, color: 'var(--qrs-ink)', margin: '4px 0' }}>
-                {user.credibility?.completedJobs || 0}
-              </div>
-              <div style={{ fontSize: '13px', color: 'var(--qrs-muted)' }}>
-                On-Time Arrival: {user.credibility?.onTimeRate ?? 100}%
-              </div>
+            <div className="profile-cred-cell">
+              <div className="profile-cred-num">{user.credibility?.completedJobs || 0}</div>
+              <div className="profile-cred-lbl">Completed jobs</div>
             </div>
-
-            <div className="qrs-card" style={{ padding: '20px' }}>
-              <div style={{ fontSize: '12.5px', fontWeight: 700, color: 'var(--qrs-muted)' }}>
-                PUBLIC PROFILE & VISIBILITY
+            <div className="profile-cred-cell">
+              <div className="profile-cred-num">{user.credibility?.onTimeRate ?? 100}%</div>
+              <div className="profile-cred-lbl">On-time rate</div>
+            </div>
+            <div className="profile-cred-cell">
+              <div className="profile-cred-num">{user.serviceRadiusKm || 12} km</div>
+              <div className="profile-cred-lbl">
+                <Link to={`/ustad/${user._id}`} style={{ color: 'var(--accent)', fontWeight: 600 }}>
+                  View public profile →
+                </Link>
               </div>
-              <div style={{ fontSize: '18px', fontWeight: 800, color: 'var(--qrs-ink)', margin: '8px 0 12px' }}>
-                {user.serviceRadiusKm || 12} km around {user.area}
-              </div>
-              <Link to={`/ustad/${user._id}`} className="btn btn-outline btn-sm">
-                <Eye size={14} /> View My Public Profile
-              </Link>
             </div>
           </div>
 
-          {/* Live MongoDB Services Manager */}
-          <div className="qrs-card" style={{ padding: '24px' }}>
+          {/* Live Services Manager */}
+          <div className="qrs-card" style={{ padding: '28px' }}>
             <div
               style={{
                 display: 'flex',
@@ -223,44 +194,42 @@ export default function DashboardPreviewPage() {
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 gap: '12px',
-                marginBottom: '18px'
+                marginBottom: '20px'
               }}
             >
               <div>
-                <h2 style={{ fontSize: '19px', fontWeight: 800, color: 'var(--qrs-ink)' }}>
-                  My Live Hard-Labor Service Packages ({myServices.length})
+                <h2 style={{ fontSize: '19px', fontWeight: 700 }}>
+                  Published service packages ({myServices.length})
                 </h2>
-                <p style={{ fontSize: '13.5px', color: 'var(--qrs-muted)' }}>
-                  Every service below is live in MongoDB and searchable by nearby households.
+                <p style={{ fontSize: '13.5px', color: 'var(--ink-tertiary)' }}>
+                  Visible to households searching around {user.area}, {user.city}.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowNewModal(true)}
-                className="btn btn-primary btn-sm"
+                className="btn btn-dark btn-sm"
               >
-                <Plus size={16} />
-                <span>Add New Service Package</span>
+                <Plus size={15} />
+                <span>New package</span>
               </button>
             </div>
 
             {loadingServices ? (
-              <div className="skeleton" style={{ height: '120px' }} />
+              <div className="skeleton" style={{ height: '100px' }} />
             ) : myServices.length === 0 ? (
-              <p style={{ color: 'var(--qrs-muted)' }}>
-                No services published yet. Click "Add New Service Package" to appear in Service
-                searches!
+              <p style={{ color: 'var(--ink-tertiary)', fontSize: '14px' }}>
+                No packages published yet. Create your first 3-tier service package above.
               </p>
             ) : (
-              <div style={{ display: 'grid', gap: '12px' }}>
-                {myServices.map((srv) => (
+              <div>
+                {myServices.map((srv, idx) => (
                   <div
                     key={srv._id}
                     style={{
-                      padding: '16px',
-                      borderRadius: '12px',
-                      border: '1px solid var(--qrs-border-light)',
-                      background: 'var(--qrs-bg)',
+                      padding: '16px 0',
+                      borderTop: idx === 0 ? '1px solid var(--border-hairline)' : 'none',
+                      borderBottom: '1px solid var(--border-hairline)',
                       display: 'flex',
                       flexWrap: 'wrap',
                       justifyContent: 'space-between',
@@ -271,24 +240,26 @@ export default function DashboardPreviewPage() {
                     <div>
                       <Link
                         to={`/services/${srv._id}`}
-                        style={{ fontWeight: 700, fontSize: '15.5px', color: 'var(--qrs-ink)' }}
+                        style={{ fontWeight: 600, fontSize: '15.5px', color: 'var(--ink-primary)' }}
                       >
                         {srv.title}
                       </Link>
-                      <div style={{ fontSize: '13px', color: 'var(--qrs-muted)', marginTop: '3px' }}>
-                        Starting Visit: <strong>PKR {srv.startingPricePkr}</strong> •{' '}
-                        {srv.packages?.length || 3} Scope Tiers • {srv.area}, {srv.city}
+                      <div style={{ fontSize: '13px', color: 'var(--ink-tertiary)', marginTop: '3px' }}>
+                        From PKR {srv.startingPricePkr} · {srv.packages?.length || 3} scope tiers ·{' '}
+                        {srv.area}, {srv.city}
                       </div>
                     </div>
 
                     <div style={{ display: 'flex', gap: '8px' }}>
-                      <Link to={`/services/${srv._id}`} className="btn btn-ghost btn-sm">
-                        <Eye size={14} /> View
+                      <Link to={`/services/${srv._id}`} className="btn btn-secondary btn-sm">
+                        <span>Preview</span>
+                        <ArrowUpRight size={13} />
                       </Link>
                       <button
                         type="button"
                         onClick={() => handleDeleteService(srv._id)}
                         className="btn btn-danger btn-sm"
+                        aria-label="Delete package"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -299,75 +270,68 @@ export default function DashboardPreviewPage() {
             )}
           </div>
         </div>
-      )}
-
-      {/* CLIENT OR ADMIN WORKSPACE */}
-      {user.role !== 'laborer' && (
+      ) : (
         <div className="grid-3">
-          <div className="qrs-card" style={{ padding: '24px' }}>
-            <MapPin size={24} color="var(--qrs-green)" />
-            <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '10px 0 6px' }}>
-              Find Closest Skilled Ustads
+          <div className="qrs-card" style={{ padding: '26px' }}>
+            <MapPin size={22} color="var(--accent)" />
+            <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '12px 0 6px' }}>
+              Proximity directory
             </h3>
-            <p style={{ fontSize: '13.5px', color: 'var(--qrs-muted)', marginBottom: '16px' }}>
-              Browse verified Electricians, Plumbers, AC Technicians, and Carpenters on the live
-              proximity map.
+            <p style={{ fontSize: '13.8px', color: 'var(--ink-tertiary)', marginBottom: '18px' }}>
+              Browse verified electricians, plumbers, AC technicians, and carpenters on the live map.
             </p>
-            <Link to="/explore" className="btn btn-primary btn-sm">
-              Open Proximity Explorer
+            <Link to="/explore" className="btn btn-dark btn-sm">
+              Explore craftsmen
             </Link>
           </div>
 
-          <div className="qrs-card" style={{ padding: '24px' }}>
-            <Heart size={24} color="var(--qrs-green)" />
-            <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '10px 0 6px' }}>
-              Saved Ustads ({(user.savedLaborers?.length || 0) + (user.savedServices?.length || 0)})
+          <div className="qrs-card" style={{ padding: '26px' }}>
+            <Heart size={22} color="var(--accent)" />
+            <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '12px 0 6px' }}>
+              Saved favorites ({(user.savedLaborers?.length || 0) + (user.savedServices?.length || 0)})
             </h3>
-            <p style={{ fontSize: '13.5px', color: 'var(--qrs-muted)', marginBottom: '16px' }}>
-              Quickly reach your bookmarked neighborhood craftsmen anytime an emergency arises.
+            <p style={{ fontSize: '13.8px', color: 'var(--ink-tertiary)', marginBottom: '18px' }}>
+              Keep reliable neighborhood craftsmen saved for instant contact whenever needed.
             </p>
-            <Link to="/saved" className="btn btn-outline btn-sm">
-              View Saved List
+            <Link to="/saved" className="btn btn-secondary btn-sm">
+              Open saved list
             </Link>
           </div>
 
-          <div className="qrs-card" style={{ padding: '24px' }}>
-            <ShieldCheck size={24} color="var(--qrs-green)" />
-            <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '10px 0 6px' }}>
-              Direct Settlement Guarantee
+          <div className="qrs-card" style={{ padding: '26px' }}>
+            <ShieldCheck size={22} color="var(--accent)" />
+            <h3 style={{ fontSize: '17px', fontWeight: 700, margin: '12px 0 6px' }}>
+              Direct settlement
             </h3>
-            <p style={{ fontSize: '13.5px', color: 'var(--qrs-muted)', marginBottom: '16px' }}>
-              QRS never asks for your card or holds money. Settle labor directly after your repair
-              is completed.
+            <p style={{ fontSize: '13.8px', color: 'var(--ink-tertiary)', marginBottom: '18px' }}>
+              Zero online payment walls or commissions. Settle directly after inspecting completed work.
             </p>
-            <Link to="/trust-safety" className="btn btn-ghost btn-sm">
-              Safety Guidelines
+            <Link to="/trust-safety" className="btn btn-secondary btn-sm">
+              Safety standards
             </Link>
           </div>
         </div>
       )}
 
-      {/* Modal to Add New 3-Tier Hard-Labor Service */}
       {showNewModal && (
         <div className="modal-backdrop" onClick={() => setShowNewModal(false)}>
           <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
-            <h3 style={{ fontSize: '19px', fontWeight: 800, marginBottom: '14px' }}>
-              Publish New 3-Tier Hard-Labor Service
+            <h3 style={{ fontSize: '19px', fontWeight: 700, marginBottom: '16px' }}>
+              New 3-tier service package
             </h3>
-            <form onSubmit={handleCreateService} style={{ display: 'grid', gap: '12px' }}>
+            <form onSubmit={handleCreateService} style={{ display: 'grid', gap: '14px' }}>
               <div>
-                <label className="form-label">Service Title *</label>
+                <label className="form-label">Package title</label>
                 <input
                   className="form-input"
                   required
                   value={newSrv.title}
                   onChange={(e) => setNewSrv({ ...newSrv, title: e.target.value })}
-                  placeholder="e.g. Complete UPS, Breaker Panel & House Wiring Repair"
+                  placeholder="Complete UPS, Breaker Panel & House Wiring Repair"
                 />
               </div>
-
               <div>
-                <label className="form-label">Trade Category</label>
+                <label className="form-label">Trade</label>
                 <select
                   className="form-select"
                   value={newSrv.category}
@@ -380,21 +344,19 @@ export default function DashboardPreviewPage() {
                   ))}
                 </select>
               </div>
-
               <div>
-                <label className="form-label">Work Scope Description *</label>
+                <label className="form-label">Scope description</label>
                 <textarea
                   className="form-textarea"
                   required
                   value={newSrv.description}
                   onChange={(e) => setNewSrv({ ...newSrv, description: e.target.value })}
-                  placeholder="Describe what you inspect, repair, and bring with you..."
+                  placeholder="Describe what you inspect, repair, and test..."
                 />
               </div>
-
               <div className="grid-3">
                 <div>
-                  <label className="form-label">Visit Tier (PKR)</label>
+                  <label className="form-label">Visit (PKR)</label>
                   <input
                     type="number"
                     className="form-input"
@@ -421,17 +383,12 @@ export default function DashboardPreviewPage() {
                   />
                 </div>
               </div>
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '8px' }}>
-                <button
-                  type="button"
-                  onClick={() => setShowNewModal(false)}
-                  className="btn btn-ghost"
-                >
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '6px' }}>
+                <button type="button" onClick={() => setShowNewModal(false)} className="btn btn-secondary">
                   Cancel
                 </button>
                 <button type="submit" className="btn btn-primary">
-                  Publish Live
+                  Publish
                 </button>
               </div>
             </form>

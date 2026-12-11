@@ -30,7 +30,7 @@ export default function ForgotPasswordPage() {
         setCode(res.devResetCode);
       }
       setStep(2);
-      notify('6-digit recovery code generated!');
+      notify('Recovery code generated.');
     } catch (err) {
       setError(err.message);
     } finally {
@@ -50,7 +50,7 @@ export default function ForgotPasswordPage() {
       localStorage.setItem('qrs_token', res.token);
       localStorage.setItem('qrs_user', JSON.stringify(res.user));
       setUser(res.user);
-      notify('Password updated! You are now logged in.');
+      notify('Password updated.');
       navigate('/dashboard');
     } catch (err) {
       setError(err.message);
@@ -60,13 +60,13 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="qrs-container" style={{ padding: '44px 20px', maxWidth: '500px' }}>
-      <div className="qrs-card" style={{ padding: '32px' }}>
-        <KeyRound size={26} color="var(--qrs-green)" style={{ marginBottom: '10px' }} />
-        <h1 style={{ fontSize: '24px', fontWeight: 800, color: 'var(--qrs-ink)', marginBottom: '6px' }}>
-          Recover Your Account PIN / Password
+    <div className="qrs-container" style={{ padding: '56px 20px', maxWidth: '460px' }}>
+      <div className="qrs-card" style={{ padding: '36px 32px' }}>
+        <KeyRound size={22} color="var(--accent)" style={{ marginBottom: '12px' }} />
+        <h1 style={{ fontSize: '24px', fontWeight: 700, marginBottom: '6px' }}>
+          Recover account access
         </h1>
-        <p style={{ fontSize: '13.8px', color: 'var(--qrs-muted)', marginBottom: '18px' }}>
+        <p style={{ fontSize: '14px', color: 'var(--ink-tertiary)', marginBottom: '20px' }}>
           Enter your registered mobile number (03XX-XXXXXXX) or email address.
         </p>
 
@@ -74,11 +74,12 @@ export default function ForgotPasswordPage() {
           <div
             style={{
               padding: '11px 14px',
-              borderRadius: '10px',
-              background: 'var(--qrs-danger-soft)',
-              color: 'var(--qrs-danger)',
-              fontWeight: 600,
-              marginBottom: '14px'
+              borderRadius: 'var(--radius-sm)',
+              background: 'var(--danger-soft)',
+              color: 'var(--danger)',
+              fontWeight: 500,
+              fontSize: '13.5px',
+              marginBottom: '16px'
             }}
           >
             {error}
@@ -86,46 +87,44 @@ export default function ForgotPasswordPage() {
         )}
 
         {step === 1 ? (
-          <form onSubmit={handleRequestOtp} style={{ display: 'grid', gap: '14px' }}>
+          <form onSubmit={handleRequestOtp} style={{ display: 'grid', gap: '16px' }}>
             <div>
-              <label className="form-label">Mobile Number or Email *</label>
+              <label className="form-label">Mobile number or email</label>
               <input
                 className="form-input"
                 required
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="e.g. 03001110004"
+                placeholder="03001110004"
               />
             </div>
-            <button type="submit" disabled={loading} className="btn btn-primary">
-              {loading ? 'Generating Code...' : 'Send 6-Digit Recovery Code'}
+            <button type="submit" disabled={loading} className="btn btn-dark btn-lg">
+              {loading ? 'Sending code...' : 'Send 6-digit code'}
             </button>
           </form>
         ) : (
-          <form onSubmit={handleReset} style={{ display: 'grid', gap: '14px' }}>
+          <form onSubmit={handleReset} style={{ display: 'grid', gap: '16px' }}>
             {devCode && (
               <div className="direct-settlement-box">
-                <CheckCircle2 size={18} color="var(--qrs-green)" />
+                <CheckCircle2 size={17} color="var(--accent)" />
                 <div>
-                  <strong>Local Dev Recovery Code:</strong> <code>{devCode}</code> (pre-filled
-                  below)
+                  <strong>Dev recovery code:</strong> <code>{devCode}</code>
                 </div>
               </div>
             )}
 
             <div>
-              <label className="form-label">6-Digit Recovery Code *</label>
+              <label className="form-label">6-digit code</label>
               <input
                 className="form-input"
                 required
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                placeholder="6-digit code"
               />
             </div>
 
             <div>
-              <label className="form-label">New Password or PIN (4+ characters) *</label>
+              <label className="form-label">New password or PIN</label>
               <input
                 type="password"
                 className="form-input"
@@ -133,19 +132,19 @@ export default function ForgotPasswordPage() {
                 minLength={4}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Enter new password"
+                placeholder="4+ characters"
               />
             </div>
 
-            <button type="submit" disabled={loading} className="btn btn-primary">
-              {loading ? 'Updating...' : 'Save New Password & Log In'}
+            <button type="submit" disabled={loading} className="btn btn-primary btn-lg">
+              {loading ? 'Saving...' : 'Update password & sign in'}
             </button>
           </form>
         )}
 
-        <p style={{ textAlign: 'center', marginTop: '18px', fontSize: '13.5px' }}>
-          <Link to="/login" style={{ color: 'var(--qrs-green)', fontWeight: 700 }}>
-            ← Back to Log In
+        <p style={{ textAlign: 'center', marginTop: '20px', fontSize: '13.5px' }}>
+          <Link to="/login" style={{ color: 'var(--ink-secondary)', fontWeight: 500 }}>
+            ← Back to sign in
           </Link>
         </p>
       </div>
